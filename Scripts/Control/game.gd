@@ -67,6 +67,14 @@ class_name GameMain
 @export var debug_mute_ambience: bool = false
 @export_group("")
 
+@export_group("Debug: Viagem rápida (só no editor)")
+## Libera a viagem rápida como se tivesse pegado o Sopro de Azazel (sem pop-up)
+@export var debug_fast_travel: bool = false
+## Todos os save points do mapa viram destino (sem precisar tocar em cada um).
+## Usa a posição do save no mapa, então a Tola aparece em cima do save point.
+@export var debug_all_save_points: bool = false
+@export_group("")
+
 @export_group("Debug: Chefes (só no editor)")
 ## Mostra o nome do chefe em TODO encontro (normal: só no primeiro).
 ## Não tem efeito no jogo exportado.
@@ -161,6 +169,15 @@ const _DEBUG_EQUIPMENTS: Dictionary = {
 	"debug_vengeance_mark": ["res://Scenes/Collectables/collectable_vengeance_mark.tscn", "ITEM_VENGEANCE_MARK_NAME"],
 	"debug_gabriel_blessing": ["res://Scenes/Collectables/collectable_gabriel_blessing.tscn", ""],
 }
+# Habilidades: o ícone no menu de pausa só aparece pela coleta, então o debug
+# também entrega a cena do coletável (sem pop-up) quando o slot está vazio.
+const _DEBUG_SKILLS: Dictionary = {
+	"debug_dash": ["res://Scenes/Collectables/collectable_dash.tscn", "dash"],
+	"debug_hook": ["res://Scenes/Collectables/collectable_hook.tscn", "hook"],
+	"debug_wall_jump": ["res://Scenes/Collectables/collectable_wall_jump.tscn", "wall_jump"],
+	"debug_enemy_step": ["res://Scenes/Collectables/collectable_enemy_step.tscn", "enemy_step"],
+	"debug_speed_boost": ["res://Scenes/Collectables/collectable_speed_boost.tscn", "speed_boost"],
+}
 var _debug_items_timer: float = 0.0
 var _debug_items_failed: Dictionary = {}   # caixinha -> true (não achou a cena)
 
@@ -181,6 +198,15 @@ func _apply_debug_items(delta: float) -> void:
 	for _flag in _DEBUG_EQUIPMENTS:
 		if debug_all_equipments or bool(get(_flag)):
 			_debug_try_give(_flag, _DEBUG_EQUIPMENTS[_flag])
+	# Habilidades marcadas: coloca o ícone na página de skills (se ainda não estiver)
+	if global.ui_skills:
+		for _flag in _DEBUG_SKILLS:
+			if bool(get(_flag)) and global.ui_skills._skills_inventory.get(_DEBUG_SKILLS[_flag][1], {}).is_empty():
+				_debug_give_scene(_flag, _DEBUG_SKILLS[_flag][0])
+	# ✈️ Viagem rápida liberada sem pegar o item
+	if debug_fast_travel and not serialization.game_data.get("has_fast_travel", false):
+		serialization.game_data["has_fast_travel"] = true
+		print("🧪 Debug: viagem rápida liberada")
 	# Pena de Azazel: cada pena entregue soma +1 ao máximo de curas
 	if debug_potion_uses > 0 and int(serialization.game_data.get("max_potions", 0)) < debug_potion_uses:
 		_debug_give_scene("debug_potion_uses", "res://Scenes/Collectables/collectable_potion.tscn")
@@ -259,7 +285,7 @@ func _load_initial_level() -> void:
 	
 	load_level(initial_level_path, initial_spawn)
 
-func load_level(level_path: String, spawn_point: String = "") -> void:
+func load_level(level_path: String, spawn_point: String = "", skip_fade: bool = false) -> void:
 	if is_loading_level:
 		return
 	
@@ -293,7 +319,12 @@ func load_level(level_path: String, spawn_point: String = "") -> void:
 	if hud and hud.has_method("_find_references"):
 		hud.call_deferred("_find_references")
 	
-	if spawn_point == "continue":
+	if spawn_point == "fast_travel":
+		# Chega um pouco acima do save e fica parada (invisível) até o fade terminar
+		character.global_position = _fast_travel_pos + Vector2(0, -fast_travel_drop)
+		character.velocity = Vector2.ZERO
+		character.set_physics_process(false)
+	elif spawn_point == "continue":
 		_position_at_continue()
 	elif spawn_point != "":
 		_position_player_at_spawn(spawn_point)
@@ -313,8 +344,9 @@ func load_level(level_path: String, spawn_point: String = "") -> void:
 	if current_level.has_method("on_level_loaded"):
 		current_level.on_level_loaded()
 	
-	# ✅ FADE IN COM FALLBACK DE SEGURANÇA
-	await _fade_in_with_fallback()
+	# ✅ FADE IN COM FALLBACK DE SEGURANÇA (a viagem rápida usa o círculo branco no lugar)
+	if not skip_fade:
+		await _fade_in_with_fallback()
 	
 	is_loading_level = false
 
@@ -509,6 +541,53 @@ func transition_to_level(target_level_path: String, spawn_point: String) -> void
 	await load_level(target_level_path, spawn_point)  # ← só adiciona o await aqui
 	
 	if character:
+		character._is_in_cinematic = false
+
+# ===== ✈️ VIAGEM RÁPIDA =====
+var _fast_travel_pos: Vector2 = Vector2.ZERO
+## Altura (px) acima do save de onde a Tola cai ao chegar
+@export var fast_travel_drop: float = 32.0
+
+## Fade, carrega a fase do save escolhido e põe a Tola no spawn dele.
+func fast_travel_to(level_path: String, pos: Vector2, com_circulo: bool = false) -> void:
+	if is_loading_level:
+		return
+	if character:
+		character._is_in_cinematic = true
+		character.velocity = Vector2.ZERO
+	var circulo = get_tree().get_first_node_in_group("circulo_branco") if com_circulo else null
+	if circulo:
+		# Branco cobrindo a tela; o fade preto padrão de transição entra por cima
+		circulo.cobrir()
+	TransitionScreen.fade_out()
+	await TransitionScreen.transition_finished
+	# Tela preta: para tremor e aberração crescente
+	var hud_node = get_tree().get_first_node_in_group("hud")
+	if hud_node and hud_node.has_method("parar_efeitos_teleporte"):
+		hud_node.parar_efeitos_teleporte()
+	_fast_travel_pos = pos
+	# Fade de entrada normal: revela o branco, que depois encolhe até a Tola
+	await load_level(level_path, "fast_travel")
+	if character:
+		# Aberração cromática volta ao zero enquanto a Tola se forma
+		var ab = get_tree().get_first_node_in_group("aberracao_cromatica")
+		if ab and ab.has_method("esvair"):
+			ab.esvair(0.6)
+		# Chegada: o branco encolhe até a Tola e revela a fase nova
+		if circulo:
+			await circulo.encolher(character.global_position)
+		# Depois o feixe de luz ao contrário (a Tola se forma) enquanto ela cai
+		var tex = character.get_node_or_null("Texture")
+		character.set_physics_process(true)
+		if tex:
+			tex.visible = true
+			tex._is_in_rest_state = false
+			if tex.sprite_frames and tex.sprite_frames.has_animation("Teleport"):
+				tex._is_on_action = true
+				tex.play_backwards("Teleport")
+				await tex.animation_finished
+			tex._is_on_action = false
+			tex.play("Idle")
 		character._is_in_cinematic = false
 
 func reload_current_level() -> void:

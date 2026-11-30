@@ -199,6 +199,9 @@ func _get_center_pull_offset(delta: float) -> float:
 	return total - look_ahead_offset.x
 
 func shake_camera(shake_force: float, shake_duration: float) -> void:
+	# Um tremor mais fraco não corta um mais forte que ainda está acontecendo
+	if duration > 0 and shake_force < force:
+		return
 	duration = shake_duration
 	force = shake_force
 

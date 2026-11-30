@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://clq0s71vag4rt" path="res://Scenes/Base/camera_zone.tscn" id="4_zone"]
 [ext_resource type="PackedScene" uid="uid://330sc06d11o6" path="res://Scenes/Fases/level_transition.tscn" id="5_trans"]
 [ext_resource type="PackedScene" uid="uid://30nud0ru6jo2r" path="res://Scenes/cenografia/santuario_bg.tscn" id="6_bg"]
+[ext_resource type="PackedScene" uid="uid://ji51ox3xlpgb2" path="res://Scenes/Interactables/grama_interativa.tscn" id="cena_grama"]
 
 [sub_resource type="RectangleShape2D" id="Shape_zone1"]
 size = Vector2(480, 270)
@@ -40,3 +41,95 @@ position = Vector2(440, 200)
 position = Vector2(240, 200)
 
 [node name="Santuario_BG" parent="." unique_id=2097382435 instance=ExtResource("6_bg")]
+
+[node name="Grama" type="Node2D" parent="." unique_id=644531156]
+
+[node name="Grama1" parent="Grama" unique_id=290232793 instance=ExtResource("cena_grama")]
+position = Vector2(8, 216)
+
+[node name="Grama2" parent="Grama" unique_id=462756484 instance=ExtResource("cena_grama")]
+position = Vector2(24, 216)
+
+[node name="Grama3" parent="Grama" unique_id=388659715 instance=ExtResource("cena_grama")]
+position = Vector2(40, 216)
+
+[node name="Grama4" parent="Grama" unique_id=1528512135 instance=ExtResource("cena_grama")]
+position = Vector2(56, 216)
+
+[node name="Grama5" parent="Grama" unique_id=1190208111 instance=ExtResource("cena_grama")]
+position = Vector2(72, 216)
+
+[node name="Grama6" parent="Grama" unique_id=1088609927 instance=ExtResource("cena_grama")]
+position = Vector2(88, 216)
+
+[node name="Grama7" parent="Grama" unique_id=1386905119 instance=ExtResource("cena_grama")]
+position = Vector2(104, 216)
+
+[node name="Grama8" parent="Grama" unique_id=1060269079 instance=ExtResource("cena_grama")]
+position = Vector2(120, 216)
+
+[node name="Grama9" parent="Grama" unique_id=451458003 instance=ExtResource("cena_grama")]
+position = Vector2(136, 216)
+
+[node name="Grama10" parent="Grama" unique_id=808763852 instance=ExtResource("cena_grama")]
+position = Vector2(152, 216)
+
+[node name="Grama11" parent="Grama" unique_id=694206239 instance=ExtResource("cena_grama")]
+position = Vector2(168, 216)
+
+[node name="Grama12" parent="Grama" unique_id=1545719997 instance=ExtResource("cena_grama")]
+position = Vector2(184, 216)
+
+[node name="Grama13" parent="Grama" unique_id=1276148277 instance=ExtResource("cena_grama")]
+position = Vector2(200, 216)
+
+[node name="Grama14" parent="Grama" unique_id=510169320 instance=ExtResource("cena_grama")]
+position = Vector2(216, 216)
+
+[node name="Grama15" parent="Grama" unique_id=1595066015 instance=ExtResource("cena_grama")]
+position = Vector2(232, 216)
+
+[node name="Grama16" parent="Grama" unique_id=1734235882 instance=ExtResource("cena_grama")]
+position = Vector2(248, 216)
+
+[node name="Grama17" parent="Grama" unique_id=1923369560 instance=ExtResource("cena_grama")]
+position = Vector2(264, 216)
+
+[node name="Grama18" parent="Grama" unique_id=1137798188 instance=ExtResource("cena_grama")]
+position = Vector2(280, 216)
+
+[node name="Grama19" parent="Grama" unique_id=169554133 instance=ExtResource("cena_grama")]
+position = Vector2(296, 216)
+
+[node name="Grama20" parent="Grama" unique_id=348615908 instance=ExtResource("cena_grama")]
+position = Vector2(312, 216)
+
+[node name="Grama21" parent="Grama" unique_id=1302439666 instance=ExtResource("cena_grama")]
+position = Vector2(328, 216)
+
+[node name="Grama22" parent="Grama" unique_id=1975943612 instance=ExtResource("cena_grama")]
+position = Vector2(344, 216)
+
+[node name="Grama23" parent="Grama" unique_id=1269761128 instance=ExtResource("cena_grama")]
+position = Vector2(360, 216)
+
+[node name="Grama24" parent="Grama" unique_id=1599453772 instance=ExtResource("cena_grama")]
+position = Vector2(376, 216)
+
+[node name="Grama25" parent="Grama" unique_id=1341576191 instance=ExtResource("cena_grama")]
+position = Vector2(392, 216)
+
+[node name="Grama26" parent="Grama" unique_id=1152253506 instance=ExtResource("cena_grama")]
+position = Vector2(408, 216)
+
+[node name="Grama27" parent="Grama" unique_id=1834286534 instance=ExtResource("cena_grama")]
+position = Vector2(424, 216)
+
+[node name="Grama28" parent="Grama" unique_id=1151299726 instance=ExtResource("cena_grama")]
+position = Vector2(440, 216)
+
+[node name="Grama29" parent="Grama" unique_id=682921286 instance=ExtResource("cena_grama")]
+position = Vector2(456, 216)
+
+[node name="Grama30" parent="Grama" unique_id=1484421754 instance=ExtResource("cena_grama")]
+position = Vector2(472, 216)

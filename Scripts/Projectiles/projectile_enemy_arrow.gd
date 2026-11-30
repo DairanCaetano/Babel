@@ -66,6 +66,10 @@ func _on_body_entered(_body) -> void:
 		
 	if _body is TileMapLayer:
 		_destroy_projectile()
+	
+	# 🛡️ Caixa empurrável funciona como escudo: a flecha para nela
+	if _body is PushableObjects:
+		_destroy_projectile()
 
 func _on_interactable_area_entered(_area: Area2D) -> void:
 	if not is_interactable or is_destroyed:

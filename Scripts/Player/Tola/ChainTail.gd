@@ -37,7 +37,7 @@ class_name ChainTail
 
 @export_category("Visibilidade")
 ## Animações da Tola em que o cachecol some (ex.: descanso no save)
-@export var hidden_animations: PackedStringArray = ["Rest", "Resting", "Rise", "Crounch", "AttackCrounch", "Attack_Crounch_Crit"]
+@export var hidden_animations: PackedStringArray = ["Rest", "Resting", "Rise", "Crounch", "AttackCrounch", "Attack_Crounch_Crit", "Teleport"]
 
 @export_category("Render")
 @export var rope_color: Color = Color.WHITE

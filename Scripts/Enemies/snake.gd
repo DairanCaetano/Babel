@@ -93,6 +93,24 @@ var _attack_2_rotations: Array = [0, 90, 180, 270, 360]
 @export var _attack_knockback: Vector2 = Vector2(280, 180)
 @export var snake_health: int = 30
 
+@export_category("Parry")
+## Quanto a cabeça é jogada para trás ao bater na defesa da Tola (px); o pescoço acompanha.
+@export var _parry_knockback_dist: float = 48.0
+## Duração do recuo da cabeça (s).
+@export var _parry_knockback_time: float = 0.2
+## Tempo atordoado depois do recuo, antes de voltar ao idle (s).
+## Tempo parado depois do parry: é a janela para o Counter acertar (s).
+@export var _parry_stun_time: float = 1.0
+## Tempo que a cabeça fica recuada depois do knockback, antes de voltar ao idle (s).
+@export var _parry_recoil_hold: float = 0.3
+
+## Id do ataque atual: o parry incrementa e as esperas do golpe antigo param.
+var _attack_gen: int = 0
+var _snake_tweens: Array[Tween] = []
+var _pendulum_saved_flips: Array = []
+var _is_parry_stunned: bool = false
+var _parry_recoiled: bool = false
+
 func _ready() -> void:
 	super._ready()
 	
@@ -267,6 +285,7 @@ func _process(_delta: float) -> void:
 		
 		$Animation.play("attack_anticipation")
 		_can_attack = false
+		var gen := _attack_gen
 		
 		# ✅ Aviso de ataque poderoso na cabeça, na antecipação do ataque especial
 		if _current_attack == SnakeAttack.SPECIAL:
@@ -275,6 +294,7 @@ func _process(_delta: float) -> void:
 				AttackTellFX.spawn(tell_marker, true, _current_facing_right)
 		
 		await $Animation.animation_finished
+		if gen != _attack_gen: return
 		
 		if _queued_to_die or not _is_alive:
 			return
@@ -282,6 +302,7 @@ func _process(_delta: float) -> void:
 		# ✅ ATAQUE 1 - Linear com pescoço proporcional
 		if _current_attack == SnakeAttack.LINEAR:
 			await _execute_attack_1(_moving_direction, _moving_distance)
+			if gen != _attack_gen: return
 			return
 		
 		# ✅ ATAQUE 2 - PÊNDULO
@@ -290,6 +311,7 @@ func _process(_delta: float) -> void:
 				_attack_2_audio.play()
 			
 			await _perform_pendulum_attack()
+			if gen != _attack_gen: return
 			return
 			
 		# ✅ ATAQUE ESPECIAL - Subida com StunArea
@@ -298,7 +320,7 @@ func _process(_delta: float) -> void:
 				_attack_special_audio.play()
 			
 			for i in range(_objects.size()):
-				var _tween: Tween = get_tree().create_tween()
+				var _tween: Tween = _tw()
 				var _delay: float = i * 0.05
 				
 				_tween.tween_property(
@@ -373,6 +395,7 @@ func _is_player_petrified() -> bool:
 
 # ✅ FUNÇÃO: Executa o Ataque 1
 func _execute_attack_1(_moving_direction: Vector2, _moving_distance: float) -> void:
+	var gen := _attack_gen
 	# ===== ANTECIPAÇÃO DO ATAQUE 1 =====
 	# Movimento em cascata: Neck5 → Neck4 → Neck3 → Neck2 → Neck1 → Head
 	for neck_index in range(_objects.size() - 1, 0, -1):
@@ -383,18 +406,21 @@ func _execute_attack_1(_moving_direction: Vector2, _moving_distance: float) -> v
 		# ✅ APLICAR LIMITAÇÃO NO NECK5
 		neck_target = _get_limited_neck_position(neck_index, neck_target)
 		
-		var neck_tween = get_tree().create_tween()
+		var neck_tween = _tw()
 		neck_tween.tween_property(neck, "position", neck_target, 1.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 		
 		await get_tree().create_timer(0.05).timeout
+		if gen != _attack_gen: return
 	
 	# Cabeça vai para posição de antecipação
 	var head = _objects[0]
-	var anticipation_tween = get_tree().create_tween()
+	var anticipation_tween = _tw()
 	anticipation_tween.tween_property(head, "position", _get_adjusted_position(Vector2(-9, -10)), 1.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 	
 	await anticipation_tween.finished
+	if gen != _attack_gen: return
 	await get_tree().create_timer(0.1).timeout  # Pequena pausa
+	if gen != _attack_gen: return
 	
 	# ===== ATAQUE LINEAR =====
 	_set_head_damage(true)  # dano ligado durante todo o bote
@@ -402,7 +428,7 @@ func _execute_attack_1(_moving_direction: Vector2, _moving_distance: float) -> v
 		_attack_1_audio.play()
 	
 	for i in range(_objects.size()):
-		var _tween: Tween = get_tree().create_tween()
+		var _tween: Tween = _tw()
 		var _segment_distance: float = _moving_distance * _attack_multipliers[i]
 		var target = _moving_direction * _segment_distance
 		
@@ -415,19 +441,21 @@ func _execute_attack_1(_moving_direction: Vector2, _moving_distance: float) -> v
 		).set_ease(Tween.EASE_IN_OUT)
 		
 		await get_tree().create_timer(0.0825).timeout
+		if gen != _attack_gen: return
 		
 	$Animation.play("attack")
 
 
 func _perform_pendulum_attack() -> void:
+	var gen := _attack_gen
 	var head = _objects[0]
 	
 	$Animation.play("attack_anticipation")
 	
 	# ✅ DESABILITAR FLIP.H DURANTE O ATAQUE 2
-	var saved_flip_states = []
+	_pendulum_saved_flips = []
 	for obj in _objects:
-		saved_flip_states.append(obj.flip_h)
+		_pendulum_saved_flips.append(obj.flip_h)
 		# ✅ Flip do lado atual; o espelho da rotação é feito por _get_adjusted_rotation
 		obj.flip_h = _current_facing_right
 	
@@ -438,16 +466,19 @@ func _perform_pendulum_attack() -> void:
 		var neck_target = _get_adjusted_position(Vector2(-9, -40)) * proportion
 		neck_target = _get_limited_neck_position(neck_index, neck_target)
 		
-		var neck_tween = get_tree().create_tween()
+		var neck_tween = _tw()
 		neck_tween.tween_property(neck, "position", neck_target, 0.3).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 		await get_tree().create_timer(0.05).timeout
+		if gen != _attack_gen: return
 	
-	var anticipation_tween = get_tree().create_tween()
+	var anticipation_tween = _tw()
 	anticipation_tween.set_parallel(true)
 	anticipation_tween.tween_property(head, "position", _get_adjusted_position(Vector2(-9, -40)), 0.3).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 	anticipation_tween.tween_property(head, "rotation_degrees", _get_adjusted_rotation(0), 0.3).set_ease(Tween.EASE_OUT)
 	await anticipation_tween.finished
+	if gen != _attack_gen: return
 	await get_tree().create_timer(0.1).timeout
+	if gen != _attack_gen: return
 	
 	# Movimento 2: posição inicial do pêndulo
 	for neck_index in range(_objects.size() - 1, 0, -1):
@@ -456,15 +487,17 @@ func _perform_pendulum_attack() -> void:
 		var neck_target = _get_adjusted_position(Vector2(-100, 5)) * proportion
 		neck_target = _get_limited_neck_position(neck_index, neck_target)
 		
-		var neck_tween = get_tree().create_tween()
+		var neck_tween = _tw()
 		neck_tween.tween_property(neck, "position", neck_target, 0.4).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 		await get_tree().create_timer(0.05).timeout
+		if gen != _attack_gen: return
 	
-	var start_tween = get_tree().create_tween()
+	var start_tween = _tw()
 	start_tween.set_parallel(true)
 	start_tween.tween_property(head, "position", _get_adjusted_position(Vector2(-100, 5)), 0.4).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	start_tween.tween_property(head, "rotation_degrees", _get_adjusted_rotation(0), 0.4).set_ease(Tween.EASE_IN_OUT)
 	await start_tween.finished
+	if gen != _attack_gen: return
 	
 	var speed_normal = 0.3
 	var speed_fast = 0.15
@@ -481,15 +514,17 @@ func _perform_pendulum_attack() -> void:
 			var mid_pos = _get_adjusted_position(Vector2(10, -100)) * proportion
 			mid_pos = _get_limited_neck_position(neck_index, mid_pos)
 			
-			var tween_neck_1 = get_tree().create_tween()
+			var tween_neck_1 = _tw()
 			tween_neck_1.tween_property(neck, "position", mid_pos, speed_normal).set_trans(Tween.TRANS_LINEAR)
 			await get_tree().create_timer(0.05).timeout
+			if gen != _attack_gen: return
 		
-		var tween_head_1 = get_tree().create_tween()
+		var tween_head_1 = _tw()
 		tween_head_1.set_parallel(true)
 		tween_head_1.tween_property(head, "position", _get_adjusted_position(Vector2(10, -100)), speed_normal).set_trans(Tween.TRANS_LINEAR)
 		tween_head_1.tween_property(head, "rotation_degrees", _get_adjusted_rotation(90), speed_normal).set_trans(Tween.TRANS_LINEAR)
 		await tween_head_1.finished
+		if gen != _attack_gen: return
 		
 		for neck_index in range(_objects.size() - 1, 0, -1):
 			var neck = _objects[neck_index]
@@ -497,15 +532,17 @@ func _perform_pendulum_attack() -> void:
 			var end_pos = _get_adjusted_position(Vector2(100, 5)) * proportion
 			end_pos = _get_limited_neck_position(neck_index, end_pos)
 			
-			var tween_neck_2 = get_tree().create_tween()
+			var tween_neck_2 = _tw()
 			tween_neck_2.tween_property(neck, "position", end_pos, speed_fast).set_trans(Tween.TRANS_LINEAR)
 			await get_tree().create_timer(0.05).timeout
+			if gen != _attack_gen: return
 		
-		var tween_head_2 = get_tree().create_tween()
+		var tween_head_2 = _tw()
 		tween_head_2.set_parallel(true)
 		tween_head_2.tween_property(head, "position", _get_adjusted_position(Vector2(100, 5)), speed_fast).set_trans(Tween.TRANS_LINEAR)
 		tween_head_2.tween_property(head, "rotation_degrees", _get_adjusted_rotation(180), speed_fast).set_trans(Tween.TRANS_LINEAR)
 		await tween_head_2.finished
+		if gen != _attack_gen: return
 		
 		if _attack_2_audio:
 			_attack_2_audio.play()
@@ -514,6 +551,7 @@ func _perform_pendulum_attack() -> void:
 		if camera:
 			camera.shake_camera(0.5, 0.15)
 		await get_tree().create_timer(0.1).timeout
+		if gen != _attack_gen: return
 		
 		# ===== VOLTA: Direita → Centro → Esquerda =====
 		for neck_index in range(_objects.size() - 1, 0, -1):
@@ -522,15 +560,17 @@ func _perform_pendulum_attack() -> void:
 			var mid_pos = _get_adjusted_position(Vector2(10, -100)) * proportion
 			mid_pos = _get_limited_neck_position(neck_index, mid_pos)
 			
-			var tween_neck_1 = get_tree().create_tween()
+			var tween_neck_1 = _tw()
 			tween_neck_1.tween_property(neck, "position", mid_pos, speed_fast).set_trans(Tween.TRANS_LINEAR)
 			await get_tree().create_timer(0.05).timeout
+			if gen != _attack_gen: return
 		
-		var tween_head_volta_1 = get_tree().create_tween()
+		var tween_head_volta_1 = _tw()
 		tween_head_volta_1.set_parallel(true)
 		tween_head_volta_1.tween_property(head, "position", _get_adjusted_position(Vector2(10, -100)), speed_fast).set_trans(Tween.TRANS_LINEAR)
 		tween_head_volta_1.tween_property(head, "rotation_degrees", _get_adjusted_rotation(90), speed_fast).set_trans(Tween.TRANS_LINEAR)
 		await tween_head_volta_1.finished
+		if gen != _attack_gen: return
 		
 		for neck_index in range(_objects.size() - 1, 0, -1):
 			var neck = _objects[neck_index]
@@ -538,15 +578,17 @@ func _perform_pendulum_attack() -> void:
 			var end_pos = _get_adjusted_position(Vector2(-100, 5)) * proportion
 			end_pos = _get_limited_neck_position(neck_index, end_pos)
 			
-			var tween_neck_2 = get_tree().create_tween()
+			var tween_neck_2 = _tw()
 			tween_neck_2.tween_property(neck, "position", end_pos, speed_normal).set_trans(Tween.TRANS_LINEAR)
 			await get_tree().create_timer(0.05).timeout
+			if gen != _attack_gen: return
 		
-		var tween_head_volta_2 = get_tree().create_tween()
+		var tween_head_volta_2 = _tw()
 		tween_head_volta_2.set_parallel(true)
 		tween_head_volta_2.tween_property(head, "position", _get_adjusted_position(Vector2(-100, 5)), speed_normal).set_trans(Tween.TRANS_LINEAR)
 		tween_head_volta_2.tween_property(head, "rotation_degrees", _get_adjusted_rotation(0), speed_normal).set_trans(Tween.TRANS_LINEAR)
 		await tween_head_volta_2.finished
+		if gen != _attack_gen: return
 		
 		if _attack_2_audio:
 			_attack_2_audio.play()
@@ -554,10 +596,12 @@ func _perform_pendulum_attack() -> void:
 		if camera:
 			camera.shake_camera(0.5, 0.15)
 		await get_tree().create_timer(0.1).timeout
+		if gen != _attack_gen: return
 	
 	# ✅ RESTAURAR FLIP.H APÓS ATTACK 2
 	for i in range(_objects.size()):
-		_objects[i].flip_h = saved_flip_states[i]
+		_objects[i].flip_h = _pendulum_saved_flips[i]
+	_pendulum_saved_flips = []
 	
 	$Animation.play("attack")
 
@@ -598,6 +642,10 @@ func update_health(_damage: int, _entity) -> void:
 		
 	var tween = get_tree().create_tween()
 	tween.tween_method(_set_shader_blink_intensity, 1.0, 0.0, 0.4)
+	
+	# ⚔️ Counter acertou com ele atordoado pelo parry: agora sim a cabeça recua
+	if _is_parry_stunned and not _parry_recoiled:
+		_parry_recoil()
 	
 	var camera = get_tree().get_first_node_in_group("camera")
 	if camera:
@@ -743,14 +791,14 @@ func _return_to_idle() -> void:
 	var head = _objects[0]
 	
 	# ✅ RESETAR ROTAÇÃO DA CABEÇA
-	var tween = get_tree().create_tween()
+	var tween = _tw()
 	tween.set_parallel(true)
 	tween.tween_property(head, "rotation_degrees", 0, 0.5).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(head, "position", _get_adjusted_position(_idle_positions[0]), 0.5).set_ease(Tween.EASE_IN_OUT)
 	
 	# Retornar demais segmentos
 	for i in range(1, _objects.size()):
-		var _segment_tween: Tween = get_tree().create_tween()
+		var _segment_tween: Tween = _tw()
 		_segment_tween.tween_property(
 			_objects[i], "position", _get_adjusted_position(_idle_positions[i]), 0.5
 		).set_ease(Tween.EASE_IN_OUT)
@@ -764,25 +812,28 @@ func _on_animation_finished(_anim_name: StringName) -> void:
 		return
 		
 	if _anim_name == "attack":
+		var gen := _attack_gen
 		$Animation.play("idle")
 		_set_head_damage(false)  # golpe acabou: cabeça volta a ser inofensiva
 		
 		# ✅ RESETAR ROTAÇÃO DA CABEÇA E VOLTAR PARA IDLE AJUSTADO
 		var head = _objects[0]
-		var head_tween = get_tree().create_tween()
+		var head_tween = _tw()
 		head_tween.set_parallel(true)
 		head_tween.tween_property(head, "rotation_degrees", 0, 1.0).set_ease(Tween.EASE_IN_OUT)
 		head_tween.tween_property(head, "position", _get_adjusted_position(_idle_positions[0]), 1.0).set_ease(Tween.EASE_IN_OUT)
 		
 		for i in range(1, _objects.size()):
-			var _tween: Tween = get_tree().create_tween()
+			var _tween: Tween = _tw()
 			_tween.parallel().tween_property(
 				_objects[i], "position", _get_adjusted_position(_idle_positions[i]), 1.0
 			).set_ease(Tween.EASE_IN_OUT)
 			
 			await get_tree().create_timer(0.0825).timeout
+			if gen != _attack_gen: return
 			
 		await get_tree().create_timer(1.0).timeout
+		if gen != _attack_gen: return
 		_can_attack = true
 
 
@@ -920,3 +971,73 @@ func _on_snakehead_body_entered(body: Node2D) -> void:
 		var player = get_tree().get_first_node_in_group("player")
 		if player:
 			update_health(damage, player)
+
+
+# ===== PARRY =====
+## Cria um tween do ataque e guarda, para o parry poder cortar o golpe.
+func _tw() -> Tween:
+	var t := get_tree().create_tween()
+	_snake_tweens = _snake_tweens.filter(func(x): return x.is_valid())
+	_snake_tweens.append(t)
+	return t
+
+
+func _kill_snake_tweens() -> void:
+	for t in _snake_tweens:
+		if t.is_valid():
+			t.kill()
+	_snake_tweens.clear()
+
+
+## Chamado pela Tola no parry: a cabeça PARA no toque e fica atordoada.
+## O recuo (knockback) só acontece se o Counter acertar durante o atordoamento.
+func apply_parry_effect() -> void:
+	if _queued_to_die or not _is_alive or _is_parry_stunned:
+		return
+	_is_parry_stunned = true
+	_parry_recoiled = false
+	_attack_gen += 1
+	var gen := _attack_gen
+	_kill_snake_tweens()
+	$Animation.stop()
+	_set_head_damage(false)
+	if not _pendulum_saved_flips.is_empty():
+		for i in range(_objects.size()):
+			_objects[i].flip_h = _pendulum_saved_flips[i]
+		_pendulum_saved_flips = []
+
+	# Janela do Counter: parado onde tocou a defesa
+	await get_tree().create_timer(_parry_stun_time).timeout
+	if gen != _attack_gen or _queued_to_die or not _is_alive:
+		return
+	# Se levou o Counter, espera o recuo terminar e segura um instante
+	if _parry_recoiled:
+		await get_tree().create_timer(_parry_knockback_time + _parry_recoil_hold).timeout
+		if gen != _attack_gen or _queued_to_die or not _is_alive:
+			return
+	_return_to_idle()
+	$Animation.play("idle")
+	_is_parry_stunned = false
+	await get_tree().create_timer(1.0).timeout
+	if gen != _attack_gen or _queued_to_die or not _is_alive:
+		return
+	_can_attack = true
+
+
+## Recuo da cabeça (pescoço acompanha) ao levar o Counter atordoado.
+func _parry_recoil() -> void:
+	_parry_recoiled = true
+	var head = _objects[0]
+	# Para trás (lado oposto à Tola) e um pouco para cima, em direção ao corpo
+	var side: float = -1.0 if _current_facing_right else 1.0
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player and absf(head.global_position.x - player.global_position.x) > 0.5:
+		side = signf(head.global_position.x - player.global_position.x)
+	var away := Vector2(side, -0.35).normalized()
+	var t := _tw()
+	t.set_parallel(true)
+	for i in range(_objects.size()):
+		var target: Vector2 = _objects[i].position + away * _parry_knockback_dist * _attack_multipliers[i]
+		if i == 5:
+			target = _get_limited_neck_position(i, target)
+		t.tween_property(_objects[i], "position", target, _parry_knockback_time).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)

@@ -1,16 +1,16 @@
-[gd_scene load_steps=112 format=3 uid="uid://dob71wungryu7"]
+[gd_scene format=3 uid="uid://dob71wungryu7"]
 
-[ext_resource type="Shader" path="res://Shaders/blink.gdshader" id="2_0us57"]
+[ext_resource type="Shader" uid="uid://x85p37fnk4c5" path="res://Shaders/blink.gdshader" id="2_0us57"]
 [ext_resource type="PackedScene" uid="uid://d4lwlukohcc4x" path="res://Scenes/FX/ghost_trail.tscn" id="2_3gt1n"]
-[ext_resource type="Script" path="res://Scripts/Enemies/enemy_contact_damage.gd" id="2_7v70x"]
-[ext_resource type="Script" path="res://Scripts/Enemies/sacerdotiza.gd" id="2_poaom"]
+[ext_resource type="Script" uid="uid://b88qamtji6syk" path="res://Scripts/Enemies/enemy_contact_damage.gd" id="2_7v70x"]
+[ext_resource type="Script" uid="uid://b342ipgosiyc2" path="res://Scripts/Enemies/sacerdotiza.gd" id="2_poaom"]
 [ext_resource type="Texture2D" uid="uid://c31h68pmu6pgi" path="res://sprites/Enemies/Sacerdotiza/Sacerdotiza_Attack_1.png" id="4_myw0n"]
 [ext_resource type="Texture2D" uid="uid://bt3f5glu0foto" path="res://sprites/Enemies/Sacerdotiza/Sacerdotiza_Attack_3.png" id="5_edt64"]
 [ext_resource type="Texture2D" uid="uid://da83qc0kjh3x4" path="res://sprites/Enemies/Sacerdotiza/Sacerdotiza_Attack_2.png" id="5_qwdc1"]
 [ext_resource type="Texture2D" uid="uid://dccsdq7eaqfwl" path="res://sprites/Enemies/Sacerdotiza/Sacerdotiza_Dash.png" id="6_gv8ju"]
 [ext_resource type="Texture2D" uid="uid://7uihqrp3k64v" path="res://sprites/Enemies/Sacerdotiza/Sacerdotiza_Dead.png" id="7_t7vhw"]
 [ext_resource type="Texture2D" uid="uid://cbve8qmexd61h" path="res://sprites/Enemies/Sacerdotiza/Sacerdotiza_Idle.png" id="8_dyh2i"]
-[ext_resource type="Script" path="res://Scripts/Enemies/enemy_attack_area.gd" id="8_siifp"]
+[ext_resource type="Script" uid="uid://kr2odqdasxhj" path="res://Scripts/Enemies/enemy_attack_area.gd" id="8_siifp"]
 [ext_resource type="PackedScene" uid="uid://ccahtwj6g0761" path="res://Scenes/FX/blood_particles.tscn" id="8_we87t"]
 [ext_resource type="Texture2D" uid="uid://drfjekwci88xw" path="res://sprites/Enemies/Sacerdotiza/Sacerdotiza_Walk.png" id="9_e582v"]
 [ext_resource type="PackedScene" uid="uid://culsn2xh2b5k6" path="res://Scenes/FX/blood_rain_particles.tscn" id="9_k4fnx"]
@@ -24,16 +24,30 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4hxnh"]
 shader = ExtResource("2_0us57")
-shader_parameter/blink_style = 1
 shader_parameter/blink_active = false
 shader_parameter/blink_color = Color(1, 1, 1, 1)
 shader_parameter/blink_intensity = 1.0
+shader_parameter/blink_style = 1
 shader_parameter/fire_active = false
 shader_parameter/fire_color = Color(1, 0.6, 0.2, 1)
 shader_parameter/fire_intensity = 0.4
 shader_parameter/rainbow_active = false
 shader_parameter/rainbow_speed = 2.0
 shader_parameter/rainbow_intensity = 0.65
+shader_parameter/outline_active = false
+shader_parameter/outline_color = Color(0.35, 1, 0.45, 1)
+shader_parameter/outline_width = 1.0
+shader_parameter/hit_opacity = 0.6
+shader_parameter/hit_active_fraction = 0.5
+shader_parameter/hit_fade_start = 0.5
+shader_parameter/hit_spread = 3.0
+shader_parameter/hit_color_index = 0.6
+shader_parameter/hit_palette_steps = 12
+shader_parameter/hit_saturation = 0.9
+shader_parameter/hit_keep_shading = 0.7
+shader_parameter/hit_brightness = 1.15
+shader_parameter/hit_cycle_fps = 30.0
+shader_parameter/hit_cycle_step = 0.08
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hxlrx"]
 atlas = ExtResource("4_myw0n")
@@ -405,7 +419,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_pjd7r")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Attack_1",
 "speed": 10.0
 }, {
@@ -464,7 +478,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fhfbq")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Attack_2",
 "speed": 10.0
 }, {
@@ -508,7 +522,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rbfft")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Attack_3",
 "speed": 10.0
 }, {
@@ -516,7 +530,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cgyoe")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Dash",
 "speed": 5.0
 }, {
@@ -593,7 +607,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_shgga")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Dead",
 "speed": 10.0
 }, {
@@ -613,7 +627,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_llrcb")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Idle",
 "speed": 5.0
 }, {
@@ -642,7 +656,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_csh58")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Walk",
 "speed": 5.0
 }]
@@ -651,7 +665,7 @@ animations = [{
 size = Vector2(10, 34)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m42go"]
-size = Vector2(62, 20)
+size = Vector2(110, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0fp46"]
 size = Vector2(17, 44)
@@ -662,10 +676,7 @@ size = Vector2(12, 24)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6whcr"]
 size = Vector2(83, 238)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_step_enemysteparea"]
-size = Vector2(12, 6)
-
-[node name="Sacerdotiza" type="CharacterBody2D" node_paths=PackedStringArray("_texture", "_body_collision", "_hurtbox_collision", "_attack_collision", "_detection_collision", "_chase_area", "_detection_area", "_attack_area", "_hurtbox_detection", "_dodge_timer", "_dodge_cooldown_timer", "_ground_ray", "_wall_ray", "_blood_particles", "_blood_particles_2", "_fade_fx", "_dead_audio", "_dead_scream_audio", "_hit_audio", "_attack_audio", "_voice_attack_audio", "_attack_3_audio")]
+[node name="Sacerdotiza" type="CharacterBody2D" unique_id=128052376 node_paths=PackedStringArray("_texture", "_body_collision", "_hurtbox_collision", "_attack_collision", "_detection_collision", "_chase_area", "_detection_area", "_attack_area", "_hurtbox_detection", "_dodge_timer", "_dodge_cooldown_timer", "_ground_ray", "_wall_ray", "_blood_particles", "_blood_particles_2", "_fade_fx", "_dead_audio", "_dead_scream_audio", "_hit_audio", "_attack_audio", "_voice_attack_audio", "_attack_3_audio")]
 z_index = 10
 collision_layer = 0
 collision_mask = 4
@@ -700,105 +711,101 @@ _attack_audio = NodePath("Audio/AttackAudio")
 _voice_attack_audio = NodePath("Audio/VoiceAttackAudio")
 _attack_3_audio = NodePath("Audio/Attack3Audio")
 
-[node name="Texture" type="AnimatedSprite2D" parent="."]
+[node name="Texture" type="AnimatedSprite2D" parent="." unique_id=630654810]
 material = SubResource("ShaderMaterial_4hxnh")
 sprite_frames = SubResource("SpriteFrames_7ubmp")
 animation = &"Attack_3"
 
-[node name="Collision" type="CollisionShape2D" parent="."]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=350455786]
 position = Vector2(0, 11)
 shape = SubResource("RectangleShape2D_1g6xa")
 
-[node name="DetectionArea" type="Area2D" parent="."]
+[node name="DetectionArea" type="Area2D" parent="." unique_id=319639909]
 collision_layer = 0
 
-[node name="Collision" type="CollisionShape2D" parent="DetectionArea"]
-position = Vector2(-38, 8)
+[node name="Collision" type="CollisionShape2D" parent="DetectionArea" unique_id=384292546]
+position = Vector2(-62, 8)
 shape = SubResource("RectangleShape2D_m42go")
 debug_color = Color(0.268427, 0.633009, 0, 0.42)
 
-[node name="AttackArea" type="Area2D" parent="."]
+[node name="AttackArea" type="Area2D" parent="." unique_id=644256532]
 collision_layer = 0
 script = ExtResource("8_siifp")
 _attack_damage = 15
 
-[node name="Collision" type="CollisionShape2D" parent="AttackArea"]
+[node name="Collision" type="CollisionShape2D" parent="AttackArea" unique_id=533545300]
 position = Vector2(-19, 9)
 rotation = 1.5708
 shape = SubResource("RectangleShape2D_0fp46")
 disabled = true
 debug_color = Color(0.930933, 0.229629, 0.333827, 0.42)
 
-[node name="HurtBox" type="Area2D" parent="."]
+[node name="HurtBox" type="Area2D" parent="." unique_id=1754849576]
 collision_layer = 72
 collision_mask = 5
 script = ExtResource("2_7v70x")
 
-[node name="Collision" type="CollisionShape2D" parent="HurtBox"]
+[node name="Collision" type="CollisionShape2D" parent="HurtBox" unique_id=59329727]
 position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_e23yg")
 debug_color = Color(0.96681, 0.183478, 0, 0.42)
 
-[node name="ChaseArea" type="Area2D" parent="."]
+[node name="ChaseArea" type="Area2D" parent="." unique_id=1281598848]
 
-[node name="Collision" type="CollisionShape2D" parent="ChaseArea"]
+[node name="Collision" type="CollisionShape2D" parent="ChaseArea" unique_id=1379572285]
 position = Vector2(0, 0.5)
 rotation = 1.5708
 shape = SubResource("RectangleShape2D_6whcr")
 debug_color = Color(0.581241, 0.55151, 0, 0.42)
 
-[node name="Audio" type="Node2D" parent="."]
+[node name="Audio" type="Node2D" parent="." unique_id=1865324110]
 
-[node name="AttackAudio" type="AudioStreamPlayer" parent="Audio"]
+[node name="AttackAudio" type="AudioStreamPlayer" parent="Audio" unique_id=1577232090]
 stream = ExtResource("12_inbus")
 volume_db = 5.0
 
-[node name="DeadAudio" type="AudioStreamPlayer" parent="Audio"]
+[node name="DeadAudio" type="AudioStreamPlayer" parent="Audio" unique_id=1375221192]
 stream = ExtResource("13_fibyk")
 
-[node name="DeadScreamAudio" type="AudioStreamPlayer" parent="Audio"]
+[node name="DeadScreamAudio" type="AudioStreamPlayer" parent="Audio" unique_id=1830113006]
 stream = ExtResource("14_7h5tn")
 
-[node name="HitAudio" type="AudioStreamPlayer" parent="Audio"]
+[node name="HitAudio" type="AudioStreamPlayer" parent="Audio" unique_id=1762561963]
 
-[node name="VoiceAttackAudio" type="AudioStreamPlayer" parent="Audio"]
+[node name="VoiceAttackAudio" type="AudioStreamPlayer" parent="Audio" unique_id=1880255959]
 stream = ExtResource("13_kw8m2")
 
-[node name="Attack3Audio" type="AudioStreamPlayer" parent="Audio"]
+[node name="Attack3Audio" type="AudioStreamPlayer" parent="Audio" unique_id=646154208]
 stream = ExtResource("14_s6o5b")
 
-[node name="BloodParticles" parent="." instance=ExtResource("8_we87t")]
+[node name="BloodParticles" parent="." unique_id=1060736832 instance=ExtResource("8_we87t")]
 position = Vector2(13, 2)
 
-[node name="BloodParticles2" parent="." instance=ExtResource("9_k4fnx")]
+[node name="BloodParticles2" parent="." unique_id=434593909 instance=ExtResource("9_k4fnx")]
 position = Vector2(0, 7)
 amount = 100
 explosiveness = 1.0
 randomness = 0.4
 
-[node name="DodgeTimer" type="Timer" parent="."]
+[node name="DodgeTimer" type="Timer" parent="." unique_id=1213645619]
 one_shot = true
 
-[node name="DodgeCooldownTimer" type="Timer" parent="."]
+[node name="DodgeCooldownTimer" type="Timer" parent="." unique_id=312188095]
 one_shot = true
 
-[node name="GroundRay" type="RayCast2D" parent="."]
+[node name="GroundRay" type="RayCast2D" parent="." unique_id=925351118]
 position = Vector2(-21, 28)
-target_position = Vector2(0, 10)
+target_position = Vector2(0, 40)
 collision_mask = 2
 
-[node name="WallRay" type="RayCast2D" parent="."]
+[node name="WallRay" type="RayCast2D" parent="." unique_id=1838932397]
 position = Vector2(-22, 0)
 target_position = Vector2(-10, 0)
 collision_mask = 2
 
-[node name="FireParticles" parent="." instance=ExtResource("19_fqo7e")]
+[node name="FireParticles" parent="." unique_id=1644245712 instance=ExtResource("19_fqo7e")]
 
-[node name="EnemyStepArea" parent="." instance=ExtResource("step_area")]
-
-[node name="CollisionShape2D" parent="EnemyStepArea" index="0"]
-position = Vector2(0, -14)
-shape = SubResource("RectangleShape2D_step_enemysteparea")
+[node name="EnemyStepArea" parent="." unique_id=895718133 instance=ExtResource("step_area")]
 
 [connection signal="body_entered" from="AttackArea" to="AttackArea" method="_on_body_entered"]
 [connection signal="body_entered" from="HurtBox" to="HurtBox" method="_on_body_entered"]

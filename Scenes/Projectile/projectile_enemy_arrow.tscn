@@ -94,7 +94,7 @@ size = Vector2(26, 10)
 
 [node name="ProjectileEnemyShooter" node_paths=PackedStringArray("_sprite", "body_collision", "_arrow_hit_audio") instance=ExtResource("1_ssyyk")]
 collision_layer = 8
-collision_mask = 7
+collision_mask = 1031
 script = ExtResource("2_4ql7e")
 attack_damage = 1
 speed = 300.0

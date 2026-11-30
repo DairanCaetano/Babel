@@ -41,11 +41,12 @@ func _consume(_body: BaseCharacter) -> void:
 	post_dialog_data = {
 		"dialog_type": "skill_followup",
 		"lines": [
-			{"character": "tola", "text": tr("DIALOG_WALL_JUMP_0_TOLA")},
-			{"character": "azazel", "text": tr("DIALOG_WALL_JUMP_1_AZAZEL")},
-			{"character": "tola", "text": tr("DIALOG_WALL_JUMP_2_TOLA")},
-			{"character": "azazel", "text": tr("DIALOG_WALL_JUMP_3_AZAZEL")},
-			{"character": "azazel", "text": tr("DIALOG_WALL_JUMP_4_AZAZEL")}
+			{"character": "azazel", "text": tr("DIALOG_WALL_JUMP_0_AZAZEL")},
+			{"character": "tola", "text": tr("DIALOG_WALL_JUMP_1_TOLA")},
+			{"character": "azazel", "text": tr("DIALOG_WALL_JUMP_2_AZAZEL")},
+			{"character": "tola", "text": tr("DIALOG_WALL_JUMP_3_TOLA")},
+			{"character": "azazel", "text": tr("DIALOG_WALL_JUMP_4_AZAZEL")},
+			{"character": "azazel", "text": tr("DIALOG_WALL_JUMP_5_AZAZEL")}
 		]
 	}
 	

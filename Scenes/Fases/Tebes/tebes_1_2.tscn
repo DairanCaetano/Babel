@@ -2318,7 +2318,7 @@ target_spawn = "SpawnImpulse"
 position = Vector2(56, 288)
 
 [node name="Default" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(973835569) index="1" unique_id=1272180534]
-position = Vector2(2835, 907)
+position = Vector2(2832, 920)
 
 [node name="SpawnTop" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(973835569) index="2" unique_id=1725906366]
 position = Vector2(2589, -98)

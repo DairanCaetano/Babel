@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://n4ltqogvhd6y2"]
+
+[ext_resource type="Script" path="res://efeitos/aberracao/aberracao_cromatica.gd" id="1_ab"]
+[ext_resource type="Shader" path="res://efeitos/aberracao/aberracao_cromatica.gdshader" id="2_ab"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ab"]
+shader = ExtResource("2_ab")
+shader_parameter/intensidade = 0.0
+shader_parameter/deslocamento_max = 4.0
+shader_parameter/radial = true
+shader_parameter/direcao = Vector2(1, 0)
+shader_parameter/raio_inicial = 0.75
+shader_parameter/suavidade = 0.35
+shader_parameter/resolucao_jogo = Vector2(480, 270)
+
+[node name="AberracaoCromatica" type="CanvasLayer" unique_id=955513254]
+visible = false
+script = ExtResource("1_ab")
+
+[node name="Efeito" type="ColorRect" parent="." unique_id=587375644]
+material = SubResource("ShaderMaterial_ab")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

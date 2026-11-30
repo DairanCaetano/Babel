@@ -84,7 +84,7 @@ func _input(event: InputEvent) -> void:
 	if hud and hud.has_node("SaveContainer") and hud.get_node("SaveContainer").visible:
 		return
 	
-	if event.is_action_pressed("move_up"):
+	if event.is_action_pressed("move_up") and not _tola_nadando():
 		var player = get_tree().get_first_node_in_group("player")
 		if player and player.is_on_floor():
 			_trigger_save()
@@ -132,6 +132,9 @@ func _save_current_area_data() -> void:
 	serialization.game_data["save_area_id"] = save_area_id
 	serialization.game_data["position"] = spawn_position
 	
+	# ✈️ Viagem rápida: este save point passa a ser destino (mesmo antes de ter o item)
+	_registrar_destino_viagem(current_level, spawn_position)
+	
 	# ✅ SALVAR MOEDAS (único lugar onde isso acontece!)
 	serialization.game_data["currencies"] = global.currencies.duplicate()
 	
@@ -140,3 +143,22 @@ func _save_current_area_data() -> void:
 	print("  - Save ID: ", save_area_id)
 	print("  - Posição: ", spawn_position)
 	print("  💰 Moedas salvas: ", global.currencies)
+
+## 🌊 Na água a Tola só anda, pula e pausa.
+func _tola_nadando() -> bool:
+	var p = get_tree().get_first_node_in_group("player")
+	return p != null and p.get("_is_swimming") == true
+
+
+## ✈️ Guarda este save point na lista de destinos da viagem rápida.
+func _registrar_destino_viagem(cena: String, pos: Vector2) -> void:
+	if cena.begins_with("uid://"):
+		cena = ResourceUID.uid_to_path(cena)
+	var gd: Dictionary = serialization.game_data
+	if not gd.has("fast_travel_points") or not (gd["fast_travel_points"] is Dictionary):
+		gd["fast_travel_points"] = {}
+	gd["fast_travel_points"][cena.to_lower() + "|" + save_area_id] = {
+		"cena": cena,
+		"id": save_area_id,
+		"pos": pos,
+	}

@@ -95,7 +95,7 @@ func _process(_delta: float) -> void:
 		return
 	
 	# Detectar input para abrir porta
-	if Input.is_action_just_pressed("move_up"):
+	if Input.is_action_just_pressed("move_up") and not _tola_nadando():
 		_trigger_transition()
 
 func _trigger_transition() -> void:
@@ -150,3 +150,8 @@ func _play_door_animation() -> void:
 	else:
 		# Se não tem animação, apenas aguardar um tempo
 		await get_tree().create_timer(0.2).timeout
+
+## 🌊 Na água a Tola só anda, pula e pausa.
+func _tola_nadando() -> bool:
+	var p = get_tree().get_first_node_in_group("player")
+	return p != null and p.get("_is_swimming") == true

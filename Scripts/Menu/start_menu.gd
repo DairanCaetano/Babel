@@ -11,6 +11,15 @@ var _can_press: bool = false
 @export_category("Audio Settings")
 @export var music_start_position: float = 30.0  # ✅ Onde começar a música (ex: 30s)
 
+@export_category("Inatividade")
+## Sem nenhum input por este tempo (s) depois do "Press Start" aparecer: volta para o logo da Cosmos
+@export var idle_return_time: float = 5.0
+## Fade da música ao voltar para o logo (s)
+@export var idle_music_fade: float = 0.5
+
+var _idle_time: float = 0.0
+var _returning: bool = false
+
 func _ready() -> void:
 	get_tree().paused = false
 	print("=== START MENU READY ===")
@@ -31,6 +40,28 @@ func _process(_delta: float) -> void:
 	if _can_press and not _is_button_pressed:
 		if Input.is_action_just_pressed("Inventory"):
 			_on_button_pressed()
+			return
+		# ⏳ Ninguém mexeu em nada: volta para o logo da Cosmos
+		if not _returning and idle_return_time > 0.0:
+			_idle_time += _delta
+			if _idle_time >= idle_return_time:
+				_return_to_logo()
+
+
+## Qualquer tecla, botão do controle, clique ou movimento do analógico zera a contagem.
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey or event is InputEventJoypadButton or event is InputEventMouseButton:
+		if event.is_pressed():
+			_idle_time = 0.0
+	elif event is InputEventJoypadMotion and absf(event.axis_value) > 0.5:
+		_idle_time = 0.0
+
+
+func _return_to_logo() -> void:
+	_returning = true
+	print("⏳ Start Menu parado por ", idle_return_time, "s: voltando para o logo da Cosmos")
+	AudioManager.stop_music(idle_music_fade)
+	get_tree().change_scene_to_file("res://Scenes/Menu/start_cosmos_logo.tscn")
 
 func _on_animation_finished(_anim_name: String) -> void:
 	if _anim_name == "Start":
@@ -39,7 +70,7 @@ func _on_animation_finished(_anim_name: String) -> void:
 		_start_blink_animation()
 
 func _on_button_pressed() -> void:
-	if _is_button_pressed:
+	if _is_button_pressed or _returning:
 		return
 	
 	_is_button_pressed = true

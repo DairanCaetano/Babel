@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bn3nrfkxujoox" path="res://sprites/Enemies/Sacerdote/Sacerdote_Projectile_Charge.png" id="2_jsctt"]
 [ext_resource type="Texture2D" uid="uid://fwsney2fvw6e" path="res://sprites/Enemies/Sacerdote/Sacerdote_Projectile.png" id="3_ra0gc"]
 [ext_resource type="Texture2D" uid="uid://dbj6enacxbcbi" path="res://sprites/Enemies/Sacerdote/Sacerdote_Projectile_Destroyed.png" id="4_iltbb"]
+[ext_resource type="AudioStream" uid="uid://c8nlhwdtl4nnh" path="res://Sound/SFX/EnemiesSound/Berith_flame_IMPACT-Flare Hit_HY_PC-003.ogg" id="snd_berith_flame_hit"]
 
 [sub_resource type="Gradient" id="Gradient_8at8q"]
 offsets = PackedFloat32Array(0, 0.453901, 1)
@@ -186,7 +187,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_s3yre"]
 radius = 8.0
 
-[node name="TrackerProjectile" node_paths=PackedStringArray("_sprite", "_body_collision", "_particle", "_charge_audio", "_idle_audio", "_hit_audio") instance=ExtResource("1_8v3y8")]
+[node name="TrackerProjectile" node_paths=PackedStringArray("_sprite", "_body_collision", "_particle", "_charge_audio", "_idle_audio", "_hit_audio", "_player_hit_audio") instance=ExtResource("1_8v3y8")]
 collision_layer = 72
 collision_mask = 5
 script = ExtResource("2_ef5xw")
@@ -203,6 +204,7 @@ _particle = NodePath("fogo_fx")
 _charge_audio = NodePath("ChargeAudio")
 _idle_audio = NodePath("IdleAudio")
 _hit_audio = NodePath("HitAudio")
+_player_hit_audio = NodePath("PlayerHitAudio")
 
 [node name="fogo_fx" type="GPUParticles2D" parent="." index="0"]
 visible = false
@@ -223,3 +225,7 @@ debug_color = Color(0.998444, 0, 0.14186, 0.42)
 [node name="ChargeAudio" type="AudioStreamPlayer" parent="." index="4"]
 
 [node name="IdleAudio" type="AudioStreamPlayer" parent="." index="5"]
+
+[node name="PlayerHitAudio" type="AudioStreamPlayer" parent="." index="6"]
+stream = ExtResource("snd_berith_flame_hit")
+

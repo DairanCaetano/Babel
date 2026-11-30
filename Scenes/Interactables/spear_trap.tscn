@@ -1,8 +1,10 @@
-[gd_scene load_steps=14 format=3 uid="uid://145r6otn3agc"]
+[gd_scene load_steps=16 format=3 uid="uid://145r6otn3agc"]
 
 [ext_resource type="Script" path="res://Scripts/Interactables/spear_trap.gd" id="1_uxwkx"]
 [ext_resource type="Texture2D" uid="uid://bc3ytj8omke4u" path="res://sprites/Environment/EGITO/Hazards_Egito_Lanças_v01.png" id="2_psjoj"]
 [ext_resource type="Script" path="res://Scripts/Enemies/enemy_attack_area.gd" id="2_w8hd5"]
+[ext_resource type="AudioStream" path="res://Sound/SFX/InteractablesSound/Activate_trap_freesound_community-old-camera-80949.ogg" id="snd_activate"]
+[ext_resource type="AudioStream" path="res://Sound/SFX/InteractablesSound/Spear_Trap_slash_750490__artninja__throwing_projectile_blades_and_deflecting_sounds.ogg" id="snd_slash"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lsxvt"]
 size = Vector2(45, 3)
@@ -296,13 +298,15 @@ size = Vector2(45, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2hhi4"]
 size = Vector2(45, 17)
 
-[node name="SpearTrap" type="RigidBody2D" node_paths=PackedStringArray("animation_player", "trigger_area", "lift_area")]
+[node name="SpearTrap" type="RigidBody2D" node_paths=PackedStringArray("animation_player", "trigger_area", "lift_area", "activate_audio", "slash_audio")]
 collision_layer = 0
 collision_mask = 1024
 script = ExtResource("1_uxwkx")
 animation_player = NodePath("Anim")
 trigger_area = NodePath("triggerArea")
 lift_area = NodePath("LiftArea")
+activate_audio = NodePath("ActivateAudio")
+slash_audio = NodePath("SlashAudio")
 
 [node name="Collision" type="CollisionShape2D" parent="."]
 position = Vector2(-0.5, 14.5)
@@ -337,6 +341,12 @@ texture = ExtResource("2_psjoj")
 hframes = 6
 
 [node name="DamageAudio" type="AudioStreamPlayer" parent="."]
+
+[node name="ActivateAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("snd_activate")
+
+[node name="SlashAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("snd_slash")
 
 [node name="LiftArea" type="Area2D" parent="."]
 collision_layer = 16

@@ -50,6 +50,12 @@ enum State {
 @export var _hit_audio: AudioStreamPlayer
 @export var _dead_audio: AudioStreamPlayer
 @export var _dead_scream_audio: AudioStreamPlayer
+## Começo da animação de ataque (conjurando)
+@export var _cast_audio: AudioStreamPlayer
+## Momento do teleporte (some e reaparece)
+@export var _teleport_audio: AudioStreamPlayer
+## Bola de fogo instanciada
+@export var _fireball_audio: AudioStreamPlayer
 
 var current_state: State = State.IDLE
 var current_health: int
@@ -279,6 +285,8 @@ func _on_state_timer_timeout() -> void:
 				# a transição pra Teleport_out está garantida.
 				_wait_timer.start()
 				_texture.play("Attack")
+				if _cast_audio:
+					_cast_audio.play()
 				_perform_attack()
 
 		State.TELEPORT_OUT:
@@ -302,6 +310,8 @@ func _vanish_and_reappear() -> void:
 	# só cuida de ficar invisível de fato, se mover, e reaparecer visível.
 	print("🌀 [Sacerdote] Vanish and reappear disparado. Estado atual: ", current_state)
 	_set_visible(false)
+	if _teleport_audio:
+		_teleport_audio.play()
 	_teleport_to_new_position()
 	print("🌀 [Sacerdote] Nova posição: ", global_position)
 	current_state = State.TELEPORT_IN
@@ -338,6 +348,8 @@ func _perform_attack() -> void:
 
 	get_tree().current_scene.add_child(projectile)
 	projectile.global_position = _projectile_spawn_point.global_position
+	if _fireball_audio:
+		_fireball_audio.play()
 
 	if projectile.has_method("set_target"):
 		projectile.set_target(target)

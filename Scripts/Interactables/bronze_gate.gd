@@ -22,7 +22,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if player_in_range and not is_open:
-		if Input.is_action_just_pressed("move_up"):
+		if Input.is_action_just_pressed("move_up") and not _tola_nadando():
 			open_gate()
 
 func _on_interaction_area_body_entered(body: Node2D) -> void:
@@ -53,3 +53,8 @@ func open_gate() -> void:
 func disable_collision() -> void:
 	door_collision.set_collision_layer_value(5, false)
 	door_collision.set_collision_mask_value(1, false)
+
+## 🌊 Na água a Tola só anda, pula e pausa.
+func _tola_nadando() -> bool:
+	var p = get_tree().get_first_node_in_group("player")
+	return p != null and p.get("_is_swimming") == true

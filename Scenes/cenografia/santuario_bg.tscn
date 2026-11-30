@@ -1,11 +1,22 @@
-[gd_scene format=3 uid="uid://30nud0ru6jo2r"]
+[gd_scene format=3 uid="uid://bxsq8mc374krf"]
 
-[ext_resource type="Shader" path="res://Shaders/santuario_bg_julia.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://dbxxjc1x6lo3y" path="res://Shaders/santuario_bg_julia.gdshader" id="1_shader"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_julia"]
 shader = ExtResource("1_shader")
 shader_parameter/color_theme = 0
-shader_parameter/aspect_ratio = 1.7778
+shader_parameter/time_scale = 0.03800000110648
+shader_parameter/color_speed = 1.54400007334
+shader_parameter/zoom = 1.55200004997
+shader_parameter/c_radius = 0.7885
+shader_parameter/euler_twist = 1.5470000734825
+shader_parameter/max_iter = 8
+shader_parameter/pan_x = 0.0
+shader_parameter/pan_y = 0.0
+shader_parameter/glow_strength = 1.4
+shader_parameter/vignette_strength = 0.8
+shader_parameter/shimmer_strength = 0.4
+shader_parameter/aspect_ratio = 1.6630000552425
 
 [node name="Santuario_BG" type="CanvasLayer" unique_id=193413096]
 layer = -10

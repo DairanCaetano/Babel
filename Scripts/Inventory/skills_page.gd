@@ -47,7 +47,7 @@ func initialize() -> void:
 	print("🎮 UISkills inicializada como página do inventário")
 	
 	# ✅ Criar array de slots na ordem de navegação
-	_skill_slots = [_dash_slot, _wall_jump_slot, _hook_slot, _enemy_step_slot, _speed_boost_slot]
+	_skill_slots = [_wall_jump_slot, _dash_slot, _hook_slot, _speed_boost_slot, _enemy_step_slot]
 	
 	# ✅ Carregar habilidades salvas
 	restore_skills_from_save()

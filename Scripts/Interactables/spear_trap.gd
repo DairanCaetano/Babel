@@ -5,6 +5,10 @@ extends RigidBody2D
 @export var animated_sprite: AnimatedSprite2D
 @export var trigger_area: Area2D
 @export var lift_area: Area2D
+## Som ao ser ativada (Tola pisa no gatilho)
+@export var activate_audio: AudioStreamPlayer
+## Som quando as lanças saem (área de ataque ligada)
+@export var slash_audio: AudioStreamPlayer
 
 @export var lift_impulse: float = -350.0
 
@@ -25,6 +29,8 @@ func _on_trigger_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") and not _triggered:
 		_triggered = true
 		animation_player.play("Activate")
+		if activate_audio:
+			activate_audio.play()
 
 
 func _on_animation_finished(anim_name: StringName) -> void:
@@ -33,6 +39,8 @@ func _on_animation_finished(anim_name: StringName) -> void:
 			_is_attacking = true
 			lift_area.monitoring = true   # ← liga colisão de lift
 			animation_player.play("Attack")
+			if slash_audio:
+				slash_audio.play()
 		"Attack":
 			_is_attacking = false
 			lift_area.monitoring = false  # ← desliga colisão de lift

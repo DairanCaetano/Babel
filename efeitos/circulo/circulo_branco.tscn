@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ah5tvoos36vp5"]
+
+[ext_resource type="Script" path="res://efeitos/circulo/circulo_branco.gd" id="1_circ"]
+[ext_resource type="Shader" path="res://efeitos/circulo/circulo_branco.gdshader" id="2_circ"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_circ"]
+shader = ExtResource("2_circ")
+shader_parameter/centro = Vector2(240, 135)
+shader_parameter/raio = 0.0
+shader_parameter/cor = Color(1, 1, 1, 1)
+shader_parameter/resolucao_jogo = Vector2(480, 270)
+
+[node name="CirculoBranco" type="CanvasLayer" unique_id=923669135]
+visible = false
+script = ExtResource("1_circ")
+
+[node name="Circulo" type="ColorRect" parent="." unique_id=1924202831]
+material = SubResource("ShaderMaterial_circ")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

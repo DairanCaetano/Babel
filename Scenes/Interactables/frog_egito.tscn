@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b5oxjyvemqp2d"]
+
+[ext_resource type="Script" path="res://Scripts/Interactables/frog_egito.gd" id="1_frog"]
+[ext_resource type="Texture2D" uid="uid://clg3cyd0bnyn2" path="res://sprites/Interactables/Babel_Frog_Egito_v01.png" id="2_frog"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(8, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_detect"]
+size = Vector2(32, 20)
+
+[node name="FrogEgito" type="CharacterBody2D" unique_id=1005024452]
+collision_layer = 0
+collision_mask = 546
+script = ExtResource("1_frog")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=350795878]
+texture_filter = 1
+texture = ExtResource("2_frog")
+hframes = 3
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1635401535]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Detection" type="Area2D" parent="." unique_id=1393335818]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="Detection" unique_id=1352001323]
+position = Vector2(0, 0)
+shape = SubResource("RectangleShape2D_detect")

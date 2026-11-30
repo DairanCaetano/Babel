@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://i03rqseqj60wj"]
+
+[ext_resource type="Script" path="res://efeitos/varal/varal.gd" id="1_varal"]
+
+[node name="TesteVaral" type="Node2D"]
+
+[node name="Fundo" type="ColorRect" parent="."]
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(0.36, 0.55, 0.7, 1)
+
+[node name="Varal" type="Node2D" parent="."]
+position = Vector2(100, 60)
+script = ExtResource("1_varal")
+ponto_final = Vector2(280, 0)
+
+[node name="VaralCurto" type="Node2D" parent="."]
+position = Vector2(60, 150)
+script = ExtResource("1_varal")
+ponto_final = Vector2(140, 20)
+flacidez = 10.0
+quantidade = 4
+vento_forca = 2.0

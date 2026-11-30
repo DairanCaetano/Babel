@@ -8,6 +8,8 @@ class_name Torreta
 @export var texture: AnimatedSprite2D
 @export var fire_point: Marker2D
 @export var hurt_box: Area2D
+## Som do disparo (toca quando o projétil sai)
+@export var shoot_audio: AudioStreamPlayer
 
 @export_category("Health System")
 @export var _enemy_health: int = 10
@@ -107,6 +109,8 @@ func _fire_projectile():
 	var direction = Vector2(1 if is_facing_right else -1, 0)
 	if projectile.has_method("setup"):
 		projectile.setup(direction, projectile_speed)
+	if shoot_audio:
+		shoot_audio.play()
 
 func _on_detection_area_body_entered(body: Node2D) -> void:
 	if body is BaseCharacter and _is_alive:

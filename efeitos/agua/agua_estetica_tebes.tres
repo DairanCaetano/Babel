@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://glu38dra5a7d"]
+
+[ext_resource type="Shader" uid="uid://b106sq7b7sd1q" path="res://efeitos/agua/agua_estetica.gdshader" id="1_agua"]
+
+[resource]
+shader = ExtResource("1_agua")
+shader_parameter/superficie_uv_y = 0.5
+shader_parameter/px_para_uv = Vector2(0.002083, 0.003704)
+shader_parameter/cor_superficie_ref = Color(0.75, 0.92, 1, 0.9)
+shader_parameter/reflexo_forca = 0.5
+shader_parameter/reflexo_alcance = 40.0
+shader_parameter/reflexo_tinta = Color(0.6, 0.8, 1, 1)
+shader_parameter/ondulacao_px = 1.0
+shader_parameter/ondulacao_crescimento = 0.05
+shader_parameter/ondulacao_frequencia = 0.7
+shader_parameter/ondulacao_velocidade = 3.0
+shader_parameter/fundo_cor = Color(0.02, 0.05, 0.14, 1)
+shader_parameter/fundo_forca = 0.7
+shader_parameter/fundo_alcance = 60.0
+shader_parameter/fundo_degraus = 4
+shader_parameter/faixas_cor = Color(0.6, 0.85, 1, 1)
+shader_parameter/faixas_forca = 0.35
+shader_parameter/faixas_alcance = 24.0
+shader_parameter/faixas_tamanho = 24.0
+shader_parameter/faixas_velocidade = -1.5
+shader_parameter/faixas_variacao = 0.75
+shader_parameter/faixas_limiar = 0.3

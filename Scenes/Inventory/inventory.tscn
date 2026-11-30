@@ -414,47 +414,6 @@ theme_override_constants/h_separation = 64
 theme_override_constants/v_separation = 40
 columns = 5
 
-[node name="Dashslot" type="Button" parent="SkillsPage/GridContainer" unique_id=880368550]
-layout_mode = 2
-flat = true
-
-[node name="SkillSlotTexture" type="TextureRect" parent="SkillsPage/GridContainer/Dashslot" unique_id=124775371]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("19_mw46c")
-stretch_mode = 2
-
-[node name="SlotTexture" type="TextureRect" parent="SkillsPage/GridContainer/Dashslot" unique_id=610503493]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 32.0
-
-[node name="ItemTexture" type="TextureRect" parent="SkillsPage/GridContainer/Dashslot/SlotTexture" unique_id=1947659457]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="SlotSelected" type="TextureRect" parent="SkillsPage/GridContainer/Dashslot" unique_id=719268961]
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 32.0
-texture = ExtResource("19_guthh")
-expand_mode = 1
-stretch_mode = 3
-
 [node name="WallJumpSlot" type="Button" parent="SkillsPage/GridContainer" unique_id=1881274624]
 layout_mode = 2
 flat = true
@@ -489,6 +448,47 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="SlotSelected" type="TextureRect" parent="SkillsPage/GridContainer/WallJumpSlot" unique_id=352363080]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = ExtResource("19_guthh")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Dashslot" type="Button" parent="SkillsPage/GridContainer" unique_id=880368550]
+layout_mode = 2
+flat = true
+
+[node name="SkillSlotTexture" type="TextureRect" parent="SkillsPage/GridContainer/Dashslot" unique_id=124775371]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("19_mw46c")
+stretch_mode = 2
+
+[node name="SlotTexture" type="TextureRect" parent="SkillsPage/GridContainer/Dashslot" unique_id=610503493]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+
+[node name="ItemTexture" type="TextureRect" parent="SkillsPage/GridContainer/Dashslot/SlotTexture" unique_id=1947659457]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlotSelected" type="TextureRect" parent="SkillsPage/GridContainer/Dashslot" unique_id=719268961]
 layout_mode = 0
 offset_right = 32.0
 offset_bottom = 32.0
@@ -538,48 +538,6 @@ texture = ExtResource("19_guthh")
 expand_mode = 1
 stretch_mode = 3
 
-[node name="EnemyStepSlot" type="Button" parent="SkillsPage/GridContainer" unique_id=137094358]
-layout_mode = 2
-flat = true
-
-[node name="SkillSlotTexture" type="TextureRect" parent="SkillsPage/GridContainer/EnemyStepSlot" unique_id=243156719]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("19_mw46c")
-stretch_mode = 2
-
-[node name="SlotTexture" type="TextureRect" parent="SkillsPage/GridContainer/EnemyStepSlot" unique_id=162686591]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 32.0
-
-[node name="ItemTexture" type="TextureRect" parent="SkillsPage/GridContainer/EnemyStepSlot/SlotTexture" unique_id=1329036820]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="SlotSelected" type="TextureRect" parent="SkillsPage/GridContainer/EnemyStepSlot" unique_id=675867307]
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 32.0
-texture = ExtResource("19_guthh")
-expand_mode = 1
-stretch_mode = 3
-
 [node name="RunFastSlot" type="Button" parent="SkillsPage/GridContainer" unique_id=1957509858]
 layout_mode = 2
 flat = true
@@ -615,6 +573,48 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="SlotSelected" type="TextureRect" parent="SkillsPage/GridContainer/RunFastSlot" unique_id=878217235]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = ExtResource("19_guthh")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="EnemyStepSlot" type="Button" parent="SkillsPage/GridContainer" unique_id=137094358]
+layout_mode = 2
+flat = true
+
+[node name="SkillSlotTexture" type="TextureRect" parent="SkillsPage/GridContainer/EnemyStepSlot" unique_id=243156719]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("19_mw46c")
+stretch_mode = 2
+
+[node name="SlotTexture" type="TextureRect" parent="SkillsPage/GridContainer/EnemyStepSlot" unique_id=162686591]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+
+[node name="ItemTexture" type="TextureRect" parent="SkillsPage/GridContainer/EnemyStepSlot/SlotTexture" unique_id=1329036820]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlotSelected" type="TextureRect" parent="SkillsPage/GridContainer/EnemyStepSlot" unique_id=675867307]
 layout_mode = 0
 offset_right = 32.0
 offset_bottom = 32.0

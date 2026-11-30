@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://bqc1n2eaq3oku" path="res://sprites/Cinematics/Cinemactic_Intro_Tola_Azazel.png" id="4_60ia5"]
 [ext_resource type="Texture2D" uid="uid://dnmpf8ef5hjwm" path="res://sprites/Cinematics/Cinemactic_Intro_8.png" id="4_krivq"]
 [ext_resource type="Script" uid="uid://i05g2j2ot1sh" path="res://Scripts/Cinematic/control_text_intro.gd" id="5_naw84"]
-[ext_resource type="PackedScene" uid="uid://cl4rtqrag8jfq" path="res://Scenes/FX/crt_screen_fx.tscn" id="7_6l64q"]
 [ext_resource type="FontFile" uid="uid://dxlfd4ne1nryl" path="res://Fonts/alagard/alagard.ttf" id="7_vhjo8"]
 [ext_resource type="Shader" uid="uid://dybukr3hn2o1f" path="res://Shaders/heat.gdshader" id="8_ob4hx"]
 [ext_resource type="Texture2D" uid="uid://dafj3nbilqtyn" path="res://sprites/FX/NEBLINA/Babel_FX_Effects_ Fog_v06.png" id="9_hi2ta"]
@@ -391,8 +390,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="CRT_Screen_FX" parent="." unique_id=2096075572 instance=ExtResource("7_6l64q")]
 
 [node name="TextureTower" type="Sprite2D" parent="." unique_id=1821912896]
 position = Vector2(240, 540)

@@ -58,6 +58,7 @@
 [ext_resource type="Script" uid="uid://d0e7616n2ic4y" path="res://Scripts/Player/Tola/player_skills.gd" id="42_snmh8"]
 [ext_resource type="Texture2D" uid="uid://csua3bvys4ti7" path="res://sprites/Player/Tola/ARREMESSO/Tola_Arremesso_Chicote_Tola_v03.png" id="42_x670a"]
 [ext_resource type="Texture2D" uid="uid://b7t3parr7f8i3" path="res://sprites/Player/Tola/ARREMESSO/Tola_Arremesso_Chicote_Tola_v01.png" id="43_1d76s"]
+[ext_resource type="Texture2D" uid="uid://dfwckdf2clu0i" path="res://sprites/Player/Tola/NADAR/Tola_Swim_2_v02.png" id="44_kv1jh"]
 [ext_resource type="Texture2D" uid="uid://cc6iani1w0nty" path="res://sprites/Player/Tola/ARREMESSO/Tola_Arremesso_Chicote_Tola_v04.png" id="44_obxb0"]
 [ext_resource type="PackedScene" uid="uid://bs8y3hnpuuhnm" path="res://Scenes/FX/fire_activation_effect.tscn" id="44_smb28"]
 [ext_resource type="PackedScene" uid="uid://dsq61ji5j683s" path="res://Scenes/FX/fire_attack_effect_1.tscn" id="45_vejxy"]
@@ -74,6 +75,7 @@
 [ext_resource type="AudioStream" uid="uid://cfhymec6c1vah" path="res://Sound/SFX/PlayerSound/_Attack_Short_Mono_04.ogg" id="58_maxjr"]
 [ext_resource type="AudioStream" uid="uid://ds34o6u17cjmg" path="res://Sound/SFX/PlayerSound/_Attack_Short_Mono_05.ogg" id="59_oyqoo"]
 [ext_resource type="AudioStream" uid="uid://6l4i0w4mwbpt" path="res://Sound/SFX/PlayerSound/HitObject.ogg" id="59_vpx17"]
+[ext_resource type="AudioStream" path="res://Sound/SFX/PlayerSound/Hit_Base_v02_DSGNImpt_EXPLOSION-Pyro Burst_HY_PC-002.ogg" id="57_hitbase"]
 [ext_resource type="AudioStream" uid="uid://b2oe1yjequ5pe" path="res://Sound/SFX/PlayerSound/Counter_Attack_Mono_08.ogg" id="61_88uw0"]
 [ext_resource type="AudioStream" uid="uid://cernx2wl1jupe" path="res://Sound/SFX/PlayerSound/10_human_special_atk_1.ogg" id="61_a3h76"]
 [ext_resource type="AudioStream" uid="uid://uswnurlhacf4" path="res://Sound/SFX/PlayerSound/15_human_dash_2.ogg" id="61_cv76d"]
@@ -88,7 +90,8 @@
 [ext_resource type="AudioStream" uid="uid://dhnodgys7t4b2" path="res://Sound/SFX/PlayerSound/Fire Torch Loop.ogg" id="72_uv6w3"]
 [ext_resource type="Script" uid="uid://2wmgd3qskb8s" path="res://Scripts/Player/Tola/ChainTail.gd" id="77_jrywh"]
 [ext_resource type="PackedScene" uid="uid://8qljxy36uoo4" path="res://Scenes/Player/Tola/item_effects.tscn" id="90_itemfx"]
-[ext_resource type="Texture2D" path="res://sprites/Player/Tola/EMPURRAR/Tola_Empurrar_v01.png" id="push_tex"]
+[ext_resource type="Texture2D" uid="uid://c0khnluxdhkgu" path="res://sprites/Player/Tola/EMPURRAR/Tola_Empurrar_v01.png" id="push_tex"]
+[ext_resource type="Texture2D" path="res://sprites/FX/DIVERSOS/Tola_Teleport_Fx_v01.png" id="tola_tp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jmx8c"]
 shader = ExtResource("2_ryd4d")
@@ -943,6 +946,30 @@ region = Rect2(360, 0, 90, 60)
 atlas = ExtResource("25_vk4ks")
 region = Rect2(90, 0, 90, 60)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_push0"]
+atlas = ExtResource("push_tex")
+region = Rect2(0, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_push1"]
+atlas = ExtResource("push_tex")
+region = Rect2(90, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_push2"]
+atlas = ExtResource("push_tex")
+region = Rect2(180, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_push3"]
+atlas = ExtResource("push_tex")
+region = Rect2(270, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_push4"]
+atlas = ExtResource("push_tex")
+region = Rect2(360, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_push5"]
+atlas = ExtResource("push_tex")
+region = Rect2(450, 0, 90, 60)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_dt305"]
 atlas = ExtResource("25_bj07i")
 region = Rect2(0, 0, 90, 60)
@@ -1103,6 +1130,34 @@ region = Rect2(0, 0, 90, 60)
 atlas = ExtResource("31_4f8p7")
 region = Rect2(90, 0, 90, 60)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_cus6b"]
+atlas = ExtResource("44_kv1jh")
+region = Rect2(0, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvgdj"]
+atlas = ExtResource("44_kv1jh")
+region = Rect2(90, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2nqk"]
+atlas = ExtResource("44_kv1jh")
+region = Rect2(180, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n45lu"]
+atlas = ExtResource("44_kv1jh")
+region = Rect2(270, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aigdm"]
+atlas = ExtResource("44_kv1jh")
+region = Rect2(360, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kk5c"]
+atlas = ExtResource("44_kv1jh")
+region = Rect2(450, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3dji"]
+atlas = ExtResource("44_kv1jh")
+region = Rect2(540, 0, 90, 60)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_dje4u"]
 atlas = ExtResource("9_c6cqp")
 region = Rect2(0, 0, 90, 60)
@@ -1207,54 +1262,47 @@ region = Rect2(0, 0, 90, 60)
 atlas = ExtResource("44_obxb0")
 region = Rect2(90, 0, 90, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_push0"]
-atlas = ExtResource("push_tex")
+[sub_resource type="AtlasTexture" id="AtlasTexture_tola_tp_0"]
+atlas = ExtResource("tola_tp")
 region = Rect2(0, 0, 90, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_push1"]
-atlas = ExtResource("push_tex")
+[sub_resource type="AtlasTexture" id="AtlasTexture_tola_tp_1"]
+atlas = ExtResource("tola_tp")
 region = Rect2(90, 0, 90, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_push2"]
-atlas = ExtResource("push_tex")
+[sub_resource type="AtlasTexture" id="AtlasTexture_tola_tp_2"]
+atlas = ExtResource("tola_tp")
 region = Rect2(180, 0, 90, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_push3"]
-atlas = ExtResource("push_tex")
+[sub_resource type="AtlasTexture" id="AtlasTexture_tola_tp_3"]
+atlas = ExtResource("tola_tp")
 region = Rect2(270, 0, 90, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_push4"]
-atlas = ExtResource("push_tex")
+[sub_resource type="AtlasTexture" id="AtlasTexture_tola_tp_4"]
+atlas = ExtResource("tola_tp")
 region = Rect2(360, 0, 90, 60)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_push5"]
-atlas = ExtResource("push_tex")
-region = Rect2(450, 0, 90, 60)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3x06b"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_push0")
+"texture": SubResource("AtlasTexture_tola_tp_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_push1")
+"texture": SubResource("AtlasTexture_tola_tp_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_push2")
+"texture": SubResource("AtlasTexture_tola_tp_2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_push3")
+"texture": SubResource("AtlasTexture_tola_tp_3")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_push4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_push5")
+"texture": SubResource("AtlasTexture_tola_tp_4")
 }],
-"loop": true,
-"name": &"Push",
-"speed": 8.0
+"loop": false,
+"name": &"Teleport",
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -2023,6 +2071,29 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_push0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_push1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_push2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_push3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_push4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_push5")
+}],
+"loop": 1,
+"name": &"Push",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("17_a66gh")
 }, {
 "duration": 1.0,
@@ -2201,6 +2272,32 @@ animations = [{
 }],
 "loop": 0,
 "name": &"StopRun",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cus6b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvgdj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2nqk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n45lu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aigdm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6kk5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r3dji")
+}],
+"loop": 1,
+"name": &"Swim",
 "speed": 10.0
 }, {
 "frames": [{
@@ -2611,7 +2708,7 @@ process_mode = 3
 z_index = 10
 material = SubResource("ShaderMaterial_frix6")
 sprite_frames = SubResource("SpriteFrames_3x06b")
-animation = &"Knockback"
+animation = &"Idle"
 script = ExtResource("6_bcpfw")
 _character = NodePath("..")
 _attack_area_collision = NodePath("../AttackArea/Collision")
@@ -2747,7 +2844,7 @@ stream = ExtResource("56_384p2")
 volume_db = -10.0
 
 [node name="HitAudio" type="AudioStreamPlayer" parent="CharacterAudio" unique_id=1919898277]
-stream = ExtResource("57_vwnkc")
+stream = ExtResource("57_hitbase")
 volume_db = -4.0
 
 [node name="HitObjectAudio" type="AudioStreamPlayer" parent="CharacterAudio" unique_id=1706325761]

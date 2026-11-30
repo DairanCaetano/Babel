@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://b0fahl0l3cie7"]
 
 [ext_resource type="Texture2D" uid="uid://cvfkswuoi5kgi" path="res://sprites/Enemies/Sacerdote/Sacerdote_attack.png" id="1_4xu1j"]
+[ext_resource type="AudioStream" uid="uid://cr5t542iqg42w" path="res://Sound/SFX/EnemiesSound/Cast_Magic_2_DSGNMisc_HIT-Laser Electric Zap_HY_PC-005.ogg" id="snd_cast"]
+[ext_resource type="AudioStream" uid="uid://dcfr1g83u0mub" path="res://Sound/SFX/EnemiesSound/Magic_Teleport_1_DSGNMisc_HIT-Zap Metal_HY_PC-002.ogg" id="snd_tele"]
+[ext_resource type="AudioStream" uid="uid://ctxnisw5koxn8" path="res://Sound/SFX/EnemiesSound/Fira_ball_1_DSGNImpt_EXPLOSION-Fire Hit_HY_PC-003.ogg" id="snd_fire"]
 [ext_resource type="Script" uid="uid://c7y0re2grqli8" path="res://Scripts/Enemies/sacerdote.gd" id="1_q71vp"]
 [ext_resource type="Shader" uid="uid://x85p37fnk4c5" path="res://Shaders/blink.gdshader" id="2_ifqwt"]
 [ext_resource type="Texture2D" uid="uid://ote2fgnthv4k" path="res://sprites/Enemies/Sacerdote/Sacerdote_Dead.png" id="2_ysie1"]
@@ -298,7 +301,7 @@ size = Vector2(19, 42)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_step_enemysteparea"]
 size = Vector2(19, 6)
 
-[node name="Sacerdote" type="CharacterBody2D" unique_id=960962831 node_paths=PackedStringArray("_texture", "_body_collision", "_detection_area", "_hurtbox", "_hurtbox_collision", "_projectile_spawn_point", "_hit_audio", "_dead_audio", "_dead_scream_audio")]
+[node name="Sacerdote" type="CharacterBody2D" unique_id=960962831 node_paths=PackedStringArray("_texture", "_body_collision", "_detection_area", "_hurtbox", "_hurtbox_collision", "_projectile_spawn_point", "_hit_audio", "_dead_audio", "_dead_scream_audio", "_cast_audio", "_teleport_audio", "_fireball_audio")]
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("1_q71vp")
@@ -313,6 +316,9 @@ _projectile_spawn_point = NodePath("Marker2D")
 _hit_audio = NodePath("HitAudio")
 _dead_audio = NodePath("DeadAudio")
 _dead_scream_audio = NodePath("DeadScreamAudio")
+_cast_audio = NodePath("CastAudio")
+_teleport_audio = NodePath("TeleportAudio")
+_fireball_audio = NodePath("FireballAudio")
 
 [node name="Texture" type="AnimatedSprite2D" parent="." unique_id=215663876]
 material = SubResource("ShaderMaterial_xgjk7")
@@ -346,6 +352,15 @@ debug_color = Color(0.996951, 0, 0.176392, 0.42)
 [node name="DeadAudio" type="AudioStreamPlayer" parent="." unique_id=360004663]
 
 [node name="DeadScreamAudio" type="AudioStreamPlayer" parent="." unique_id=864752738]
+
+[node name="CastAudio" type="AudioStreamPlayer" parent="." unique_id=180541828]
+stream = ExtResource("snd_cast")
+
+[node name="TeleportAudio" type="AudioStreamPlayer" parent="." unique_id=1465683336]
+stream = ExtResource("snd_tele")
+
+[node name="FireballAudio" type="AudioStreamPlayer" parent="." unique_id=234378702]
+stream = ExtResource("snd_fire")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=92520955]
 position = Vector2(-13, 1)

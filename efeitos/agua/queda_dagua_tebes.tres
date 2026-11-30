@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://m0ww0v4gmkuc"]
+
+[ext_resource type="Shader" uid="uid://c2s5aiajb03ua" path="res://efeitos/agua/queda_dagua.gdshader" id="1_queda"]
+
+[resource]
+shader = ExtResource("1_queda")
+shader_parameter/px_para_uv = Vector2(0.002083, 0.003704)
+shader_parameter/largura_px = 16.0
+shader_parameter/tinta = Color(0.434557, 0.452498, 0.930014, 1)
+shader_parameter/cor_gotas = Color(1.2150764, 1.302228, 1.6197081, 1)
+shader_parameter/gotas_forca = 0.6
+shader_parameter/gotas_modo = 1
+shader_parameter/borda_cor = Color(0.75, 0.92, 1, 1)
+shader_parameter/borda_forca = 0.8
+shader_parameter/borda_largura = 1.0
+shader_parameter/borda_tracejada = true
+shader_parameter/borda_tamanho = 10.0
+shader_parameter/borda_limiar = 0.1
+shader_parameter/borda_velocidade = 4.0
+shader_parameter/velocidade = 5.0
+shader_parameter/variacao_colunas = 0.75
+shader_parameter/listra_tamanho = 18.0
+shader_parameter/listra_limiar = 0.2
+shader_parameter/tremor_px = 1.0
+shader_parameter/tremor_velocidade = 10.0

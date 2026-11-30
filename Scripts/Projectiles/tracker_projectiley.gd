@@ -36,6 +36,7 @@ class_name TrackerProjectile
 @export var _charge_audio: AudioStreamPlayer   # toca ao nascer, junto com "Charge"
 @export var _idle_audio: AudioStreamPlayer     # toca em loop enquanto se move ("Idle") — marque "Loop" no áudio
 @export var _hit_audio: AudioStreamPlayer      # toca ao colidir/acertar algo
+@export var _player_hit_audio: AudioStreamPlayer  # toca só quando acerta a Tola (mesmo som da chama do Berith)
 
 var _target: Node2D = null
 var is_destroyed: bool = false
@@ -191,6 +192,7 @@ func _on_body_entered(_body: Node2D) -> void:
 
 	if _body is BaseCharacter:
 		_body.update_health(attack_damage, self)
+		_play_detached(_player_hit_audio)
 
 	_destroy_projectile()
 
@@ -256,3 +258,17 @@ func _get_animation_duration(anim_name: String) -> float:
 		return 0.0
 
 	return float(frame_count) / speed
+
+
+## Toca o som fora do projétil (ele some na hora e cortaria o áudio).
+func _play_detached(source: AudioStreamPlayer) -> void:
+	if source == null or source.stream == null:
+		return
+	var p := AudioStreamPlayer.new()
+	p.stream = source.stream
+	p.volume_db = source.volume_db
+	p.pitch_scale = source.pitch_scale
+	p.bus = source.bus
+	get_tree().current_scene.add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()

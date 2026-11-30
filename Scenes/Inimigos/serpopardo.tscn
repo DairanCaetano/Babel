@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://4nb825ugwl7i"]
+[gd_scene load_steps=33 format=3 uid="uid://4nb825ugwl7i"]
 
 [ext_resource type="Texture2D" uid="uid://cjudd1v3af48w" path="res://sprites/Enemies/Serpopardo/Serpopardo.png" id="1_o3p1i"]
 [ext_resource type="Script" path="res://Scripts/Enemies/serpopardo.gd" id="1_w63bc"]
@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://c025umaoti862" path="res://sprites/Enemies/Serpopardo/Serpopardo_Face.png" id="3_rt8rc"]
 [ext_resource type="Shader" path="res://Shaders/blink.gdshader" id="90_blink"]
 [ext_resource type="PackedScene" uid="uid://uvxjgv8itgwo" path="res://Scenes/Interactables/enemy_step_area.tscn" id="step_area"]
+[ext_resource type="AudioStream" uid="uid://d4gyg474k74n" path="res://Sound/SFX/EnemiesSound/Felin_Ant_v01jerryblessed-deep-aggressive-tiger-growl-and-rumble-540365.ogg" id="snd_felin_ant"]
+[ext_resource type="AudioStream" uid="uid://bab3xgyx7dw3x" path="res://Sound/SFX/EnemiesSound/Felin_Atk_v01_jerryblessed-deep-aggressive-tiger-growl-and-rumble-540365.ogg" id="snd_felin_atk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_15xmm"]
 radius = 23.0
@@ -376,9 +378,8 @@ tangential_accel_max = 10.0
 damping_max = 39.432
 color = Color(0.682353, 0.133333, 0.113725, 1)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e5bte"]
-radius = 23.0
-height = 72.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbody"]
+size = Vector2(78, 52)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mabto"]
 size = Vector2(26, 53)
@@ -394,9 +395,9 @@ size = Vector2(28, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_step_enemystepareabody"]
 size = Vector2(46, 6)
 
-[node name="Serpopardo" type="CharacterBody2D" node_paths=PackedStringArray("_anim", "_blood_particles", "_collision", "_detection_area", "_hurtbox_body", "_attack_area", "_head_hurtbox", "_head_damage_area", "_atk2_fx_marker")]
+[node name="Serpopardo" type="CharacterBody2D" node_paths=PackedStringArray("_anim", "_blood_particles", "_collision", "_detection_area", "_hurtbox_body", "_attack_area", "_head_hurtbox", "_head_damage_area", "_atk2_fx_marker", "_attack_start_audio", "_attack1_audio", "_attack2_audio")]
 z_index = 1
-collision_layer = 72
+collision_layer = 0
 collision_mask = 3
 script = ExtResource("1_w63bc")
 _anim = NodePath("Anim")
@@ -408,6 +409,9 @@ _attack_area = NodePath("AttackArea")
 _head_hurtbox = NodePath("Head/Hurtbox")
 _head_damage_area = NodePath("Head/DamageArea")
 _atk2_fx_marker = NodePath("Atk2_Fx")
+_attack_start_audio = NodePath("Audio/AntecipationAtkAudio")
+_attack1_audio = NodePath("Audio/Attack1Audio")
+_attack2_audio = NodePath("Audio/Attck2Audio")
 _knockback_speed = 0.0
 
 [node name="Body" type="Sprite2D" parent="."]
@@ -493,15 +497,13 @@ randomness = 0.8
 collision_layer = 8
 
 [node name="Collision" type="CollisionShape2D" parent="HurtboxBody"]
-position = Vector2(-2, 22)
-rotation = 1.5708
-shape = SubResource("CapsuleShape2D_e5bte")
+position = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_hurtbody")
 debug_color = Color(0.985412, 0, 0.334018, 0.42)
 
 [node name="Collision2" type="CollisionShape2D" parent="HurtboxBody"]
-position = Vector2(-2, 22)
-rotation = 1.5708
-shape = SubResource("CapsuleShape2D_e5bte")
+position = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_hurtbody")
 debug_color = Color(0.985412, 0, 0.334018, 0.42)
 
 [node name="AttackArea" type="Area2D" parent="."]
@@ -515,10 +517,13 @@ debug_color = Color(0.834028, 0.389573, 0, 0.42)
 [node name="Audio" type="Node2D" parent="."]
 
 [node name="Attack1Audio" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("snd_felin_atk")
 
 [node name="Attck2Audio" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("snd_felin_atk")
 
 [node name="AntecipationAtkAudio" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("snd_felin_ant")
 
 [node name="DeadAudio" type="AudioStreamPlayer" parent="Audio"]
 

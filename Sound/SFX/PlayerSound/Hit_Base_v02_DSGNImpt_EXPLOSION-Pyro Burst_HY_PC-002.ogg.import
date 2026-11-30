@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cdiiqcl6ciunw"
+path="res://.godot/imported/Hit_Base_v02_DSGNImpt_EXPLOSION-Pyro Burst_HY_PC-002.ogg-523faf272d07f7855a7357263a3a427b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sound/SFX/PlayerSound/Hit_Base_v02_DSGNImpt_EXPLOSION-Pyro Burst_HY_PC-002.ogg"
+dest_files=["res://.godot/imported/Hit_Base_v02_DSGNImpt_EXPLOSION-Pyro Burst_HY_PC-002.ogg-523faf272d07f7855a7357263a3a427b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

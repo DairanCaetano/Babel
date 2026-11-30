@@ -9,7 +9,7 @@ const HURTBOX_DEFAULT_POS: Vector2 = Vector2(0, 5)
 const ATTACK_AREA_DEFAULT_POS: Vector2 = Vector2(-19, 9)
 const ATTACK_AREA_DEFAULT_ROT: float = 90.0
 const CHASE_AREA_DEFAULT_POS: Vector2 = Vector2(-35, 0)
-const DETECTION_COLLISION_DEFAULT_POS: Vector2 = Vector2(-38, 8)
+const DETECTION_COLLISION_DEFAULT_POS: Vector2 = Vector2(-62, 8)
 const BLOOD_PARTICLES_POS: Vector2 = Vector2(13, 2)
 const BLOOD_PARTICLES_2_POS: Vector2 = Vector2(0, 7)
 const GROUND_RAY_DEFAULT_POS: Vector2 = Vector2(-21, 28)
@@ -80,8 +80,8 @@ enum StartingDirection { LEFT, RIGHT }
 @export var _dodge_speed: float = 200.0
 @export var _dodge_vertical_boost: float = 80.0
 @export var _dodge_duration: float = 0.35
-@export var _attack_cooldown_duration: float = 2.0
-@export var _combo_cooldown_duration: float = 1.5
+@export var _attack_cooldown_duration: float = 0.5
+@export var _combo_cooldown_duration: float = 0.5
 @export var _attack_3_chance: float = 0.6
 @export var _ghost_trail_scene: PackedScene
 @export var _ghost_interval: float = 0.03
@@ -94,6 +94,25 @@ enum StartingDirection { LEFT, RIGHT }
 
 @export_category("Parry")
 @export var _stagger_duration: float = 1.0
+
+@export_category("Knockback")
+## Velocidade do empurrão ao ser acertada pela Tola (px/s).
+@export var _hit_knockback_speed: float = 130.0
+## Multiplicador do empurrão quando está atordoada pelo parry (golpe do Counter).
+@export var _counter_knockback_mult: float = 1.4
+## Frenagem do empurrão (px/s²).
+@export var _knockback_decel: float = 900.0
+## Altura do pulinho durante o empurrão (px).
+@export var _knockback_hop: float = 8.0
+var _knockback_vx: float = 0.0
+var _dbg_block_ms: int = 0
+var _kb_elapsed: float = 0.0
+var _kb_duration: float = 0.0
+var _kb_base_y: float = 0.0
+## Frame em que ela congela ao bater na defesa da Tola (pose do golpe)
+const PARRY_FREEZE_FRAMES := {"Attack_1": 10, "Attack_2": 10, "Attack_3": 9}
+var _advance_tween: Tween = null
+var _advance_gen: int = 0
 
 @export_category("Sound")
 @export var _dead_audio: AudioStreamPlayer
@@ -175,7 +194,24 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
+	# Empurrão (knockback) ao ser acertada: freia até parar
+	if _knockback_vx != 0.0:
+		velocity.x = _knockback_vx
+		velocity.y = 0.0
+		_knockback_vx = move_toward(_knockback_vx, 0.0, _knockback_decel * delta)
+		move_and_slide()
+		# Pulinho: arco de seno durante o empurrão
+		_kb_elapsed += delta
+		var _t: float = clampf(_kb_elapsed / maxf(_kb_duration, 0.01), 0.0, 1.0)
+		global_position.y = _kb_base_y - sin(_t * PI) * _knockback_hop
+		if is_on_wall():
+			_knockback_vx = 0.0
+		if _knockback_vx == 0.0:
+			_end_knockback()
+		return
+
 	if _is_staggered:
+		velocity.x = 0.0
 		move_and_slide()
 		return
 
@@ -216,6 +252,10 @@ func _physics_process(delta: float) -> void:
 		var _dx: float = absf(_chase_target.global_position.x - global_position.x)
 		if _is_path_blocked() or _dx <= _turn_deadzone:
 			velocity.x = 0
+			# DEBUG: por que ela não anda até a Tola (1x por segundo)
+			if _is_path_blocked() and Time.get_ticks_msec() - _dbg_block_ms > 1000:
+				_dbg_block_ms = Time.get_ticks_msec()
+				print("🚧 [Sacerdotisa DEBUG] parada: parede=", _wall_ray.is_colliding() if _wall_ray else false, " sem_chao=", (not _ground_ray.is_colliding()) if _ground_ray else false)
 		else:
 			velocity.x = _direction * _move_speed
 	else:
@@ -340,14 +380,26 @@ func _mirrored_rot(base_deg: float) -> float:
 func _advance_during_attack(distance: float, duration: float = -1.0) -> void:
 	var actual_duration: float = duration if duration > 0.0 else _attack_advance_duration
 	var target_x: float = global_position.x + (_direction * distance)
-	var tween := create_tween()
-	tween.tween_property(self, "global_position:x", target_x, actual_duration)
+	_cancel_advance()
+	_advance_tween = create_tween()
+	_advance_tween.tween_property(self, "global_position:x", target_x, actual_duration)
 	_spawn_ghost_trail_during_advance(actual_duration)
 
 
+## Para o avanço do ataque na hora (parry / acerto): ela fica onde está.
+func _cancel_advance() -> void:
+	_advance_gen += 1
+	if _advance_tween and _advance_tween.is_valid():
+		_advance_tween.kill()
+	_advance_tween = null
+
+
 func _spawn_ghost_trail_during_advance(duration: float) -> void:
+	var gen := _advance_gen
 	var elapsed: float = 0.0
 	while elapsed < duration:
+		if gen != _advance_gen:
+			return
 		_spawn_ghost_trail()
 		await get_tree().create_timer(_ghost_interval).timeout
 		elapsed += _ghost_interval
@@ -408,6 +460,9 @@ func _finish_combo() -> void:
 
 
 func _on_texture_frame_changed() -> void:
+	# Atordoada (parry) ou no empurrão: sem efeitos de frame (som, avanço, áreas)
+	if (_is_staggered or _knockback_vx != 0.0) and _texture.animation != "Dead":
+		return
 	match _texture.animation:
 		"Attack_1":
 			_handle_attack_1_frame(_texture.frame)
@@ -644,6 +699,9 @@ func apply_parry_effect() -> void:
 	if not _dodge_cooldown_timer.is_stopped():
 		_dodge_cooldown_timer.stop()
 
+	# Para exatamente onde tocou a defesa da Tola
+	_cancel_advance()
+	_knockback_vx = 0.0
 	velocity = Vector2.ZERO
 
 	call_deferred("_apply_parry_visual_reset")
@@ -651,7 +709,11 @@ func apply_parry_effect() -> void:
 
 func _apply_parry_visual_reset() -> void:
 	_reset_collisions_to_default()
-	_texture.stop()
+	# Congela na pose do golpe (frame de impacto de cada ataque)
+	var anim: String = _texture.animation
+	if PARRY_FREEZE_FRAMES.has(anim):
+		_texture.frame = PARRY_FREEZE_FRAMES[anim]
+	_texture.pause()
 
 	var stagger_timer := get_tree().create_timer(_stagger_duration)
 	stagger_timer.timeout.connect(_on_stagger_finished)
@@ -669,6 +731,7 @@ func _on_stagger_finished() -> void:
 func update_health(_damage: int, _entity) -> void:
 	if _is_alive == false:
 		return
+	print("🩸 [Sacerdotisa DEBUG] update_health dano=", _damage, " staggered=", _is_staggered, " anim=", _texture.animation, " material=", _texture.material, " shader=", (_texture.material.shader if _texture.material else null))
 	_enemy_health -= _damage
 	if _hit_audio:
 		_hit_audio.play()
@@ -681,6 +744,17 @@ func update_health(_damage: int, _entity) -> void:
 
 	var blink_tween := create_tween()
 	blink_tween.tween_method(_set_shader_blink_intensity, 1.0, 0.0, 0.4)
+
+	# Empurrão para longe da Tola (mais forte no Counter, com ela atordoada)
+	if _enemy_health > 0 and not _is_dodging and _entity is Node2D:
+		_cancel_advance()
+		var _dir: float = signf(global_position.x - _entity.global_position.x)
+		if _dir == 0.0:
+			_dir = -_direction
+		var _force: float = _hit_knockback_speed
+		if _is_staggered:
+			_force *= _counter_knockback_mult
+		_start_knockback(_dir * _force)
 
 	if _enemy_health <= 0:
 		HitStopManager.hit_stop_short()
@@ -701,6 +775,9 @@ func _set_shader_blink_intensity(new_value: float) -> void:
 
 
 func _stop_all_actions() -> void:
+	if _knockback_vx != 0.0:
+		_knockback_vx = 0.0
+		global_position.y = _kb_base_y
 	_is_attacking_sequence = false
 	_is_dodging = false
 	_is_chasing = false
@@ -789,3 +866,31 @@ func _drop_items() -> void:
 			_collectable.item_data = item
 			_collectable.global_position = global_position
 			get_tree().current_scene.call_deferred("add_child", _collectable)
+
+
+# --- KNOCKBACK (ao ser acertada) ---
+func _start_knockback(vx: float) -> void:
+	# Corta o combo: o empurrão manda até ela parar
+	if _is_attacking_sequence:
+		_is_attacking_sequence = false
+		_reset_collisions_to_default()
+	if _knockback_vx == 0.0:
+		_kb_base_y = global_position.y
+	_knockback_vx = vx
+	_kb_elapsed = 0.0
+	_kb_duration = absf(vx) / maxf(_knockback_decel, 1.0)
+	_texture.play("Dash")
+
+
+func _end_knockback() -> void:
+	_knockback_vx = 0.0
+	velocity.x = 0.0
+	global_position.y = _kb_base_y
+	if not _is_alive:
+		return
+	if _is_staggered:
+		# Continua atordoada até o fim do stagger (que volta para o Idle)
+		_texture.play("Idle")
+		_texture.pause()
+		return
+	_finish_combo()

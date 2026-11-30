@@ -80,6 +80,11 @@ var _safe_ground_trail: Array[Vector2] = []
 ## Deslocamento do efeito em relação à Tola (x espelha com a direção)
 @export var crit_fx_offset: Vector2 = Vector2(20, -10)
 
+@export_category("Counter")
+## Tremor da câmera quando o Counter acerta um inimigo.
+@export var counter_shake_strength: float = 6.0
+@export var counter_shake_duration: float = 0.35
+
 var _crit_bonus_chance: float = 0.0   # proteção contra azar (acumula até sair um crítico)
 
 @export_category("Vida Baixa")
@@ -88,6 +93,21 @@ var _crit_bonus_chance: float = 0.0   # proteção contra azar (acumula até sai
 @export var low_health_vignette_color: Color = Color(0.25, 0.0, 0.0, 1.0)
 @export_range(0.0, 1.0) var low_health_vignette_intensity: float = 0.8
 var _low_health_vignette_on: bool = false
+
+@export_category("Nado")
+## Quantos px o centro da Tola fica abaixo da superfície flutuando (só a cabeça para fora).
+@export var _swim_float_offset: float = 8.0
+## Quanto ela pode afundar além do ponto de flutuação ao cair na água (px).
+@export var _swim_sink_max: float = 10.0
+## Rapidez com que volta à tona (quanto maior, mais rápido sobe).
+@export var _swim_rise_rate: float = 4.0
+## Aceleração máxima ao subir / estabilizar (px/s²).
+@export var _swim_rise_accel: float = 600.0
+## Velocidade nadando, em relação à corrida.
+@export var _swim_speed_mult: float = 0.6
+var _is_swimming: bool = false
+var _agua_atual: Node2D = null
+var _swim_entry_decel: float = 1200.0
 
 var _gravity_multiplier: float = 1.0
 # ✅ JumpBoostArea: enquanto true, soltar o pulo não corta a subida (volta a false ao começar a cair)
@@ -224,6 +244,11 @@ func _physics_process(_delta: float) -> void:
 		if not is_on_floor():
 			velocity.y += _gravity * _gravity_multiplier * _delta
 		move_and_slide()
+		return
+
+	# 🌊 NADO: dentro da água, sem gravidade, só frente/trás e pulo
+	if _check_swim_state():
+		_swim_physics(_delta)
 		return
 
 	if is_on_floor() or _platform_descent_timer <= 0:
@@ -1645,3 +1670,90 @@ func _apply_knockback(_entity, force: Vector2) -> void:
 
 func _on_knockback_timer_timeout() -> void:
 	_is_knocked_back = false
+
+
+# ==================== 🌊 NADO ====================
+
+## Chamado pela AguaDinamica quando a Tola entra na área da água.
+func entrar_agua(agua: Node2D) -> void:
+	_agua_atual = agua
+
+
+## Chamado pela AguaDinamica quando a Tola sai da área da água.
+func sair_agua(agua: Node2D) -> void:
+	if _agua_atual == agua:
+		_agua_atual = null
+		_is_swimming = false
+
+
+func _get_swim_target_y() -> float:
+	return _agua_atual.get_superficie_global() + _swim_float_offset
+
+
+## Decide se está nadando neste frame. Entra no nado quando, descendo,
+## alcança a altura de flutuação; acima da superfície (pulo) a física normal segue.
+func _check_swim_state() -> bool:
+	if _agua_atual == null or not is_instance_valid(_agua_atual):
+		_agua_atual = null
+		_is_swimming = false
+		return false
+	if not _is_alive or _on_ladder or on_ledge:
+		_is_swimming = false
+		return false
+	if _is_swimming:
+		return true
+	if _skills.is_rolling() or _skills.is_on_hook_dash():
+		return false
+	if velocity.y >= 0.0 and global_position.y >= _get_swim_target_y() - 2.0:
+		_start_swimming()
+		return true
+	return false
+
+
+func _start_swimming() -> void:
+	_is_swimming = true
+	_is_crouching = false
+	_attack_air_count = 0
+	_on_floor = false
+	# Freia a queda para parar em no máximo _swim_sink_max px abaixo da flutuação
+	var vy: float = maxf(velocity.y, 0.0)
+	_swim_entry_decel = maxf((vy * vy) / (2.0 * maxf(_swim_sink_max, 1.0)), _swim_rise_accel)
+	if _character_texture:
+		_character_texture._is_on_action = false
+		_character_texture.play("Swim")
+
+
+func _swim_physics(delta: float) -> void:
+	var alvo := _get_swim_target_y()
+	var desvio := global_position.y - alvo
+
+	# Vertical: freia a queda (afunda um pouco) e depois volta suave à tona
+	if velocity.y > 0.0 and desvio < _swim_sink_max:
+		velocity.y = move_toward(velocity.y, 0.0, _swim_entry_decel * delta)
+	else:
+		if desvio >= _swim_sink_max and velocity.y > 0.0:
+			velocity.y = 0.0
+		velocity.y = move_toward(velocity.y, -desvio * _swim_rise_rate, _swim_rise_accel * delta)
+
+	if not _is_in_cinematic:
+		# Horizontal: só frente e trás
+		var dir := Input.get_axis("move_left", "move_right")
+		if dir != 0.0:
+			velocity.x = dir * (_speed + _additional_attributes["move_speed"]) * _swim_speed_mult
+		else:
+			velocity.x = move_toward(velocity.x, 0.0, _speed)
+
+		# Pulo: sai do nado; a gravidade volta até ela cair de novo na água
+		if Input.is_action_just_pressed("jump"):
+			_is_swimming = false
+			jump_origin = global_position
+			velocity.y = _jump_velocity
+			if _agua_atual and _agua_atual.has_method("splash_em"):
+				_agua_atual.splash_em(global_position.x)
+			if _audio:
+				_audio.play_jump()
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, _speed)
+
+	move_and_slide()
+	_character_texture.animate(velocity)

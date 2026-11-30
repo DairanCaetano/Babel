@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://cacc604fmk33w"]
+[gd_scene load_steps=28 format=3 uid="uid://cacc604fmk33w"]
 
 [ext_resource type="Script" path="res://Scripts/Enemies/base_torreta.gd" id="1_7n04k"]
 [ext_resource type="Texture2D" uid="uid://cdpbqg5wbsy06" path="res://sprites/Enemies/Estátua Rá/Babel_Egito_Estátua_Rá_Torre_Atk_v01.png" id="2_bkqme"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://Scripts/Enemies/enemy_contact_damage.gd" id="5_fo5s0"]
 [ext_resource type="Shader" path="res://Shaders/blink.gdshader" id="90_blink"]
 [ext_resource type="PackedScene" uid="uid://uvxjgv8itgwo" path="res://Scenes/Interactables/enemy_step_area.tscn" id="step_area"]
+[ext_resource type="AudioStream" uid="uid://u50oicswspdf" path="res://Sound/SFX/InteractablesSound/Statue_Ra_Shoot_soundreality-cassette-eject-172757.ogg" id="snd_shoot"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gcbk0"]
 atlas = ExtResource("2_bkqme")
@@ -134,7 +135,7 @@ shader_parameter/blink_style = 1
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_step_enemysteparea"]
 size = Vector2(14, 6)
 
-[node name="EstátuaRá" type="CharacterBody2D" node_paths=PackedStringArray("detection_area", "texture", "fire_point", "hurt_box")]
+[node name="EstátuaRá" type="CharacterBody2D" node_paths=PackedStringArray("detection_area", "texture", "fire_point", "hurt_box", "shoot_audio")]
 collision_layer = 0
 collision_mask = 6
 script = ExtResource("1_7n04k")
@@ -142,6 +143,7 @@ detection_area = NodePath("DetectionArea")
 texture = NodePath("Texture")
 fire_point = NodePath("FireMarker")
 hurt_box = NodePath("Hutrbox")
+shoot_audio = NodePath("Audio/AttackAudio")
 _enemy_health = 5
 
 [node name="Texture" type="AnimatedSprite2D" parent="."]
@@ -164,6 +166,7 @@ debug_color = Color(0.648893, 0.520423, 0, 0.42)
 [node name="Audio" type="Node2D" parent="."]
 
 [node name="AttackAudio" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("snd_shoot")
 
 [node name="DeadAudio" type="AudioStreamPlayer" parent="Audio"]
 

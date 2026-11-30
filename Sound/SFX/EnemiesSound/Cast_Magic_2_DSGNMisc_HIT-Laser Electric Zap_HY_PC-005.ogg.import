@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cr5t542iqg42w"
+path="res://.godot/imported/Cast_Magic_2_DSGNMisc_HIT-Laser Electric Zap_HY_PC-005.ogg-bc756434f349a0070fa71b16d78c72aa.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sound/SFX/EnemiesSound/Cast_Magic_2_DSGNMisc_HIT-Laser Electric Zap_HY_PC-005.ogg"
+dest_files=["res://.godot/imported/Cast_Magic_2_DSGNMisc_HIT-Laser Electric Zap_HY_PC-005.ogg-bc756434f349a0070fa71b16d78c72aa.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

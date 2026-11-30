@@ -186,7 +186,7 @@ func _process(_delta: float) -> void:
 		if can_enter and interaction_prompt.sprite_frames and interaction_prompt.sprite_frames.has_animation("Idle"):
 			interaction_prompt.play("Idle")
 
-	if can_enter and Input.is_action_just_pressed("move_up"):
+	if can_enter and Input.is_action_just_pressed("move_up") and not _tola_nadando():
 		start_boss_encounter()
 
 
@@ -392,3 +392,8 @@ func _exit_tree() -> void:
 	if Engine.is_editor_hint():
 		return
 	_stop_rumble()
+
+## 🌊 Na água a Tola só anda, pula e pausa.
+func _tola_nadando() -> bool:
+	var p = get_tree().get_first_node_in_group("player")
+	return p != null and p.get("_is_swimming") == true

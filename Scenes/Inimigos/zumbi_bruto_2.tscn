@@ -13,7 +13,6 @@
 [ext_resource type="Script" uid="uid://b88qamtji6syk" path="res://Scripts/Enemies/enemy_contact_damage.gd" id="9_mm1jf"]
 [ext_resource type="AudioStream" uid="uid://b5db35iqadw0a" path="res://Sound/SFX/EnemiesSound/Enemy_Die_Fire_Fire Hit_HY_PC-001.ogg" id="10_ta3wn"]
 [ext_resource type="AudioStream" uid="uid://mac4c0wybpyr" path="res://Sound/SFX/EnemiesSound/Zombie_6.ogg" id="11_rddqu"]
-[ext_resource type="AudioStream" uid="uid://d2yk07qejm8s7" path="res://Sound/SFX/EnemiesSound/Injured.ogg" id="12_wija0"]
 [ext_resource type="AudioStream" uid="uid://b7b6j0ty7v7gb" path="res://Sound/SFX/EnemiesSound/Beast_Roar_Bellow11.ogg" id="15_mo441"]
 [ext_resource type="AudioStream" uid="uid://cr0au8gd8wytg" path="res://Sound/SFX/EnemiesSound/Building Castle wall or Parapet - Impact Crumbling.ogg" id="16_p48fk"]
 [ext_resource type="PackedScene" uid="uid://uvxjgv8itgwo" path="res://Scenes/Interactables/enemy_step_area.tscn" id="17_irfta"]
@@ -412,7 +411,6 @@ stream = ExtResource("10_ta3wn")
 stream = ExtResource("11_rddqu")
 
 [node name="HitAudio" type="AudioStreamPlayer" parent="." unique_id=1294407671]
-stream = ExtResource("12_wija0")
 
 [node name="AttackScreamAudio" type="AudioStreamPlayer" parent="." unique_id=598141496]
 stream = ExtResource("15_mo441")

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c4k4l26htvpni"]
+
+[ext_resource type="Script" uid="uid://crihjvt776ta5" path="res://efeitos/agua/agua.gd" id="1_agua"]
+[ext_resource type="Material" uid="uid://glu38dra5a7d" path="res://efeitos/agua/agua_estetica_tebes.tres" id="2_mat"]
+
+[node name="Agua" type="Node2D" unique_id=1624307979]
+z_index = 100
+material = ExtResource("2_mat")
+script = ExtResource("1_agua")
+espacamento = 9
+cor_superficie = Color(0.7490196, 0.92156863, 1, 0.96862745)
+particulas_vel = Vector2(200, 280)
+particulas_duracao = Vector2(0.3, 0.5)

@@ -94,6 +94,9 @@ func _top_strip_is_free() -> bool:
 	var query := PhysicsShapeQueryParameters2D.new()
 	query.shape = strip
 	query.transform = Transform2D(0.0, global_position + Vector2(_col.position.x, center_y))
-	query.collision_mask = collision_mask
+	# A Tola (camada 1) não impede a caixa de crescer: em pé em cima, ela só sobe 1 px.
+	# Sem isso, com a Tola parada em cima (ex.: caixa num buraco), a caixa ficava
+	# 1 px mais baixa que o chão e virava um degrau que a Tola não conseguia subir.
+	query.collision_mask = collision_mask & ~1
 	query.exclude = [get_rid()]
 	return get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()

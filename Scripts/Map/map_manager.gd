@@ -39,6 +39,10 @@ const ESPERA_REABRIR_MS := 400
 
 @onready var _tela = $MapScreen
 
+## ✈️ Viagem rápida: a tela do mapa avisa a escolha (o HUD escuta)
+signal viagem_escolhida(ponto: Dictionary)
+signal viagem_cancelada
+
 var dados: MapWorldData = null
 var _aberto: bool = false
 var _fechou_em: int = -100000
@@ -377,3 +381,123 @@ func fechar_tela() -> void:
 	var t := tola()
 	if t and t.has_method("fechar_mapa_animacao"):
 		t.fechar_mapa_animacao()
+
+
+# ------------------------------------------------------------------
+# ✈️ Viagem rápida
+# ------------------------------------------------------------------
+
+## Destinos (save points já tocados) que existem no mapa, na ordem das regiões
+## (ordem das fases no mapa) e de cima para baixo.
+## Cada um: {"chave", "cena", "id", "pos", "px", "nome", "regiao"}
+func pontos_viagem() -> Array:
+	var out: Array = []
+	if dados == null:
+		return out
+	var pts = serialization.game_data.get("fast_travel_points", {})
+	if not (pts is Dictionary):
+		return out
+	for chave in pts:
+		var p = pts[chave]
+		if not (p is Dictionary):
+			continue
+		var cena: String = String(p.get("cena", ""))
+		var idx: int = -1
+		for i in dados.fases.size():
+			if dados.fases[i].cena.to_lower() == cena.to_lower():
+				idx = i
+				break
+		if idx == -1:
+			continue
+		var f: MapLevelData = dados.fases[idx]
+		var pos: Vector2 = p.get("pos", Vector2.ZERO)
+		out.append({
+			"chave": String(chave),
+			"cena": cena,
+			"id": String(p.get("id", "")),
+			"pos": pos,
+			"px": pixel_do_mundo(pos, f),
+			"fase_idx": idx,
+			"regiao": regiao(f),
+		})
+	if _debug_todos_saves():
+		_adicionar_saves_do_mapa(out)
+	out.sort_custom(func(a, b):
+		if a["fase_idx"] != b["fase_idx"]:
+			return a["fase_idx"] < b["fase_idx"]
+		return a["px"].y < b["px"].y)
+	# Nome na lista: só a região; se a região tiver mais de um, numera
+	var total := {}
+	for p in out:
+		total[p["regiao"]] = int(total.get(p["regiao"], 0)) + 1
+	var conta := {}
+	for p in out:
+		conta[p["regiao"]] = int(conta.get(p["regiao"], 0)) + 1
+		p["nome"] = p["regiao"] if total[p["regiao"]] == 1 else "%s %d" % [p["regiao"], conta[p["regiao"]]]
+	return out
+
+
+## Abre o mapa no modo viagem. atual = chave do save onde a Tola está (começa nele).
+func abrir_viagem(atual: String) -> bool:
+	if _aberto or dados == null:
+		return false
+	var pts := pontos_viagem()
+	if pts.size() < 2:
+		return false
+	registrar_agora()
+	_aberto = true
+	_tela.abrir_viagem(self, pts, atual)
+	get_tree().paused = true
+	return true
+
+
+func _fechar_viagem() -> void:
+	_tela.fechar()
+	_aberto = false
+	_fechou_em = Time.get_ticks_msec()
+
+
+## Chamado pela tela: jogador confirmou um destino
+func confirmar_viagem(ponto: Dictionary) -> void:
+	_fechar_viagem()
+	viagem_escolhida.emit(ponto)
+
+
+## Chamado pela tela: jogador voltou (o jogo continua pausado no menu de save)
+func cancelar_viagem() -> void:
+	_fechar_viagem()
+	viagem_cancelada.emit()
+
+
+## Debug (só no editor): game.tscn > "debug_all_save_points"
+func _debug_todos_saves() -> bool:
+	if not OS.has_feature("editor"):
+		return false
+	var gm := get_tree().get_first_node_in_group("game_main")
+	return gm != null and gm.get("debug_all_save_points") == true
+
+
+## Debug: inclui todos os save points do mapa que ainda não foram tocados.
+## A posição volta do pixel do mapa para o mundo (em cima do save point).
+func _adicionar_saves_do_mapa(out: Array) -> void:
+	for idx in dados.fases.size():
+		var f: MapLevelData = dados.fases[idx]
+		for i in f.saves.size():
+			var px: Vector2 = f.saves[i]
+			var repetido := false
+			for p in out:
+				if p["fase_idx"] == idx and (p["px"] as Vector2).distance_to(px) < 3.0:
+					repetido = true
+					break
+			if repetido:
+				continue
+			var pos: Vector2 = px * float(dados.px_por_pixel) - f.deslocamento + Vector2(0, -16)
+			out.append({
+				"chave": f.cena.to_lower() + "|debug_" + str(i),
+				"cena": f.cena,
+				"id": "debug_" + str(i),
+				"pos": pos,
+				"px": px,
+				"fase_idx": idx,
+				"regiao": regiao(f),
+			})

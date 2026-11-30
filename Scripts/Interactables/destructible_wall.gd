@@ -5,6 +5,8 @@ class_name DestructibleWall
 
 @export_category("Objects")
 @export var cracks_sprite: AnimatedSprite2D
+## Espelha a rachadura (flip_h) para usar a mesma parede virada para o outro lado
+@export var flip_cracks: bool = false
 @export var impact_audio: AudioStreamPlayer2D
 @export var break_audio: AudioStreamPlayer2D
 @export var break_particles: GPUParticles2D
@@ -33,6 +35,8 @@ var attack_count: int = 0
 const ATTACKS_TO_BREAK: int = 4
 
 func _ready():
+	if cracks_sprite:
+		cracks_sprite.flip_h = flip_cracks
 	# ✅ VALIDAÇÃO DE ERRO DETALHADA
 	if not tilemap_layer:
 		push_error("❌ DestructibleWall: TileMapLayer não configurado em ", name)

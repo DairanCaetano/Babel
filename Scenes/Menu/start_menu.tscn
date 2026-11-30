@@ -1,8 +1,8 @@
-[gd_scene load_steps=28 format=3 uid="uid://bx54j734uxuvm"]
+[gd_scene format=3 uid="uid://bx54j734uxuvm"]
 
 [ext_resource type="Texture2D" uid="uid://dsixjl526e252" path="res://sprites/UI/MENU_1/Babel_GUI_BG_Pixel Art_v01.png" id="1_6aw7b"]
 [ext_resource type="Texture2D" uid="uid://hhtnldfarw4m" path="res://sprites/Menu/Babel_Logo_Anim_v01.png" id="1_s0v2a"]
-[ext_resource type="Script" path="res://Scripts/Menu/start_menu.gd" id="1_wg2tv"]
+[ext_resource type="Script" uid="uid://c5gutb4vp5442" path="res://Scripts/Menu/start_menu.gd" id="1_wg2tv"]
 [ext_resource type="FontFile" uid="uid://durtnc0bh7ls6" path="res://Fonts/old_style/njo_14.ttf" id="3_ypd7i"]
 [ext_resource type="PackedScene" uid="uid://dcj4vo3vs0e8t" path="res://Scenes/FX/dust_particles.tscn" id="4_g8s1e"]
 [ext_resource type="AudioStream" uid="uid://caqi8ddx07g5d" path="res://Sound/SFX/MenuSound/BNA_UI8.ogg" id="6_uvf4y"]
@@ -49,32 +49,32 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_o44mu")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Start",
 "speed": 3.0
 }]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e0u5s"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1680d"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xlxet"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4qcql"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_13via"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s6xek"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_82mqg"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vmuek"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jg2wi"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fv8am"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wrpku"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fv8am"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jg2wi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vmuek"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_82mqg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s6xek"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_13via"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4qcql"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xlxet"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1680d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e0u5s"]
 
 [sub_resource type="Gradient" id="Gradient_n0odu"]
 offsets = PackedFloat32Array(0.0681818, 0.5, 0.757576, 1)
@@ -112,11 +112,11 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ebqbj"]
 _data = {
-"RESET": SubResource("Animation_58mvw"),
-"Start": SubResource("Animation_bv3in")
+&"RESET": SubResource("Animation_58mvw"),
+&"Start": SubResource("Animation_bv3in")
 }
 
-[node name="StartMenu" type="Control" node_paths=PackedStringArray("_anim", "_start_audio")]
+[node name="StartMenu" type="Control" unique_id=1164372776 node_paths=PackedStringArray("_anim", "_start_audio")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -127,13 +127,13 @@ script = ExtResource("1_wg2tv")
 _anim = NodePath("Anim")
 _start_audio = NodePath("Audio")
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=507881489]
 material = ExtResource("decor_noise_menu")
 position = Vector2(239, 134)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("1_6aw7b")
 
-[node name="Texture" type="AnimatedSprite2D" parent="."]
+[node name="Texture" type="AnimatedSprite2D" parent="." unique_id=715783038]
 position = Vector2(240, 127)
 sprite_frames = SubResource("SpriteFrames_dglo0")
 animation = &"Start"
@@ -141,7 +141,7 @@ autoplay = "Start"
 frame = 5
 frame_progress = 1.0
 
-[node name="ButtonsContainer" type="VBoxContainer" parent="."]
+[node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=1067353679]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -155,32 +155,32 @@ offset_bottom = -11.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="PressStart" type="Button" parent="ButtonsContainer" groups=["menu_button"]]
+[node name="PressStart" type="Button" parent="ButtonsContainer" unique_id=1458893457 groups=["menu_button"]]
 layout_mode = 2
-theme_override_colors/font_disabled_color = Color(0.282353, 0.282353, 0.282353, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.858824, 0.247059, 0, 1)
-theme_override_colors/font_hover_color = Color(0.745098, 0.713726, 0, 1)
-theme_override_colors/font_pressed_color = Color(0.858824, 0.247059, 0, 1)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.858824, 0.247059, 0, 1)
+theme_override_colors/font_hover_color = Color(0.745098, 0.713726, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.858824, 0.247059, 0, 1)
+theme_override_colors/font_disabled_color = Color(0.282353, 0.282353, 0.282353, 1)
 theme_override_colors/icon_pressed_color = Color(0.745098, 0.713726, 0, 1)
 theme_override_colors/icon_hover_color = Color(0.745098, 0.713726, 0, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0.745098, 0.713726, 0, 1)
 theme_override_fonts/font = ExtResource("3_ypd7i")
 theme_override_font_sizes/font_size = 14
-theme_override_styles/focus = SubResource("StyleBoxEmpty_e0u5s")
-theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_1680d")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_xlxet")
-theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_4qcql")
-theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_13via")
-theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_s6xek")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_82mqg")
-theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_vmuek")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_jg2wi")
-theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_wrpku")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_fv8am")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_wrpku")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jg2wi")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_vmuek")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_82mqg")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_s6xek")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_13via")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_4qcql")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_xlxet")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_1680d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e0u5s")
 flat = true
 
-[node name="DustParticles" parent="." instance=ExtResource("4_g8s1e")]
+[node name="DustParticles" parent="." unique_id=1761771741 instance=ExtResource("4_g8s1e")]
 position = Vector2(252, 105)
 lifetime = 2.0
 emission_rect_extents = Vector2(200, 200)
@@ -191,11 +191,9 @@ damping_min = 50.0
 scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_n0odu")
 
-[node name="Anim" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_ebqbj")
-}
-autoplay = "Start"
+[node name="Anim" type="AnimationPlayer" parent="." unique_id=191516907]
+libraries/ = SubResource("AnimationLibrary_ebqbj")
+autoplay = &"Start"
 
-[node name="Audio" type="AudioStreamPlayer" parent="."]
+[node name="Audio" type="AudioStreamPlayer" parent="." unique_id=383505239]
 stream = ExtResource("6_uvf4y")

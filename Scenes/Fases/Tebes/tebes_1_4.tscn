@@ -41,6 +41,7 @@
 [ext_resource type="PackedScene" uid="uid://flo5rf12itii" path="res://Scenes/Interactables/hanging_box.tscn" id="29_f6don"]
 [ext_resource type="PackedScene" uid="uid://dwa3dijqx57ec" path="res://Scenes/Interactables/door.tscn" id="31_xsb7b"]
 [ext_resource type="PackedScene" uid="uid://dmfync611h8lw" path="res://Scenes/Collectables/collectable_life.tscn" id="34_x8hjh"]
+[ext_resource type="PackedScene" uid="uid://2hj41xgahmoe" path="res://Scenes/Interactables/jump_boost_area.tscn" id="37_hrcw2"]
 [ext_resource type="PackedScene" uid="uid://bvsyr4betmfg3" path="res://Scenes/Interactables/hidden_area_detection.tscn" id="40_tlw64"]
 [ext_resource type="PackedScene" uid="uid://blm7dn6ujtap1" path="res://Scenes/cenografia/tebes_bg.tscn" id="42_xi14b"]
 [ext_resource type="AudioStream" uid="uid://b8nhpvbxwcq4n" path="res://Sound/SFX/EnemiesSound/Berith_Door_Room_Sound.ogg" id="berith_room_sound_1"]
@@ -3180,6 +3181,10 @@ _enemy_type = 1
 position = Vector2(898, -352)
 collision_mask = 5
 
+[node name="JumpBoostArea" parent="JumpBoosts" parent_id_path=PackedInt32Array(558775238) index="0" unique_id=1054723516 instance=ExtResource("37_hrcw2")]
+position = Vector2(263, -880)
+scale = Vector2(1, 0.56)
+
 [node name="BaseHazard" parent="HazardZone" parent_id_path=PackedInt32Array(23396374) index="0" unique_id=81477460 instance=ExtResource("19_0tkmo")]
 z_index = 1
 position = Vector2(1424, 263)
@@ -3440,7 +3445,7 @@ use_pixel_transition = true
 position = Vector2(34, 224)
 
 [node name="default" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(973835569) index="1" unique_id=1865756332]
-position = Vector2(101, 225)
+position = Vector2(500, -312)
 
 [node name="RespawnPoint1" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(973835569) index="2" unique_id=1490198833]
 position = Vector2(445, -948)

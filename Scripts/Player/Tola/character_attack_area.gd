@@ -51,6 +51,13 @@ func _on_area_entered(_area: Area2D) -> void:
 			_entity._audio.play_attack_hit_object(_hit_vol_offset)
 		ControllerVibration.vibrate_light()
 		return
+	# ✅ PAREDE SECRETA: usa o som de acerto (Hit Base), não o de objeto
+	if _area is DestructibleWall:
+		_hit_entities.append(_area)
+		if _entity and _entity._audio:
+			_entity._audio.play_attack_hit()
+		ControllerVibration.vibrate_light()
+		return
 	# ✅ HURTBOX DO INIMIGO
 	var enemy = global.get_damage_target(_area)
 	if not enemy.has_method("update_health"):
@@ -77,7 +84,11 @@ func _on_area_entered(_area: Area2D) -> void:
 	# Ponto exato onde o 1º impacto nasceu (mesmo cálculo do spawn_effect acima)
 	var _first_impact: Vector2 = global_position + Vector2(-36 if _character_texture.flip_h else 36, 0)
 	_try_echo_hit(enemy, _damage, _first_impact)
-	ControllerVibration.vibrate_light()
+	# ⚔️ Counter: golpe poderoso (tremor forte + vibração forte)
+	if _character_texture != null and _character_texture.animation.begins_with("Counter"):
+		_on_counter_hit(_damage)
+	else:
+		ControllerVibration.vibrate_light()
 
 # ========== ADAGA DA ÁGUIA: GOLPE-ECO ==========
 # Com a adaga equipada, todo acerto do ataque corpo a corpo gera um segundo
@@ -134,3 +145,13 @@ func _on_crit_hit(_damage: int) -> void:
 
 func get_damaged() -> int:
 	return _attack_damage
+
+
+func _on_counter_hit(_damage: int) -> void:
+	print("⚔️ Counter acertou: ", _damage, " de dano")
+	var _camera = get_tree().get_first_node_in_group("camera")
+	if _camera and _camera.has_method("shake_camera"):
+		var _strength: float = _entity.counter_shake_strength if "counter_shake_strength" in _entity else 6.0
+		var _duration: float = _entity.counter_shake_duration if "counter_shake_duration" in _entity else 0.35
+		_camera.shake_camera(_strength, _duration)
+	ControllerVibration.vibrate_heavy()

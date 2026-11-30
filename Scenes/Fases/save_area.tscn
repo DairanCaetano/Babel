@@ -1,4 +1,4 @@
-[gd_scene load_steps=51 format=3 uid="uid://dark5smk184qh"]
+[gd_scene load_steps=55 format=3 uid="uid://dark5smk184qh"]
 
 [ext_resource type="Script" path="res://Scenes/Fases/save_area.gd" id="1_r40bv"]
 [ext_resource type="Texture2D" uid="uid://csikrgcblfawu" path="res://sprites/Environment/SAVE/Babel_save_v02.png" id="2_qp4ov"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dqn6043vn4enl" path="res://sprites/Npcs/Azazel_NPC/SAIDA/Azazel_Saída_v01.png" id="5_gj77r"]
 [ext_resource type="Texture2D" uid="uid://cooe6b1uetp1r" path="res://sprites/Npcs/Azazel_NPC/IDLE/Azazel_Idle_v03.png" id="6_xb1ia"]
 [ext_resource type="Texture2D" uid="uid://cvhgi84lmqd5t" path="res://sprites/UI/SAVE/icon.png" id="7_npyxq"]
+[ext_resource type="Texture2D" path="res://sprites/Npcs/Azazel_NPC/TELEPORT/Azazel_Teleport_v01.png" id="azazel_tp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c51f3"]
 atlas = ExtResource("3_ipm38")
@@ -124,8 +125,34 @@ region = Rect2(100, 0, 50, 50)
 atlas = ExtResource("6_xb1ia")
 region = Rect2(150, 0, 50, 50)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_azazel_tp_0"]
+atlas = ExtResource("azazel_tp")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_azazel_tp_1"]
+atlas = ExtResource("azazel_tp")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_azazel_tp_2"]
+atlas = ExtResource("azazel_tp")
+region = Rect2(100, 0, 50, 50)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_nqt7i"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_azazel_tp_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_azazel_tp_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_azazel_tp_2")
+}],
+"loop": true,
+"name": &"Teleport",
+"speed": 8.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_c51f3")

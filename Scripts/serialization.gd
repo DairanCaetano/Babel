@@ -34,6 +34,8 @@ func _default_game_data() -> Dictionary:
 		"has_enemy_step": false,
 		"has_speed_boost": false,
 		"has_map": false,
+		"has_fast_travel": false,   # viagem rápida (item Azazel_Fast_Travel)
+		"fast_travel_points": {},   # save points já tocados: "cena|id" -> {cena, id, pos}
 		"map_visited": {},   # mapa: salas visitadas por fase
 		"map_revealed": {},  # mapa: pixels revelados por fase
 		"position": Vector2.ZERO,

@@ -62,7 +62,7 @@ func _process(_delta: float) -> void:
 	if player_in_range and current_state == DoorState.CLOSED:
 		update_stored_direction()
 		
-		if Input.is_action_just_pressed("move_up"):
+		if Input.is_action_just_pressed("move_up") and not _tola_nadando():
 			open_door()
 
 func _on_interaction_area_entered(body: Node2D) -> void:
@@ -244,3 +244,8 @@ func disable_hurtbox() -> void:
 
 func enable_hurtbox() -> void:
 	door_hurtbox.monitoring = true
+
+## 🌊 Na água a Tola só anda, pula e pausa.
+func _tola_nadando() -> bool:
+	var p = get_tree().get_first_node_in_group("player")
+	return p != null and p.get("_is_swimming") == true

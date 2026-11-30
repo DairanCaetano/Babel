@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://yw6enx1a0h2dx"]
+
+[ext_resource type="Script" path="res://efeitos/vinha/vine.gd" id="1_vine"]
+
+[node name="Vine" type="Node2D" unique_id=1092192939]
+z_index = 5
+script = ExtResource("1_vine")

@@ -161,6 +161,15 @@ func animate(_velocity: Vector2) -> void:
 	if animation != "Rolling" and animation != "Back_Dash" and animation != "Grab":
 		_verify_direction(_velocity.x)
 	
+	# 🌊 NADANDO: sempre "Swim" (exceto levando dano)
+	if _character._is_swimming:
+		if _is_on_action and (animation == "Hit" or animation == "Knockback"):
+			return
+		_is_on_action = false
+		if animation != "Swim":
+			play("Swim")
+		return
+	
 	# ✅ PRIORIDADE MÁXIMA: SE ESTÁ EM LEDGE GRAB, PARAR TUDO
 	if _character.on_ledge:
 		if animation != "Grab":
@@ -463,6 +472,15 @@ func action_animation(_action_name: String, _previous_frame: int = 0) -> void:
 
 func _on_animation_finished():
 	if animation == "Grab":
+		return
+	
+	# ✈️ Viagem rápida: indo (termina no último quadro) some no fim do feixe;
+	# chegando (tocada ao contrário, termina no quadro 0) o game volta ao normal
+	if animation == "Teleport":
+		if frame == 0:
+			_is_on_action = false
+		else:
+			visible = false
 		return
 	
 	if animation == "FrontFlip":

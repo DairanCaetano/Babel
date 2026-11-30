@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dkr16l28tdpl4"]
+
+[ext_resource type="Script" uid="uid://is3d4lpnlbmr" path="res://efeitos/agua/queda_dagua.gd" id="1_queda"]
+[ext_resource type="Material" uid="uid://m0ww0v4gmkuc" path="res://efeitos/agua/queda_dagua_tebes.tres" id="2_mat"]
+[ext_resource type="AudioStream" uid="uid://cxcywvbvpkwjr" path="res://Sound/SFX/InteractablesSound/Water_base_freesound_community-waterfall-26589.ogg" id="3_som"]
+
+[node name="QuedaDagua" type="Node2D" unique_id=733917820]
+z_index = 24
+material = ExtResource("2_mat")
+script = ExtResource("1_queda")
+gotas_quantidade = 20
+gotas_gravidade = 40.0
+som = ExtResource("3_som")

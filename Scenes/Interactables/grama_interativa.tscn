@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bsdbiuaghbosj"]
+
+[ext_resource type="Script" path="res://Scripts/Interactables/grama_interativa.gd" id="1_grama"]
+[ext_resource type="Texture2D" path="res://sprites/Interactables/Babel_grass_general_v01.png" id="2_grama"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_grama"]
+size = Vector2(14, 8)
+
+[node name="GramaInterativa" type="Area2D" unique_id=269923972]
+z_index = 25
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+script = ExtResource("1_grama")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=241825898]
+texture_filter = 1
+texture = ExtResource("2_grama")
+hframes = 5
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1942914515]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_grama")

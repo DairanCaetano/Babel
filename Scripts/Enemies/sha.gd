@@ -9,6 +9,12 @@ const BODY_DEFAULT_POS: Vector2 = Vector2(-4, 6)
 const HURTBOX_DEFAULT_POS: Vector2 = Vector2(-4, 1)
 const CHASE_AREA_DEFAULT_POS: Vector2 = Vector2(-50, 0)
 
+enum StartingDirection { LEFT, RIGHT }
+
+@export_category("Direção Inicial")
+## Para que lado o Sha começa olhando
+@export var _starting_direction: StartingDirection = StartingDirection.LEFT
+
 @export_category("Objects")
 @export var _texture: AnimatedSprite2D
 @export var _body_collision: CollisionShape2D
@@ -35,6 +41,8 @@ const CHASE_AREA_DEFAULT_POS: Vector2 = Vector2(-50, 0)
 @export var _dead_scream_audio: AudioStreamPlayer
 @export var _attack_audio: AudioStreamPlayer  # toca 1x ao começar a perseguir
 @export var _run_audio: AudioStreamPlayer     # loop enquanto corre (Loop ativado no import do stream)
+## Uivo ao ser derrotado: toca até o fim, mesmo depois do Sha sumir
+@export var _death_howl_audio: AudioStreamPlayer
 
 var _direction: float = -1.0
 
@@ -60,6 +68,7 @@ func _ready() -> void:
 		_chase_lost_timer.wait_time = _chase_lost_duration
 		_chase_lost_timer.timeout.connect(_on_chase_lost_timeout)
 
+	_direction = 1.0 if _starting_direction == StartingDirection.RIGHT else -1.0
 	_apply_facing()
 	_reset_collisions_to_default()
 	_texture.play("Idle")
@@ -242,6 +251,7 @@ func _kill() -> void:
 		_dead_audio.play()
 	if _dead_scream_audio:
 		_dead_scream_audio.play()
+	_play_detached(_death_howl_audio)
 
 
 func _on_texture_animation_finished() -> void:
@@ -274,3 +284,17 @@ func _drop_items() -> void:
 			_collectable.item_data = item
 			_collectable.global_position = global_position
 			get_tree().current_scene.call_deferred("add_child", _collectable)
+
+
+## Toca o som fora do Sha (ele some no fim da animação Dead e cortaria o áudio).
+func _play_detached(source: AudioStreamPlayer) -> void:
+	if source == null or source.stream == null:
+		return
+	var p := AudioStreamPlayer.new()
+	p.stream = source.stream
+	p.volume_db = source.volume_db
+	p.pitch_scale = source.pitch_scale
+	p.bus = source.bus
+	get_tree().root.add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
