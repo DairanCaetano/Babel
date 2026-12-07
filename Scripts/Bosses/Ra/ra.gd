@@ -180,6 +180,8 @@ var _idle_audio: AudioStreamPlayer2D = null
 @export var _attacks_per_cycle_max_phase_2: int = 4
 
 @export_category("Ataque 1 - Pilares")
+## Dano dos pilares criados pelo Rá (a Estátua de Rá usa o valor da própria cena)
+@export var _pillar_damage: int = 20
 @export var _attack_1_first_pillar_time: float = 1.5 # o 1º pilar some depois disso andando; só então sai o 2º
 @export var _attack_1_pair_delay: float = 2.0        # espera depois do 2º pilar até o par final (3º e 4º)
 @export var _attack_1_pillar_speed: float = 150.0
@@ -657,6 +659,7 @@ func _spawn_pillar(pos: Vector2, dir: Vector2, pair: int, lifetime: float = -1.0
 	var pillar: Node2D = _attack_1_pillar_scene.instantiate()
 
 	if pillar is ProjectileFirePillar:
+		pillar.attack_damage = _pillar_damage
 		pillar.pair_id = pair
 		if lifetime > 0.0:
 			pillar._lifetime_after_rise = lifetime
@@ -1150,6 +1153,7 @@ func _spawn_teleport_pillars() -> void:
 	for dir in [Vector2.LEFT, Vector2.RIGHT]:
 		var pillar: Node2D = _attack_1_pillar_scene.instantiate()
 		if pillar is ProjectileFirePillar:
+			pillar.attack_damage = _pillar_damage
 			pillar.skip_anticipation = true
 			pillar.mute_audio = not first
 			pillar._lifetime_after_rise = _teleport_pillar_time

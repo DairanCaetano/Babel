@@ -16,6 +16,11 @@ var _is_rolling: bool = false
 var _roll_direction: Vector2 = Vector2.ZERO
 var _can_roll: bool = true
 var _roll_speed: float = 200.0
+## Depois do rolamento, se a Tola ainda estiver por dentro de um inimigo/bastão,
+## continua atravessando até sair (no máximo este tempo, em segundos)
+var _pass_through_max_time: float = 1.0
+var _waiting_clear: bool = false
+var _waiting_clear_time: float = 0.0
 var _roll_duration: float = 0.2
 var _roll_cooldown: float = 0.5
 var _saved_flip_h: bool = false
@@ -162,6 +167,8 @@ func handle_dash_input() -> bool:
 	
 	_character.set_collision_mask_value(4, false)
 	_character.set_collision_mask_value(7, false)
+	_set_blocker_exceptions(true)
+	_waiting_clear = false
 	
 	# ✅ FORWARD DASH - REQUER HABILIDADE (senão executa Back Dash)
 	if _character.velocity.x != 0:
@@ -232,6 +239,53 @@ func process_dash_movement(delta: float) -> bool:
 	
 	return true
 
+## Religa a colisão com inimigos (camadas 4 e 7) só quando a Tola não estiver
+## mais sobreposta a nenhum deles; senão ela ficava presa/empurrada pelo bastão.
+func _restore_enemy_collision() -> void:
+	if _is_overlapping_enemy_bodies():
+		_waiting_clear = true
+		_waiting_clear_time = 0.0
+		return
+	_waiting_clear = false
+	_character.set_collision_mask_value(4, true)
+	_character.set_collision_mask_value(7, true)
+	_set_blocker_exceptions(false)
+
+## Bastões com espinhos se movem e EMPURRAM a Tola pela máscara deles;
+## durante a travessia, ignoramos a colisão nos dois sentidos.
+func _set_blocker_exceptions(active: bool) -> void:
+	for _blocker in get_tree().get_nodes_in_group("hazard_blocker"):
+		if not _blocker is PhysicsBody2D:
+			continue
+		if active:
+			_character.add_collision_exception_with(_blocker)
+		else:
+			_character.remove_collision_exception_with(_blocker)
+
+func _is_overlapping_enemy_bodies() -> bool:
+	var _shape_node: CollisionShape2D = _character.get_node_or_null("Collision") as CollisionShape2D
+	if _shape_node == null or _shape_node.shape == null:
+		return false
+	var _query := PhysicsShapeQueryParameters2D.new()
+	_query.shape = _shape_node.shape
+	_query.transform = _shape_node.global_transform
+	_query.collision_mask = (1 << 3) | (1 << 6) # camadas 4 (Enemies) e 7 (Enemy Body)
+	_query.exclude = [_character.get_rid()]
+	_query.collide_with_areas = false
+	_query.collide_with_bodies = true
+	var _space: PhysicsDirectSpaceState2D = _character.get_world_2d().direct_space_state
+	return not _space.intersect_shape(_query, 1).is_empty()
+
+func _physics_process(delta: float) -> void:
+	if not _waiting_clear or _is_rolling:
+		return
+	_waiting_clear_time += delta
+	if _waiting_clear_time >= _pass_through_max_time or not _is_overlapping_enemy_bodies():
+		_waiting_clear = false
+		_character.set_collision_mask_value(4, true)
+		_character.set_collision_mask_value(7, true)
+		_set_blocker_exceptions(false)
+
 func is_rolling() -> bool:
 	"""Retorna se está executando dash"""
 	return _is_rolling
@@ -243,8 +297,7 @@ func cancel_dash_with_jump() -> void:
 	_roll_timer.stop()
 	_is_rolling = false
 	_dash_cancel_frame_reached = false
-	_character.set_collision_mask_value(4, true)
-	_character.set_collision_mask_value(7, true)
+	_restore_enemy_collision()
 	
 	_roll_cooldown_timer.wait_time = _roll_cooldown
 	_roll_cooldown_timer.start()
@@ -281,8 +334,7 @@ func cancel_dash_with_attack() -> void:
 	
 	_is_rolling = false
 	_roll_cooldown_timer.start()
-	_character.set_collision_mask_value(4, true)
-	_character.set_collision_mask_value(7, true)
+	_restore_enemy_collision()
 	_character.set_physics_process(true)
 	
 	# ✅ Preservar momentum horizontal durante o ataque
@@ -747,8 +799,7 @@ func get_speed_boost_ratio() -> float:
 func _on_roll_timer_timeout() -> void:
 	_is_rolling = false
 	_dash_cancel_frame_reached = false  # ✅ garantir reset
-	_character.set_collision_mask_value(4, true)
-	_character.set_collision_mask_value(7, true)
+	_restore_enemy_collision()
 	_character_texture._is_on_action = false
 	_roll_cooldown_timer.start()
 

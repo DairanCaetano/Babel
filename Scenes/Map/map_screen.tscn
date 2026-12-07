@@ -80,6 +80,25 @@ text = "Mapa explorado: 0%"
 label_settings = SubResource("LabelSettings_pct")
 horizontal_alignment = 2
 
+[node name="DestinoViagem" type="VBoxContainer" parent="."]
+visible = false
+offset_left = 26.0
+offset_top = 6.0
+offset_right = 300.0
+offset_bottom = 44.0
+theme_override_constants/separation = -2
+alignment = 2
+
+[node name="Area" type="Label" parent="DestinoViagem"]
+layout_mode = 2
+text = "TEBES"
+label_settings = SubResource("LabelSettings_tit")
+
+[node name="Local" type="Label" parent="DestinoViagem"]
+layout_mode = 2
+text = "Portões de Tebes"
+label_settings = SubResource("LabelSettings_pct")
+
 [node name="ListaViagem" type="PanelContainer" parent="."]
 visible = false
 offset_left = 30.0

@@ -63,6 +63,7 @@ _data = {
 }
 
 [node name="BaseCollectableItem" type="RigidBody2D" node_paths=PackedStringArray("_item_sprite", "_animation", "_collectable_audio")]
+collision_layer = 0
 collision_mask = 18
 physics_material_override = SubResource("PhysicsMaterial_v2185")
 script = ExtResource("1_7g0ob")

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://u6sdwsbkdxck"]
+
+[ext_resource type="Script" uid="uid://dya73g3nsik8k" path="res://efeitos/varal/tecido_canto.gd" id="1_tc"]
+
+[node name="TecidoCanto" type="Node2D" unique_id=896576860]
+script = ExtResource("1_tc")
+espessura_meio = 12.0
+cor_tecido = Color(0.2901961, 0.64705884, 0.68235296, 0.7137255)

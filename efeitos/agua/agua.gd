@@ -85,6 +85,8 @@ class_name AguaDinamica
 @export var forca_andar: float = 0.1
 ## Camada da Tola (1 = "Player")
 @export_flags_2d_physics var mascara_jogador: int = 1
+## Quantos px ACIMA da superfície a água já detecta a Tola (0 = só quando o corpo encosta na água)
+@export var deteccao_acima: float = 0.0
 
 @export_group("Splash")
 ## Sprites das gotas (vazio = usa os Water-splash- de sprites/FX/WATER)
@@ -256,8 +258,8 @@ func _montar_area() -> void:
 		_area.body_entered.connect(_ao_entrar)
 		_area.body_exited.connect(_ao_sair)
 	_area.collision_mask = mascara_jogador
-	# Começa um pouco acima da superfície para pegar a Tola caindo
-	var topo := -altura_maxima
+	# Começa na superfície: só reage quando o corpo da Tola encosta na água
+	var topo := -maxf(deteccao_acima, 0.0)
 	(_forma.shape as RectangleShape2D).size = Vector2(largura, profundidade - topo)
 	_forma.position = Vector2(largura * 0.5, (profundidade + topo) * 0.5)
 

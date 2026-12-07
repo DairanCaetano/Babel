@@ -96,9 +96,9 @@ enum StartingDirection { LEFT, RIGHT }
 @export var _stagger_duration: float = 1.0
 
 @export_category("Knockback")
-## Velocidade do empurrão ao ser acertada pela Tola (px/s).
+## Velocidade base do empurrão do Counter (px/s). Golpes comuns não empurram.
 @export var _hit_knockback_speed: float = 130.0
-## Multiplicador do empurrão quando está atordoada pelo parry (golpe do Counter).
+## Multiplicador aplicado à velocidade base no empurrão do Counter.
 @export var _counter_knockback_mult: float = 1.4
 ## Frenagem do empurrão (px/s²).
 @export var _knockback_decel: float = 900.0
@@ -745,16 +745,14 @@ func update_health(_damage: int, _entity) -> void:
 	var blink_tween := create_tween()
 	blink_tween.tween_method(_set_shader_blink_intensity, 1.0, 0.0, 0.4)
 
-	# Empurrão para longe da Tola (mais forte no Counter, com ela atordoada)
-	if _enemy_health > 0 and not _is_dodging and _entity is Node2D:
+	# Empurrão para longe da Tola: SÓ no Counter (acerto com ela atordoada pelo parry).
+	# Golpes comuns não empurram nem interrompem o ataque dela.
+	if _enemy_health > 0 and _is_staggered and _entity is Node2D:
 		_cancel_advance()
 		var _dir: float = signf(global_position.x - _entity.global_position.x)
 		if _dir == 0.0:
 			_dir = -_direction
-		var _force: float = _hit_knockback_speed
-		if _is_staggered:
-			_force *= _counter_knockback_mult
-		_start_knockback(_dir * _force)
+		_start_knockback(_dir * _hit_knockback_speed * _counter_knockback_mult)
 
 	if _enemy_health <= 0:
 		HitStopManager.hit_stop_short()

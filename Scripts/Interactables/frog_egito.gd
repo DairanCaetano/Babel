@@ -22,6 +22,9 @@ class_name FrogEgito
 @export var random_jump_interval: Vector2 = Vector2(4, 9)
 ## Tempo (s) sem reagir de novo à Tola depois de pular
 @export var player_jump_cooldown: float = 0.6
+## Máximo de pulos para um mesmo lado a partir do ponto inicial (área segura).
+## Com 2: pode ir até 2 pulos à direita ou 2 à esquerda do centro.
+@export var max_jumps_from_center: int = 2
 
 @export_category("Animação")
 ## Velocidade do idle (quadros 0 e 1), em quadros por segundo
@@ -39,6 +42,8 @@ var _air_time: float = 0.0
 var _idle_time: float = 0.0
 var _next_jump: float = 0.0
 var _cooldown: float = 0.0
+## Pulos de distância do ponto inicial: positivo = à direita, negativo = à esquerda
+var _offset: int = 0
 
 
 func _ready() -> void:
@@ -86,6 +91,13 @@ func _on_detection_body_entered(body: Node2D) -> void:
 
 ## Pula para frente. Se foi a Tola que assustou, vira para o outro lado ao pousar.
 func _jump(from_player: bool) -> void:
+	# Área segura: no limite, vira para o outro lado antes de pular
+	var passo: int = 1 if facing_right else -1
+	if absi(_offset + passo) > max_jumps_from_center:
+		facing_right = not facing_right
+		_apply_facing()
+		passo = -passo
+	_offset += passo
 	_jumping = true
 	_turn_on_land = from_player
 	_air_time = 0.0

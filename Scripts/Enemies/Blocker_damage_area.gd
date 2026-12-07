@@ -22,6 +22,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _is_dashing(player: Node) -> bool:
-	if player.has_method("is_dashing"):
-		return player.is_dashing()
+	# Rolando/dash: atravessa sem dano
+	if "_skills" in player and player._skills and player._skills.has_method("is_rolling"):
+		return player._skills.is_rolling()
 	return false

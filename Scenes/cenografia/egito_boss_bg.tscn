@@ -9,14 +9,14 @@ shader_parameter/strength = 0.02
 shader_parameter/speed = 2.0
 shader_parameter/frequency = 20.0
 
-[node name="Egito_Boss_BG" type="ParallaxBackground"]
+[node name="Egito_Boss_BG" type="ParallaxBackground" unique_id=582524900]
 
-[node name="Ceu" type="ParallaxLayer" parent="."]
-position = Vector2(0, -7)
+[node name="Ceu" type="ParallaxLayer" parent="." unique_id=1623153971]
+position = Vector2(0, 15)
 motion_scale = Vector2(0, 0)
 motion_mirroring = Vector2(480, 0)
 
-[node name="Texture" type="TextureRect" parent="Ceu"]
+[node name="Texture" type="TextureRect" parent="Ceu" unique_id=777846273]
 material = SubResource("ShaderMaterial_ceu")
 offset_left = 1.0
 offset_top = -40.0

@@ -10,6 +10,7 @@ var _direction: int = 1
 
 
 func _ready() -> void:
+	add_to_group("hazard_blocker")
 	_start_position = global_position
 
 

@@ -118,6 +118,7 @@ size = Vector2(7, 72)
 [node name="RaSpear" type="Area2D" unique_id=178499730 node_paths=PackedStringArray("texture", "collision", "ground_ray")]
 collision_layer = 0
 script = ExtResource("1_r")
+attack_damage = 20
 texture = NodePath("Texture")
 collision = NodePath("Collision")
 ground_ray = NodePath("GroundRay")

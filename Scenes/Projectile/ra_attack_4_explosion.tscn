@@ -104,7 +104,7 @@ collision_layer = 0
 script = ExtResource("1_r")
 _texture = NodePath("Texture")
 _collision = NodePath("Collision")
-_attack_damage = 15
+_attack_damage = 25
 _active_frame_start = 4
 _active_frame_end = 8
 

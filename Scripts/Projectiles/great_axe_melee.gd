@@ -3,15 +3,15 @@ class_name GreatAxeAttack
 
 # ========== MACHADO DE GUERRA (sub-arma corpo a corpo) ==========
 # Instanciado pelo CharacterSubweapon na posição do Tola.
-# Os frames seguem a animação "Axe_Attack" do player (frame_source),
+# Os frames seguem a animação "Axe_Attack" (ou "Axe_Attack_Air") do player (frame_source),
 # então pausas (queda no ar, hitstop) e interrupções (dano) ficam sincronizadas.
 
 @export var _attack_damage: int = 8 # dano com ataque base 5 (escala com a força do Tola)
 
 @export_category("Objects")
 @export var attack_area: Area2D
-@export var collision_1: CollisionShape2D # golpe amplo (maior) - frame 7
-@export var collision_2: CollisionShape2D # lâmina (menor) - frames 8 e 9
+@export var collision_1: CollisionShape2D # golpe amplo (maior) - frame 5
+@export var collision_2: CollisionShape2D # lâmina (menor) - frames 6 e 7
 @export var _axe_attack_audio: AudioStreamPlayer
 @export var impact_fx_marker: Marker2D # onde a poeira do impacto nasce (posicione olhando pra DIREITA)
 
@@ -30,11 +30,11 @@ class_name GreatAxeAttack
 @export_group("Timing")
 @export var source_animation: String = "Axe_Attack"
 @export var animation_fps: float = 10.0 # usado só se não houver frame_source
-@export var total_frames: int = 10
+@export var total_frames: int = 8
 @export var spawn_frame: int = 0
-@export var collision_1_frames: Array[int] = [7]
-@export var collision_2_frames: Array[int] = [8, 9]
-@export var impact_frame: int = 7 # áudio + tremida de tela
+@export var collision_1_frames: Array[int] = [5]
+@export var collision_2_frames: Array[int] = [6, 7]
+@export var impact_frame: int = 5 # áudio + tremida de tela
 
 @export_group("Screen Shake")
 @export var shake_force: float = 1.0
@@ -135,7 +135,7 @@ func _on_impact(fx_delay: float = 0.0) -> void:
 			_axe_attack_audio.stop()
 		_axe_attack_audio.play()
 
-	# 💨 Poeira do impacto (no chão: frame 7 | no ar: ao pousar)
+	# 💨 Poeira do impacto (no chão: frame 5 | no ar: ao pousar)
 	if impact_fx_path != "":
 		var fx_position: Vector2 = impact_fx_marker.global_position if impact_fx_marker else global_position
 		var flipped: bool = direction.x < 0

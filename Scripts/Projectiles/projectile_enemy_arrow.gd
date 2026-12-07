@@ -46,6 +46,9 @@ func _physics_process(_delta: float) -> void:
 		translate(direction * _delta * speed)
 
 func _on_body_entered(_body) -> void:
+	# Tola rolando: o projétil passa direto (não some nem explode)
+	if _body is BaseCharacter and _body.has_method("is_dodging") and _body.is_dodging():
+		return
 	if is_destroyed:
 		return
 		

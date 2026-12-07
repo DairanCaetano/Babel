@@ -47,6 +47,9 @@ func _on_texture_frame_changed() -> void:
 			attack_audio.play()
 
 func _on_body_entered(body) -> void:
+	# Tola rolando: o projétil passa direto (não some nem explode)
+	if body is BaseCharacter and body.has_method("is_dodging") and body.is_dodging():
+		return
 	if body is BaseCharacter:
 		# Verifica se já causou dano neste corpo (evita dano múltiplo)
 		if body in damaged_bodies:

@@ -397,3 +397,12 @@ DIALOG_FAST_TRAVEL_4_AZAZEL,"Tem razão. Pude contar muito contigo nessa jornada
 DIALOG_FAST_TRAVEL_5_TOLA,"Você me ensinou a caminhar. Deixe-me ajudá-lo a voar, meu amigo.","You taught me to walk. Let me help you fly, my friend.","Tú me enseñaste a caminar. Déjame ayudarte a volar, amigo mío.",あなたは私に歩くことを教えてくれた。今度は、あなたが飛ぶ手助けをさせてくれ、友よ。,"Tu m'as appris à marcher. Laisse-moi t'aider à voler, mon ami.",你教会了我走路。让我帮你飞翔吧，我的朋友。,"당신은 내게 걷는 법을 가르쳐 줬어. 이제 당신이 날 수 있도록 내가 돕게 해 줘, 친구.","Mi hai insegnato a camminare. Lascia che ti aiuti a volare, amico mio."
 DIALOG_FAST_TRAVEL_6_AZAZEL,Sou grato.,I am grateful.,Estoy agradecido.,感謝する。,Je te suis reconnaissant.,我很感激。,고맙다.,Ti sono grato.
 DIALOG_FAST_TRAVEL_7_TOLA,Somos.,We both are.,Los dos lo estamos.,お互いにな。,Nous le sommes tous les deux.,我们彼此都是。,우리 둘 다.,Lo siamo entrambi.
+MAP_AREA_TEBES,TEBES,THEBEZ,TEBES,テベツ,THÉBETS,提备斯,데베스,TEBES
+MAP_AREA_EGITO,EGITO,EGYPT,EGIPTO,エジプト,ÉGYPTE,埃及,이집트,EGITTO
+MAP_AREA_SANTUARIO,SANTUÁRIO,SANCTUARY,SANTUARIO,聖域,SANCTUAIRE,圣所,성소,SANTUARIO
+MAP_LOC_TEBES_1_1,Portões de Tebes,Gates of Thebez,Puertas de Tebes,テベツの門,Portes de Thébets,提备斯城门,데베스의 성문,Porte di Tebes
+MAP_LOC_TEBES_1_2,Cavernas de Tebes,Caves of Thebez,Cavernas de Tebes,テベツの洞窟,Cavernes de Thébets,提备斯洞窟,데베스의 동굴,Caverne di Tebes
+MAP_LOC_TEBES_1_4,Templo de Berite,Temple of Berith,Templo de Berit,ベリトの神殿,Temple de Berith,庇利土神庙,브릿의 신전,Tempio di Berit
+MAP_LOC_EGITO_1_1,"Templo de Rá, Câmaras","Temple of Ra, Chambers","Templo de Ra, Cámaras",ラーの神殿・玄室,"Temple de Râ, Chambres",拉神庙·内室,"라의 신전, 내실","Tempio di Ra, Camere"
+MAP_LOC_EGITO_1_2,"Templo de Rá, Superior","Temple of Ra, Upper Halls","Templo de Ra, Superior",ラーの神殿・上層,"Temple de Râ, Niveau supérieur",拉神庙·上层,"라의 신전, 상층","Tempio di Ra, Livello superiore"
+MAP_LOC_SANTUARIO_1_2,"Santuário, Platô","Sanctuary, Plateau","Santuario, Meseta",聖域・台地,"Sanctuaire, Plateau",圣所·高台,"성소, 고원","Santuario, Altopiano"

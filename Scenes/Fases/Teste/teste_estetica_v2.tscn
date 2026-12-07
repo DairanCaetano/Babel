@@ -802,10 +802,10 @@ position = Vector2(405, 191)
 
 [node name="Vine2" parent="." index="20" unique_id=590496843 instance=ExtResource("cena_vinha")]
 position = Vector2(453, 191)
-modelo = 2
 random_seed = 2
+modelo = 2
 
 [node name="Vine3" parent="." index="21" unique_id=1033446612 instance=ExtResource("cena_vinha")]
 position = Vector2(501, 191)
-modelo = 3
 random_seed = 3
+modelo = 3

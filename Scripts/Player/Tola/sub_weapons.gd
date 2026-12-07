@@ -62,10 +62,11 @@ var _current_whip_spin: WhipAttack = null
 @export_category("Great Axe")
 @export var _great_axe_stamina_cost: int = 5
 @export var _great_axe_cooldown: float = 1.2 # conta a partir do FIM do golpe (chão ou pouso)
-@export var _great_axe_dive_frame: int = 7 # no ar: a partir deste frame o Tola despenca
-@export var _great_axe_hold_frame: int = 9 # último frame: segurado durante a queda até tocar o chão
+@export var _great_axe_dive_frame: int = 5 # no ar: a partir deste frame o Tola despenca
+@export var _great_axe_hold_frame: int = 7 # último frame: segurado durante a queda até tocar o chão
 @export var _great_axe_dive_gravity_mult: float = 2.0
 @export var _great_axe_max_fall_speed: float = 900.0
+var _great_axe_anim: String = "Axe_Attack" # "Axe_Attack" no chão, "Axe_Attack_Air" no ar
 
 var _great_axe_ready: bool = true
 var _current_great_axe: GreatAxeAttack = null
@@ -637,8 +638,9 @@ func has_dagger() -> bool:
 
 # ========== LÓGICA DO MACHADO DE GUERRA ==========
 # No chão: golpe pesado parado (o player fica sem physics como nas outras sub-armas).
-# No ar: o Tola fica suspenso até o frame 7; aí despenca com gravidade 2x,
-# segurando o frame 8 (lâmina pra baixo) até tocar o chão → impacto + tremida.
+# No ar (animação própria "Axe_Attack_Air"): o Tola fica suspenso até o frame 5
+# (golpe); aí despenca com gravidade 2x, segurando o último frame (7) até tocar
+# o chão → impacto + tremida.
 
 func can_use_great_axe() -> bool:
 	return (
@@ -656,7 +658,9 @@ func _execute_great_axe() -> void:
 	_great_axe_diving = false
 	_character.velocity = Vector2.ZERO
 	
-	_character_texture.action_animation("Axe_Attack")
+	# ✅ Sprite dedicado no ar
+	_great_axe_anim = "Axe_Attack_Air" if _great_axe_in_air else "Axe_Attack"
+	_character_texture.action_animation(_great_axe_anim)
 	
 	var facing_direction: float = -1.0 if _character_texture.flip_h else 1.0
 	var axe: GreatAxeAttack = _GREAT_AXE_SCENE.instantiate()
@@ -664,6 +668,7 @@ func _execute_great_axe() -> void:
 	axe.base_position = _character.global_position
 	axe.follow_target = _character
 	axe.frame_source = _character_texture
+	axe.source_animation = _great_axe_anim
 	axe.delay_impact_until_landing = _great_axe_in_air
 	_current_great_axe = axe
 	_great_axe_active = true
@@ -703,7 +708,7 @@ func _update_great_axe(delta: float) -> void:
 		return
 	
 	# ✅ Interrompido (dano, etc.)
-	if _character_texture.animation != "Axe_Attack":
+	if _character_texture.animation != _great_axe_anim:
 		_end_great_axe_dive()
 		return
 	
@@ -741,14 +746,14 @@ func _land_great_axe() -> void:
 		Vector2(0, 0), _character.global_position, false
 	)
 	
-	# ✅ Retoma a animação: frame 9 → fim → CharacterTexture devolve o controle
-	if _character_texture.animation == "Axe_Attack" and not _character_texture.is_playing():
+	# ✅ Retoma a animação: último frame → fim → CharacterTexture devolve o controle
+	if _character_texture.animation == _great_axe_anim and not _character_texture.is_playing():
 		_character_texture.play()
 
 func _end_great_axe_dive() -> void:
 	if is_instance_valid(_current_great_axe):
 		_current_great_axe.holding = false
-	if _great_axe_diving and _character_texture.animation == "Axe_Attack" and not _character_texture.is_playing():
+	if _great_axe_diving and _character_texture.animation == _great_axe_anim and not _character_texture.is_playing():
 		_character_texture.play()
 	_great_axe_diving = false
 	_great_axe_in_air = false

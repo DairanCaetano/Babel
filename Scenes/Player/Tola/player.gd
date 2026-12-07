@@ -986,6 +986,10 @@ func throw_axe(_is_flipped: bool) -> void:
 
 ## _knockback: força do empurrão (x = para o lado, y = para cima). Zero = sem knockback.
 ## Só alguns golpes passam esse valor; o empurrão só acontece se o dano entrar.
+## true durante o rolamento/dash: projéteis passam direto (não explodem nela)
+func is_dodging() -> bool:
+	return _skills != null and _skills.is_rolling()
+
 func update_health(_value: int, _entity, _knockback: Vector2 = Vector2.ZERO) -> void:
 	# ✅ Enemy Step: logo após pisar, o inimigo pisado não causa dano de contato
 	if _skills and _skills.is_step_protected_from(_entity):
@@ -1059,7 +1063,11 @@ func update_health(_value: int, _entity, _knockback: Vector2 = Vector2.ZERO) -> 
 	# ✅ VIBRAÇÃO DO CONTROLE AO RECEBER DANO
 	ControllerVibration.vibrate_on_damage(_value, true)
 	
-	var _new_value: int = _value - _additional_attributes["defense"]
+	# Defesa = % de redução do dano (ex.: 10 = -10%). Dano mínimo 1 (nunca cura)
+	var _defense_pct: float = clampf(float(_additional_attributes.get("defense", 0)), 0.0, 90.0)
+	var _new_value: int = 0
+	if _value > 0:
+		_new_value = maxi(1, roundi(_value * (1.0 - _defense_pct / 100.0)))
 	# ✅ Vida extra (reserva azul da Bênção de Rafa'el) absorve primeiro
 	if _item_effects:
 		_new_value = _item_effects.absorb_overheal(_new_value)

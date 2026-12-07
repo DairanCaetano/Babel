@@ -36,6 +36,8 @@ const ESPERA_REABRIR_MS := 400
 @export var debug_dar_mapa: bool = false
 ## Mostra o mapa inteiro, como se tudo tivesse sido visitado
 @export var debug_revelar_tudo: bool = false
+## Mostra as áreas de protótipo (mapa-mundo planejado) inteiras. Elas nunca contam na porcentagem.
+@export var debug_mostrar_prototipos: bool = false
 
 @onready var _tela = $MapScreen
 
@@ -294,6 +296,21 @@ func montar() -> Dictionary:
 
 	for f in dados.fases:
 		var chave := f.cena.to_lower()
+
+		# Áreas de protótipo: aparecem inteiras só com o debug ligado e não contam na porcentagem
+		if chave.begins_with("prototipo://"):
+			var info_p := _info(f)
+			var vis_p := PackedByteArray()
+			if debug_mostrar_prototipos:
+				vis_p = (info_p["andavel"] as PackedByteArray).duplicate()
+			else:
+				vis_p.resize(int(info_p["w"]) * int(info_p["h"]))
+				vis_p.fill(0)
+			visiveis[f] = vis_p
+			totais[f] = 0
+			vistos_por_fase[f] = 0
+			continue
+
 		var salas: Dictionary = salas_todas.get(chave, {})
 		if debug_revelar_tudo or not salas.is_empty():
 			regioes[regiao(f)] = true
@@ -434,6 +451,33 @@ func pontos_viagem() -> Array:
 	for p in out:
 		conta[p["regiao"]] = int(conta.get(p["regiao"], 0)) + 1
 		p["nome"] = p["regiao"] if total[p["regiao"]] == 1 else "%s %d" % [p["regiao"], conta[p["regiao"]]]
+		# Nome da área (MAP_AREA_*) e do local (MAP_LOC_<nome da cena>) para a tela de viagem
+		p["area"] = nome_area(String(p["regiao"]))
+		p["local"] = nome_local(String(p["cena"]), String(p["nome"]))
+	return out
+
+
+## Nome da área em caixa alta, traduzido (ex.: "Tebes" -> MAP_AREA_TEBES -> "TEBES")
+func nome_area(reg: String) -> String:
+	var chave := "MAP_AREA_" + _sem_acento(reg).to_upper()
+	var t := tr(chave)
+	return (reg if t == chave else t).to_upper()
+
+
+## Nome do local, traduzido, pela cena (ex.: tebes_1_1.tscn -> MAP_LOC_TEBES_1_1 -> "Portões de Tebes")
+func nome_local(cena: String, reserva: String) -> String:
+	var chave := "MAP_LOC_" + _sem_acento(cena.get_file().get_basename()).to_upper()
+	var t := tr(chave)
+	return reserva if t == chave else t
+
+
+func _sem_acento(t: String) -> String:
+	var de := "áàâãäéèêëíìîïóòôõöúùûüçÁÀÂÃÄÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇ"
+	var para := "aaaaaeeeeiiiiooooouuuucAAAAAEEEEIIIIOOOOOUUUUC"
+	var out := ""
+	for ch in t:
+		var i := de.find(ch)
+		out += para[i] if i >= 0 else ch
 	return out
 
 

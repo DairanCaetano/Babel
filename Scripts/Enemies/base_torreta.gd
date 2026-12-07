@@ -16,6 +16,8 @@ class_name Torreta
 
 @export_category("Attack Settings")
 @export var shot_interval: float = 2.0
+## Dano do projétil desta torreta (substitui o dano padrão da flecha)
+@export var projectile_damage: int = 10
 
 @export_category("Direction")
 @export var facing_right: bool = false
@@ -104,6 +106,8 @@ func _fire_projectile():
 	if not _projectile_scene:
 		return
 	var projectile = _projectile_scene.instantiate()
+	if "attack_damage" in projectile:
+		projectile.attack_damage = projectile_damage
 	get_tree().current_scene.add_child(projectile)
 	projectile.global_position = fire_point.global_position
 	var direction = Vector2(1 if is_facing_right else -1, 0)

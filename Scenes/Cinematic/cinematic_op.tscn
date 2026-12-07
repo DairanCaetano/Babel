@@ -1,0 +1,264 @@
+[gd_scene format=3 uid="uid://c12aukdhgysea"]
+
+[ext_resource type="Texture2D" uid="uid://bd1amwswfrxdo" path="res://sprites/Cinematics/Cinemactic_Tola_Agua_Op.png" id="1_agua"]
+[ext_resource type="Texture2D" uid="uid://bkhjctdsqjxvc" path="res://sprites/Cinematics/Cinemactic_Azazel_Wind_Op.png" id="1_wind"]
+[ext_resource type="Texture2D" uid="uid://cb2u8jlhf5fu0" path="res://sprites/Cinematics/Cinemactic_Azazel_Lands_Op.png" id="2_lands"]
+[ext_resource type="Texture2D" uid="uid://cibipwdqb8vy2" path="res://sprites/Cinematics/Cinemactic_Azazel_Lands_ Smoke_Op.png" id="3_smoke"]
+[ext_resource type="Texture2D" uid="uid://bhspwblmciqxn" path="res://sprites/Cinematics/Cinemactic_Azazel_Lands_BG_Op5.png" id="4_bg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lands_0"]
+atlas = ExtResource("2_lands")
+region = Rect2(0, 0, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lands_1"]
+atlas = ExtResource("2_lands")
+region = Rect2(480, 0, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lands_2"]
+atlas = ExtResource("2_lands")
+region = Rect2(960, 0, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lands_3"]
+atlas = ExtResource("2_lands")
+region = Rect2(1440, 0, 480, 270)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lands"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lands_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lands_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lands_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lands_3")
+}],
+"loop": 1,
+"name": &"azazel",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wind_0"]
+atlas = ExtResource("1_wind")
+region = Rect2(0, 0, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wind_1"]
+atlas = ExtResource("1_wind")
+region = Rect2(480, 0, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wind_2"]
+atlas = ExtResource("1_wind")
+region = Rect2(960, 0, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agua_0"]
+atlas = ExtResource("1_agua")
+region = Rect2(0, 0, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agua_1"]
+atlas = ExtResource("1_agua")
+region = Rect2(480, 0, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agua_2"]
+atlas = ExtResource("1_agua")
+region = Rect2(960, 0, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agua_3"]
+atlas = ExtResource("1_agua")
+region = Rect2(1440, 0, 480, 270)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_op"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wind_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wind_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wind_2")
+}],
+"loop": 1,
+"name": &"azazel_vento",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agua_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agua_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agua_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agua_3")
+}],
+"loop": 1,
+"name": &"tola_agua",
+"speed": 2.0
+}]
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlanoAzazelLands:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpriteA:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpriteB:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_abertura"]
+resource_name = "abertura"
+length = 15.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteB")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"tola_agua"],
+"method": &"play"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpriteB:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpriteA")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"azazel_vento"],
+"method": &"play"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SpriteA:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 5, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PlanoAzazelLands:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_op"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"abertura": SubResource("Animation_abertura")
+}
+
+[node name="CinematicOp" type="Node2D" unique_id=576204876]
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=433924178]
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(0, 0, 0, 1)
+
+[node name="PlanoAzazelLands" type="Node2D" parent="." unique_id=544053339]
+visible = false
+
+[node name="BG" type="Sprite2D" parent="PlanoAzazelLands" unique_id=195809678]
+position = Vector2(240, 135)
+texture = ExtResource("4_bg")
+
+[node name="Fumaca" type="Parallax2D" parent="PlanoAzazelLands" unique_id=206342962]
+repeat_size = Vector2(480, 0)
+autoscroll = Vector2(20, 0)
+repeat_times = 2
+
+[node name="Textura" type="Sprite2D" parent="PlanoAzazelLands/Fumaca" unique_id=417095156]
+position = Vector2(0, 65)
+texture = ExtResource("3_smoke")
+centered = false
+
+[node name="Azazel" type="AnimatedSprite2D" parent="PlanoAzazelLands" unique_id=2122331844]
+position = Vector2(240, 135)
+sprite_frames = SubResource("SpriteFrames_lands")
+animation = &"azazel"
+autoplay = "azazel"
+
+[node name="SpriteA" type="AnimatedSprite2D" parent="." unique_id=1798913624]
+visible = false
+position = Vector2(240, 135)
+sprite_frames = SubResource("SpriteFrames_op")
+animation = &"azazel_vento"
+
+[node name="SpriteB" type="AnimatedSprite2D" parent="." unique_id=1235239714]
+visible = false
+position = Vector2(240, 135)
+sprite_frames = SubResource("SpriteFrames_op")
+animation = &"tola_agua"
+
+[node name="Anim" type="AnimationPlayer" parent="." unique_id=1318837302]
+libraries/ = SubResource("AnimationLibrary_op")
+autoplay = &"abertura"

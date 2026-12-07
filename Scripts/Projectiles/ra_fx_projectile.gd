@@ -91,6 +91,9 @@ func _on_frame_changed() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
+	# Tola rolando: o projétil passa direto (não some nem explode)
+	if body is BaseCharacter and body.has_method("is_dodging") and body.is_dodging():
+		return
 	if _has_hit:
 		return
 

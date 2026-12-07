@@ -1,25 +1,42 @@
-[gd_scene load_steps=30 format=3 uid="uid://dnfirnw3ifob"]
+[gd_scene format=3 uid="uid://dnfirnw3ifob"]
 
 [ext_resource type="PackedScene" uid="uid://6063j6olpca3" path="res://Scenes/Inimigos/base_enemy.tscn" id="1_jka2m"]
-[ext_resource type="Script" path="res://Scripts/Enemies/zumbi.gd" id="2_gb5re"]
+[ext_resource type="Script" uid="uid://b1fw4a54iid7o" path="res://Scripts/Enemies/zumbi.gd" id="2_gb5re"]
 [ext_resource type="Texture2D" uid="uid://dbmocux4aeuxx" path="res://sprites/Enemies/Zumbi/Babel_Personagens_Zumbi_v01.png" id="2_k2l8o"]
-[ext_resource type="Shader" path="res://Shaders/blink.gdshader" id="3_dbo7n"]
+[ext_resource type="Shader" uid="uid://x85p37fnk4c5" path="res://Shaders/blink.gdshader" id="3_dbo7n"]
 [ext_resource type="Texture2D" uid="uid://di1a40ujt81an" path="res://sprites/Enemies/Zumbi/Zumbi_dead_v01.png" id="4_7ft76"]
 [ext_resource type="Texture2D" uid="uid://dk1ybehr640lx" path="res://sprites/Enemies/Zumbi/Zumbi_walk_v01.png" id="6_nhyv3"]
 [ext_resource type="PackedScene" uid="uid://do4jxr5uxk2yp" path="res://Scenes/FX/fire_particles_01_2d.tscn" id="7_of851"]
 [ext_resource type="AudioStream" uid="uid://b5db35iqadw0a" path="res://Sound/SFX/EnemiesSound/Enemy_Die_Fire_Fire Hit_HY_PC-001.ogg" id="8_ejv5y"]
 [ext_resource type="AudioStream" uid="uid://mac4c0wybpyr" path="res://Sound/SFX/EnemiesSound/Zombie_6.ogg" id="9_de1j0"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kxp3f"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i85ju"]
 resource_local_to_scene = true
 shader = ExtResource("3_dbo7n")
-shader_parameter/blink_style = 1
 shader_parameter/blink_active = false
 shader_parameter/blink_color = Color(1, 1, 1, 1)
 shader_parameter/blink_intensity = 0.0
+shader_parameter/blink_style = 1
 shader_parameter/fire_active = false
 shader_parameter/fire_color = Color(1, 0.6, 0.2, 1)
 shader_parameter/fire_intensity = 0.4
+shader_parameter/rainbow_active = false
+shader_parameter/rainbow_speed = 2.0
+shader_parameter/rainbow_intensity = 0.65
+shader_parameter/outline_active = false
+shader_parameter/outline_color = Color(0.35, 1, 0.45, 1)
+shader_parameter/outline_width = 1.0
+shader_parameter/hit_opacity = 0.6
+shader_parameter/hit_active_fraction = 0.5
+shader_parameter/hit_fade_start = 0.5
+shader_parameter/hit_spread = 3.0
+shader_parameter/hit_color_index = 0.6
+shader_parameter/hit_palette_steps = 12
+shader_parameter/hit_saturation = 0.9
+shader_parameter/hit_keep_shading = 0.7
+shader_parameter/hit_brightness = 1.15
+shader_parameter/hit_cycle_fps = 30.0
+shader_parameter/hit_cycle_step = 0.08
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6t4tr"]
 atlas = ExtResource("4_7ft76")
@@ -98,7 +115,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cqxqs")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Dead",
 "speed": 10.0
 }, {
@@ -106,7 +123,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jjkxa")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Hit",
 "speed": 5.0
 }, {
@@ -114,7 +131,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_li2y3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Idle",
 "speed": 10.0
 }, {
@@ -122,7 +139,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7qrxe")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Land",
 "speed": 5.0
 }, {
@@ -142,7 +159,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_blrts")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Walk",
 "speed": 5.0
 }]
@@ -158,7 +175,7 @@ size = Vector2(20, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vs16p"]
 
-[node name="Zombie" instance=ExtResource("1_jka2m")]
+[node name="Zombie" unique_id=140153574 instance=ExtResource("1_jka2m")]
 script = ExtResource("2_gb5re")
 _enemy_type = 2
 _move_speed = 30.0
@@ -172,12 +189,10 @@ _hurtbox_Right = 0
 _hurtbox_left = 0
 
 [node name="Texture" parent="." index="0"]
-material = SubResource("ShaderMaterial_kxp3f")
+material = SubResource("ShaderMaterial_i85ju")
 sprite_frames = SubResource("SpriteFrames_dwfvi")
-animation = &"Dead"
+animation = &"Idle"
 autoplay = "Idle"
-frame = 5
-frame_progress = 1.0
 flip_h = true
 
 [node name="Collision" parent="." index="1"]
@@ -192,9 +207,9 @@ position = Vector2(0.5, -0.5)
 shape = SubResource("RectangleShape2D_x67de")
 debug_color = Color(0.965, 0, 0.489364, 0.42)
 
-[node name="GPUParticles2D" parent="." index="8" instance=ExtResource("7_of851")]
+[node name="GPUParticles2D" parent="." index="8" unique_id=273836499 instance=ExtResource("7_of851")]
 
-[node name="Collision" type="CollisionShape2D" parent="EnemyStepArea" index="1"]
+[node name="Collision" type="CollisionShape2D" parent="EnemyStepArea" index="1" unique_id=2068684815]
 position = Vector2(0, -17)
 shape = SubResource("RectangleShape2D_1b3s6")
 debug_color = Color(0.788796, 0.430164, 0, 0.42)

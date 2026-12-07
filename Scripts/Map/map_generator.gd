@@ -13,6 +13,8 @@ extends Node
 const PASTA := "res://Mapa"
 const ARQUIVO_DADOS := "res://Mapa/map_data.res"
 const ARQUIVO_PREVIA := "res://Mapa/previa_mapa.png"
+## Áreas de protótipo (desenhadas a partir do rascunho do mapa-mundo)
+const PASTA_PROTOTIPO := "res://Mapa/prototipo"
 const TILE := 16
 
 const COR_FUNDO := Color8(18, 16, 22)
@@ -30,12 +32,14 @@ const COR_ITEM := Color8(255, 150, 40)
 @export var camadas_solidas: PackedStringArray = ["Chão", "Chao"]
 ## Ampliação da imagem de prévia
 @export_range(1, 8) var escala_previa: int = 3
+## Inclui as áreas de protótipo (res://Mapa/prototipo) no mapa gerado
+@export var incluir_prototipos: bool = true
 
 
 func carregar_padrao() -> void:
 	var tebes := Color8(196, 150, 92)
 	var egito := Color8(120, 160, 190)
-	var santuario := Color8(110, 170, 120)
+	var santuario := Color8(196, 196, 214)   # prata
 	var lista := [
 		["res://Scenes/Fases/Tebes/tebes_1_1.tscn", "Tebes 1-1", Vector2(0, 0), tebes],
 		["res://Scenes/Fases/Tebes/tebes_1_2.tscn", "Tebes 1-2", Vector2(7344, 453), tebes],
@@ -43,9 +47,9 @@ func carregar_padrao() -> void:
 		["res://Scenes/Fases/Tebes/tebes_1_4.tscn", "Tebes 1-4", Vector2(9111, -680), tebes],
 		["res://Scenes/Fases/Egito/Egito_1_1.tscn", "Egito 1-1", Vector2(11570, -1628), egito],
 		["res://Scenes/Fases/Egito/Egito_1_2.tscn", "Egito 1-2", Vector2(11564, -3075), egito],
-		["res://Scenes/Fases/Santuario/santuario_1_1.tscn", "Santuário 1-1", Vector2(11236, -1982), santuario],  # à esquerda do Egito 1-2 (ajustar quando as salas crescerem)
-		["res://Scenes/Fases/Santuario/santuario_1_2.tscn", "Santuário 1-2", Vector2(10756, -1982), santuario],  # à esquerda do Egito 1-2 (ajustar quando as salas crescerem)
-		["res://Scenes/Fases/Santuario/santuario_1_3.tscn", "Santuário 1-3", Vector2(10276, -1982), santuario],  # à esquerda do Egito 1-2 (ajustar quando as salas crescerem)
+		["res://Scenes/Fases/Santuario/santuario_1_1.tscn", "Santuário 1-1", Vector2(5956, -2430), santuario],  # centro do mapa-mundo (hub)
+		["res://Scenes/Fases/Santuario/santuario_1_2.tscn", "Santuário 1-2", Vector2(5476, -2430), santuario],  # centro do mapa-mundo (hub)
+		["res://Scenes/Fases/Santuario/santuario_1_3.tscn", "Santuário 1-3", Vector2(4996, -2430), santuario],  # centro do mapa-mundo (hub)
 	]
 	var novas: Array[MapLevelEntry] = []
 	for d in lista:
@@ -86,6 +90,13 @@ func gerar() -> void:
 		limites = r if primeiro else limites.merge(r)
 		primeiro = false
 
+	if incluir_prototipos:
+		for proto in _carregar_prototipos():
+			lista_dados.append(proto)
+			var rp := Rect2i(proto.origem, proto.mascara.get_size())
+			limites = rp if primeiro else limites.merge(rp)
+			primeiro = false
+
 	if lista_dados.is_empty():
 		push_error("[Mapa] Nenhuma fase gerou dados.")
 		return
@@ -105,6 +116,43 @@ func gerar() -> void:
 		editor.get_resource_filesystem().scan()
 
 	print("[Mapa] Pronto! Dados em ", ARQUIVO_DADOS, " | prévia em ", ARQUIVO_PREVIA)
+
+
+# ------------------------------------------------------------------
+# Áreas de protótipo
+# ------------------------------------------------------------------
+
+## Lê res://Mapa/prototipo/prototipo.json e as máscaras PNG de cada área.
+## Para tirar uma área (quando ela for construída de verdade), apague a entrada dela no JSON.
+func _carregar_prototipos() -> Array[MapLevelData]:
+	var out: Array[MapLevelData] = []
+	var arq := PASTA_PROTOTIPO + "/prototipo.json"
+	if not FileAccess.file_exists(arq):
+		return out
+	var lista = JSON.parse_string(FileAccess.get_file_as_string(arq))
+	if not (lista is Array):
+		push_warning("[Mapa] prototipo.json inválido")
+		return out
+	for p in lista:
+		var caminho_img := ProjectSettings.globalize_path(PASTA_PROTOTIPO + "/" + String(p["arquivo"]))
+		var img := Image.load_from_file(caminho_img)
+		if img == null or img.is_empty():
+			push_warning("[Mapa] Não consegui abrir " + caminho_img)
+			continue
+		img.convert(Image.FORMAT_RGBA8)
+		var d := MapLevelData.new()
+		d.cena = "prototipo://" + String(p["arquivo"]).get_basename()
+		d.nome = String(p["nome"])
+		d.cor = Color.html(String(p["cor"]))
+		d.origem = Vector2i(int(p["origem"][0]), int(p["origem"][1]))
+		d.mascara = img
+		var zonas := PackedStringArray()
+		for i in int(p["salas"]):
+			zonas.append("Sala %d" % (i + 1))
+		d.zonas = zonas
+		out.append(d)
+		print("[Mapa] Protótipo: ", d.nome, " em ", d.origem, " (", img.get_width(), "x", img.get_height(), ")")
+	return out
 
 
 # ------------------------------------------------------------------

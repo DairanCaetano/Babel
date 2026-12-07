@@ -62,6 +62,7 @@ size = Vector2(200, 260)
 collision_layer = 0
 collision_mask = 1
 script = ExtResource("1_r")
+attack_damage = 40
 texture = NodePath("Texture")
 collision = NodePath("Collision")
 

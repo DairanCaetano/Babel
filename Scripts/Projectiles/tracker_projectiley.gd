@@ -180,6 +180,9 @@ func _physics_process(delta: float) -> void:
 # ---------------------------------------------------------------------------
 
 func _on_body_entered(_body: Node2D) -> void:
+	# Tola rolando: o projétil passa direto (não some nem explode)
+	if _body is BaseCharacter and _body.has_method("is_dodging") and _body.is_dodging():
+		return
 	if is_destroyed:
 		return
 

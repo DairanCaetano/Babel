@@ -66,5 +66,8 @@ func _on_texture_frame_changed() -> void:
 				collision.disabled = true
 
 func _on_body_entered(_body) -> void:
+	# Tola rolando: o projétil passa direto (não some nem explode)
+	if _body is BaseCharacter and _body.has_method("is_dodging") and _body.is_dodging():
+		return
 	if _body is BaseCharacter:
 		_body.update_health(attack_damage, get_parent())

@@ -7,5 +7,7 @@
 process_mode = 3
 script = ExtResource("1_mgr")
 debug_dar_mapa = true
+debug_revelar_tudo = true
+debug_mostrar_prototipos = true
 
 [node name="MapScreen" parent="." unique_id=1593270137 instance=ExtResource("2_tela")]

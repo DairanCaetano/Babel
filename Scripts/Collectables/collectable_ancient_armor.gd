@@ -19,7 +19,7 @@ func _consume(_body: BaseCharacter) -> void:
 		"value": 20,
 		"spawn_probability": 0.5,
 		"amount_to_drop": 1,
-		"attributes": { "defense": 5 }
+		"attributes": { "defense": 10 }
 	}, true)
 
 	var skill_display_data = {

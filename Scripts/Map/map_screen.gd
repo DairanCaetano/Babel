@@ -29,6 +29,10 @@ extends CanvasLayer
 @onready var _titulo: Label = $TituloTexture/Titulo
 @onready var _lista_box: Control = $ListaViagem
 @onready var _lista: VBoxContainer = $ListaViagem/Itens
+@onready var _titulo_box: Control = $TituloTexture
+@onready var _destino: Control = $DestinoViagem
+@onready var _destino_area: Label = $DestinoViagem/Area
+@onready var _destino_local: Label = $DestinoViagem/Local
 
 var _manager: Node = null
 var _camadas: Array = []   # [{"fase": MapLevelData, "tex": ImageTexture, "vis": PackedByteArray}]
@@ -51,12 +55,15 @@ func _ready() -> void:
 	_janela.draw.connect(_desenhar)
 	_titulo_padrao = _titulo.text
 	_lista_box.visible = false
+	_destino.visible = false
 
 
 func abrir(manager: Node) -> void:
 	_manager = manager
 	_viagem = false
 	_lista_box.visible = false
+	_destino.visible = false
+	_titulo_box.visible = true
 	_titulo.text = _titulo_padrao
 	_porcentagem.visible = true
 	_montar()
@@ -69,6 +76,8 @@ func fechar() -> void:
 	_camadas.clear()
 	_viagem = false
 	_lista_box.visible = false
+	_destino.visible = false
+	_titulo_box.visible = true
 
 
 ## ✈️ Abre no modo viagem: cima/baixo trocam o destino, a câmera centraliza nele.
@@ -82,10 +91,12 @@ func abrir_viagem(manager: Node, pontos: Array, atual: String) -> void:
 			_sel = i
 			break
 	_montar()
-	_titulo.text = tr("HUD_TRAVEL")
 	_porcentagem.visible = false
-	_montar_lista()
-	_lista_box.visible = true
+	# Sem a caixa de lista: no topo à esquerda, ÁREA e embaixo o nome do local
+	_lista_box.visible = false
+	_titulo_box.visible = false
+	_destino.visible = true
+	_atualizar_destino()
 	_centro = _pontos[_sel]["px"]
 	_espera_input = true   # o botão que abriu a viagem não pode confirmar no mesmo quadro
 	visible = true
@@ -111,6 +122,14 @@ func _atualizar_lista() -> void:
 		l.label_settings.font_color = cor_lista_selecao if selecionado else cor_lista
 
 
+func _atualizar_destino() -> void:
+	if _pontos.is_empty():
+		return
+	var p: Dictionary = _pontos[_sel]
+	_destino_area.text = String(p.get("area", p.get("regiao", ""))).to_upper()
+	_destino_local.text = String(p.get("local", p.get("nome", "")))
+
+
 func _processar_viagem(delta: float) -> void:
 	if _espera_input:
 		_espera_input = false
@@ -125,10 +144,10 @@ func _processar_viagem(delta: float) -> void:
 	var n := _pontos.size()
 	if Input.is_action_just_pressed("move_up"):
 		_sel = (_sel - 1 + n) % n
-		_atualizar_lista()
+		_atualizar_destino()
 	elif Input.is_action_just_pressed("move_down"):
 		_sel = (_sel + 1) % n
-		_atualizar_lista()
+		_atualizar_destino()
 	# Câmera desliza até o save escolhido e mantém ele no centro
 	var alvo: Vector2 = _pontos[_sel]["px"]
 	_centro = _centro.lerp(alvo, minf(1.0, delta * velocidade_camera_viagem))

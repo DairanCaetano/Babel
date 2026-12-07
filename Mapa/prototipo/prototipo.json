@@ -1,0 +1,62 @@
+[
+	{
+		"nome": "Templo de Salomão",
+		"arquivo": "proto_templo.png",
+		"origem": [
+			104,
+			-297
+		],
+		"cor": "d2aa46",
+		"salas": 6
+	},
+	{
+		"nome": "Mar Vermelho",
+		"arquivo": "proto_mar.png",
+		"origem": [
+			-65,
+			-235
+		],
+		"cor": "5a8cb4",
+		"salas": 9
+	},
+	{
+		"nome": "Arca de Noé",
+		"arquivo": "proto_arca.png",
+		"origem": [
+			-79,
+			-140
+		],
+		"cor": "966eaa",
+		"salas": 17
+	},
+	{
+		"nome": "Cidade de Baalzebu",
+		"arquivo": "proto_cidade.png",
+		"origem": [
+			324,
+			-213
+		],
+		"cor": "6e965a",
+		"salas": 5
+	},
+	{
+		"nome": "Éden",
+		"arquivo": "proto_eden.png",
+		"origem": [
+			140,
+			42
+		],
+		"cor": "78b464",
+		"salas": 13
+	},
+	{
+		"nome": "Santuário (protótipo)",
+		"arquivo": "proto_santuario.png",
+		"origem": [
+			76,
+			-169
+		],
+		"cor": "c4c4d6",
+		"salas": 16
+	}
+]

@@ -54,6 +54,9 @@ func setup(new_direction: Vector2, speed: float) -> void:
 	rotation = direction.angle() - (PI if art_faces_left else 0.0)
 
 func _on_body_entered(body: Node2D) -> void:
+	# Tola rolando: o projétil passa direto (não some nem explode)
+	if body is BaseCharacter and body.has_method("is_dodging") and body.is_dodging():
+		return
 	if _hit:
 		return
 	_hit = true

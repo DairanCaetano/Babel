@@ -42,6 +42,7 @@
 [ext_resource type="PackedScene" uid="uid://dwa3dijqx57ec" path="res://Scenes/Interactables/door.tscn" id="31_xsb7b"]
 [ext_resource type="PackedScene" uid="uid://dmfync611h8lw" path="res://Scenes/Collectables/collectable_life.tscn" id="34_x8hjh"]
 [ext_resource type="PackedScene" uid="uid://2hj41xgahmoe" path="res://Scenes/Interactables/jump_boost_area.tscn" id="37_hrcw2"]
+[ext_resource type="PackedScene" uid="uid://dnfirnw3ifob" path="res://Scenes/Inimigos/zumbi.tscn" id="37_sr6te"]
 [ext_resource type="PackedScene" uid="uid://bvsyr4betmfg3" path="res://Scenes/Interactables/hidden_area_detection.tscn" id="40_tlw64"]
 [ext_resource type="PackedScene" uid="uid://blm7dn6ujtap1" path="res://Scenes/cenografia/tebes_bg.tscn" id="42_xi14b"]
 [ext_resource type="AudioStream" uid="uid://b8nhpvbxwcq4n" path="res://Sound/SFX/EnemiesSound/Berith_Door_Room_Sound.ogg" id="berith_room_sound_1"]
@@ -3119,7 +3120,7 @@ position = Vector2(432, -309)
 position = Vector2(1152, -133)
 
 [node name="Jarro_6" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="8" unique_id=1487589368 instance=ExtResource("23_rnpol")]
-position = Vector2(1566, -517)
+position = Vector2(342, -949)
 
 [node name="Jarro_7" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="9" unique_id=1547677961 instance=ExtResource("23_rnpol")]
 position = Vector2(253, -421)
@@ -3165,21 +3166,48 @@ position = Vector2(1357, 147)
 [node name="EstátuaBoi2" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="5" unique_id=141031232 instance=ExtResource("17_8sffc")]
 position = Vector2(1389, -83)
 
-[node name="ZumbiGuerreiro2" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="6" unique_id=1749052508 instance=ExtResource("8_yphco")]
+[node name="EstátuaBoi3" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="6" unique_id=113785874 instance=ExtResource("17_8sffc")]
+position = Vector2(319, -284)
+
+[node name="EstátuaBoi4" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="7" unique_id=240924457 instance=ExtResource("17_8sffc")]
+position = Vector2(698, -369)
+
+[node name="EstátuaBoi5" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="8" unique_id=81865307 instance=ExtResource("17_8sffc")]
+position = Vector2(1102, -432)
+
+[node name="EstátuaBoi6" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="9" unique_id=1867238341 instance=ExtResource("17_8sffc")]
+position = Vector2(1090, -703)
+
+[node name="EstátuaBoi7" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="10" unique_id=2102925068 instance=ExtResource("17_8sffc")]
+position = Vector2(1370, -688)
+
+[node name="EstátuaBoi8" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="11" unique_id=2068565630 instance=ExtResource("17_8sffc")]
+position = Vector2(1392, -474)
+
+[node name="ZumbiGuerreiro2" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="12" unique_id=1749052508 instance=ExtResource("8_yphco")]
 position = Vector2(360, -150)
 _enemy_type = 1
 
-[node name="EstátuaGuerreiro" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="7" unique_id=1777109059 instance=ExtResource("26_lgn0f")]
+[node name="EstátuaGuerreiro" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="13" unique_id=1777109059 instance=ExtResource("26_lgn0f")]
 position = Vector2(965, -148)
 collision_mask = 5
 
-[node name="ZumbiGuerreiro3" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="8" unique_id=1316181405 instance=ExtResource("8_yphco")]
+[node name="ZumbiGuerreiro3" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="14" unique_id=1316181405 instance=ExtResource("8_yphco")]
 position = Vector2(755, -294)
 _enemy_type = 1
 
-[node name="EstátuaGuerreiro2" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="9" unique_id=667425109 instance=ExtResource("26_lgn0f")]
+[node name="EstátuaGuerreiro2" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="15" unique_id=667425109 instance=ExtResource("26_lgn0f")]
 position = Vector2(898, -352)
 collision_mask = 5
+
+[node name="Zombie" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="16" unique_id=401672299 instance=ExtResource("37_sr6te")]
+position = Vector2(833, -322)
+
+[node name="Zombie2" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="17" unique_id=140153574 instance=ExtResource("37_sr6te")]
+position = Vector2(796, -194)
+
+[node name="Zombie3" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="18" unique_id=1348616715 instance=ExtResource("37_sr6te")]
+position = Vector2(384, -418)
 
 [node name="JumpBoostArea" parent="JumpBoosts" parent_id_path=PackedInt32Array(558775238) index="0" unique_id=1054723516 instance=ExtResource("37_hrcw2")]
 position = Vector2(263, -880)

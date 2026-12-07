@@ -106,6 +106,9 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_body_entered(_body) -> void:
+	# Tola rolando: o projétil passa direto (não some nem explode)
+	if _body is BaseCharacter and _body.has_method("is_dodging") and _body.is_dodging():
+		return
 	if _body is BaseCharacter and not is_destroyed:
 		_body.update_health(attack_damage, get_parent())
 		print("⚔️ Dano aplicado ao player: ", attack_damage)

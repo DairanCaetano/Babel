@@ -4,18 +4,22 @@
 
 [resource]
 shader = ExtResource("1_agua")
-shader_parameter/superficie_uv_y = 0.5
-shader_parameter/px_para_uv = Vector2(0.002083, 0.003704)
-shader_parameter/cor_superficie_ref = Color(0.75, 0.92, 1, 0.9)
-shader_parameter/reflexo_forca = 0.5
-shader_parameter/reflexo_alcance = 40.0
+shader_parameter/superficie_uv_y = 0.38583815028901736
+shader_parameter/px_para_uv = Vector2(0.00084245997, 0.0014450867)
+shader_parameter/cor_superficie_ref = Color(0.7490196, 0.92156863, 1, 0.96862745)
+shader_parameter/alturas = PackedFloat32Array(0.06583685, 0.04374241, 0.007108383, -0.031431645, -0.058544762, -0.06486167, -0.0482554, -0.014588991, 0.024328858, 0.054865845, 0.066325754, 0.054683004, 0.023987334, -0.015052158, -0.04880903, -0.06550048, -0.059304215, -0.032393016, 0.0058234297, 0.041984838, 0.063446395, 0.062694676, 0.039970603, 0.0031829923, -0.034857318, -0.060916927, -0.065968536, -0.04835251, -0.014367841, 0.023912903, 0.052839495, 0.06192301, 0.047459114, 0.0137657495, -0.028403152, -0.06572342, -0.08708462, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/n_molas = 37
+shader_parameter/espacamento_px = 9.0
+shader_parameter/suavizar_molas = false
+shader_parameter/reflexo_forca = 1.0
+shader_parameter/reflexo_alcance = 200.0
 shader_parameter/reflexo_tinta = Color(0.6, 0.8, 1, 1)
 shader_parameter/ondulacao_px = 1.0
 shader_parameter/ondulacao_crescimento = 0.05
 shader_parameter/ondulacao_frequencia = 0.7
 shader_parameter/ondulacao_velocidade = 3.0
 shader_parameter/fundo_cor = Color(0.02, 0.05, 0.14, 1)
-shader_parameter/fundo_forca = 0.7
+shader_parameter/fundo_forca = 0.30000001425
 shader_parameter/fundo_alcance = 60.0
 shader_parameter/fundo_degraus = 4
 shader_parameter/faixas_cor = Color(0.6, 0.85, 1, 1)
