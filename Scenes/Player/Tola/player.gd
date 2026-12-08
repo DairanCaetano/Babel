@@ -167,6 +167,8 @@ var cinematic_walk_dir: float = 0.0
 @export var _knockback_shake_force: float = 12.0
 @export var _knockback_shake_duration: float = 0.3
 var _is_knocked_back: bool = false
+## Lado para onde a Tola olha durante o knockback (sempre para o inimigo)
+var _knockback_face_right: bool = true
 @export var _skills: CharacterSkills
 @export var _heal_1: GPUParticles2D
 @export var _heal_2: GPUParticles2D
@@ -1657,6 +1659,10 @@ func _apply_knockback(_entity, force: Vector2) -> void:
 	if _entity is Node2D and is_instance_valid(_entity):
 		from_x = _entity.global_position.x
 	var dir: float = 1.0 if global_position.x >= from_x else -1.0
+	
+	# ✅ Olha para o inimigo durante todo o knockback (é empurrada de costas)
+	_knockback_face_right = dir < 0.0
+	_character_texture.apply_facing(_knockback_face_right)
 	
 	velocity.x = dir * force.x
 	velocity.y = -force.y

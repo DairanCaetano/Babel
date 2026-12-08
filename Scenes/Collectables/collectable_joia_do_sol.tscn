@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=8 format=3 uid="uid://ani4iq4xknhgi"]
 
 [ext_resource type="PackedScene" uid="uid://c6fo6wqswlaub" path="res://Scenes/Collectables/collectable_component.tscn" id="1_66i5s"]
 [ext_resource type="Script" path="res://Scripts/Collectables/collectable_joia_do_sol.gd" id="2_3fmw1"]

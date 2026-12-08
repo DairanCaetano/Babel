@@ -337,15 +337,20 @@ func _update_facing_to_target() -> void:
 		_reset_collisions_to_default()
 
 
-# Durante Attack_1/Attack_2 ela acompanha a posição do player (pode virar).
-# Durante Attack_3 a direção fica travada desde o início do golpe.
-# (Os efeitos de cada frame — som, avanço, área — rodam só no frame_changed.
-#  Antes eram chamados aqui a cada quadro e o som reiniciava sem parar.)
+# Ela só pode virar na ANTECIPAÇÃO do golpe (antes do frame do avanço).
+# Do avanço em diante a direção fica travada até o golpe acabar.
+# Attack_3 já nasce virado para a Tola e fica travado o golpe todo.
+const _FRAME_GOLPE: Dictionary = {"Attack_1": 10, "Attack_2": 9}
+
 func _update_facing_during_attack() -> void:
-	if _texture.animation != "Attack_3":
-		var target: BaseCharacter = _player_in_attack if is_instance_valid(_player_in_attack) else _chase_target
-		if _face_toward(target):
-			_reapply_attack_layout()
+	var anim: String = _texture.animation
+	if not _FRAME_GOLPE.has(anim):
+		return
+	if _has_advanced_this_attack or _texture.frame >= int(_FRAME_GOLPE[anim]):
+		return
+	var target: BaseCharacter = _player_in_attack if is_instance_valid(_player_in_attack) else _chase_target
+	if _face_toward(target):
+		_reapply_attack_layout()
 
 
 func _apply_facing() -> void:

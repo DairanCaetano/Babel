@@ -50,6 +50,8 @@ enum State { CLOSED, OPENING, WALKING, CLOSING, LOCKED, VANISHING }
 @export var boss_room_sound: AudioStream
 ## Ajuste de volume (dB) do som ambiente só nesta porta. -6 dB ≈ metade do volume
 @export var boss_room_volume_offset_db: float = 0.0
+## Toca o som ambiente em LOOP enquanto o player está perto da porta
+@export var boss_room_sound_loop: bool = true
 @export var open_gate_audio: AudioStreamPlayer
 @export var close_gate_audio: AudioStreamPlayer
 @export var boss_area_audio: AudioStreamPlayer2D
@@ -113,7 +115,7 @@ func _ready() -> void:
 
 	if boss_area_audio:
 		if boss_room_sound:
-			boss_area_audio.stream = boss_room_sound
+			boss_area_audio.stream = _stream_em_loop(boss_room_sound) if boss_room_sound_loop else boss_room_sound
 		boss_area_audio.max_distance = max_audio_distance
 		boss_area_audio.volume_db += boss_room_volume_offset_db
 		if boss_area_audio.stream:
@@ -375,6 +377,14 @@ func _fade_out_rumble() -> void:
 
 
 # ========== UTIL ==========
+
+## Cópia do áudio com loop ligado (não altera o arquivo original no projeto)
+func _stream_em_loop(stream: AudioStream) -> AudioStream:
+	if stream is AudioStreamOggVorbis or stream is AudioStreamMP3:
+		var copia: AudioStream = stream.duplicate()
+		copia.set("loop", true)
+		return copia
+	return stream
 
 func _play(animation_name: String) -> void:
 	if texture and texture.sprite_frames and texture.sprite_frames.has_animation(animation_name):

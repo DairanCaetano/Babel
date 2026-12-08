@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://2iothoy3kmkf" path="res://sprites/Environment/EGITO/Egito_BG_back.png" id="3_6ujma"]
 [ext_resource type="Texture2D" uid="uid://yu6j5xe0t3m8" path="res://sprites/Environment/EGITO/Egito_BG_2.png" id="4_ex00c"]
 [ext_resource type="Texture2D" uid="uid://dmlwr75c26fdl" path="res://sprites/Environment/EGITO/Egito_Sol_BG.png" id="4_o60q5"]
+[ext_resource type="Texture2D" uid="uid://c08c1tggqfk1v" path="res://sprites/Environment/EGITO/Egito_BG_3.png" id="5_bg3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_msn0f"]
 shader = ExtResource("2_0hd3g")
@@ -35,6 +36,16 @@ offset_right = 481.0
 offset_bottom = 260.0
 texture = ExtResource("2_hnw4e")
 metadata/_edit_use_anchors_ = true
+
+[node name="Cidade_Distante" type="ParallaxLayer" parent="." unique_id=508052753]
+motion_scale = Vector2(0.1, 0.1)
+motion_mirroring = Vector2(480, 0)
+
+[node name="Texture" type="TextureRect" parent="Cidade_Distante" unique_id=229701910]
+offset_top = 7.0
+offset_right = 480.0
+offset_bottom = 277.0
+texture = ExtResource("5_bg3")
 
 [node name="deserto_fundo" type="ParallaxLayer" parent="." unique_id=2064061094]
 position = Vector2(0, 45)

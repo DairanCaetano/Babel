@@ -135,6 +135,9 @@ func _save_current_area_data() -> void:
 	# ✈️ Viagem rápida: este save point passa a ser destino (mesmo antes de ter o item)
 	_registrar_destino_viagem(current_level, spawn_position)
 	
+	# 🗣️ Samyaza: registra a região onde a Tola descansou (diálogo por área)
+	SamyazaDialogos.registrar_descanso(current_level)
+	
 	# ✅ SALVAR MOEDAS (único lugar onde isso acontece!)
 	serialization.game_data["currencies"] = global.currencies.duplicate()
 	

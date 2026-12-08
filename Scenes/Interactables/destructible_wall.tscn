@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://c0vkdv8ll8cuh"]
+[gd_scene load_steps=14 format=3 uid="uid://c0vkdv8ll8cuh"]
 
 [ext_resource type="Script" path="res://Scripts/Interactables/destructible_wall.gd" id="1_txlp0"]
 [ext_resource type="Texture2D" uid="uid://crtlbr1s57liq" path="res://sprites/Interactables/Arca_Pixel Art_v01.png" id="2_s4eoy"]
@@ -67,17 +67,6 @@ particles_anim_h_frames = 3
 particles_anim_v_frames = 1
 particles_anim_loop = true
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8osjd"]
-particle_flag_disable_z = true
-emission_shape_offset = Vector3(8, 5, 0)
-emission_shape_scale = Vector3(-30, 20, 1)
-emission_shape = 1
-emission_sphere_radius = 1.0
-inherit_velocity_ratio = 0.135
-gravity = Vector3(0, -50, 0)
-anim_speed_min = 1.0
-anim_speed_max = 1.0
-
 [node name="DestructibleWall" type="Area2D" node_paths=PackedStringArray("cracks_sprite", "impact_audio", "break_audio", "break_particles")]
 collision_layer = 18
 collision_mask = 5
@@ -102,9 +91,16 @@ volume_db = -5.0
 [node name="BreakAudio" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("5_1qo1e")
 
-[node name="BreakParticles" type="GPUParticles2D" parent="."]
+[node name="BreakParticles" type="CPUParticles2D" parent="."]
 visible = false
 material = SubResource("CanvasItemMaterial_4uvbg")
+position = Vector2(8, 5)
+emitting = false
 amount = 6
-process_material = SubResource("ParticleProcessMaterial_8osjd")
+one_shot = true
 texture = ExtResource("3_g41k0")
+emission_shape = 3
+emission_rect_extents = Vector2(30, 20)
+gravity = Vector2(0, -50)
+anim_speed_min = 1.0
+anim_speed_max = 1.0

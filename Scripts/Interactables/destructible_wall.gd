@@ -9,7 +9,8 @@ class_name DestructibleWall
 @export var flip_cracks: bool = false
 @export var impact_audio: AudioStreamPlayer2D
 @export var break_audio: AudioStreamPlayer2D
-@export var break_particles: GPUParticles2D
+## Fumaça do golpe (CPUParticles2D: leve no modo Compatibility; emite 1x por golpe)
+@export var break_particles: CPUParticles2D
 
 @export_category("Debris")
 @export var spawn_debris: bool = true
@@ -92,7 +93,18 @@ func _generate_auto_id() -> String:
 func _on_area_entered(area: Area2D):
 	if not area.is_in_group("player_attack"):
 		return
-	
+	_registrar_golpe()
+
+## Golpe de SUB-ARMA (lança, adaga): conta como um golpe na parede.
+## (O machado leve já é detectado pelo grupo player_attack — não conta 2x.)
+func receber_golpe_subarma(_dano: int, _origem: Vector2, fonte: Node = null) -> void:
+	if fonte and fonte.is_in_group("player_attack"):
+		return
+	if not monitoring or attack_count >= ATTACKS_TO_BREAK:
+		return
+	_registrar_golpe()
+
+func _registrar_golpe() -> void:
 	attack_count += 1
 	
 	# ✅ Áudio de impacto (todos os ataques exceto o último)

@@ -269,7 +269,24 @@ func animate(_velocity: Vector2) -> void:
 	else:
 		play("Idle")
 
+## Vira a Tola para um lado sem a animação de Turn (usado no knockback)
+func apply_facing(right: bool) -> void:
+	facing_right = right
+	flip_h = not right
+	if right:
+		_update_positions_for_right()
+	else:
+		_update_positions_for_left()
+	_update_collision_size()
+
 func _verify_direction(_direction: float) -> void:
+	# ✅ KNOCKBACK: trava a direção virada para o inimigo até a animação acabar
+	# (nem o empurrão nem o controle podem virar a Tola nesse meio tempo)
+	if _character._is_knocked_back or (animation == "Knockback" and _is_on_action):
+		if facing_right != _character._knockback_face_right:
+			apply_facing(_character._knockback_face_right)
+		return
+	
 	# ✅ NOVA LÓGICA: Flip IMEDIATO + Turn como efeito visual
 	
 	if _direction > 0:

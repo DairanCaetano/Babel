@@ -48,6 +48,14 @@ enum StartingDirection { LEFT, RIGHT }
 @export_category("Combate - Ataque 1 (Melee)")
 @export var _attack_1_repeats: int = 2  # "pelo menos 2x" antes de partir pro Ataque 2
 
+@export_category("Combate - Ataque 1 (Avanço)")
+## Distância máxima do avanço na direção da Tola em cada golpe do Ataque 1
+@export var _attack_1_lunge_distance: float = 48.0
+## Duração do avanço (segundos)
+@export var _attack_1_lunge_duration: float = 0.15
+## Para de avançar quando chegar a essa distância (px) da Tola — não atravessa ela
+@export var _attack_1_lunge_stop_distance: float = 24.0
+
 @export_category("Combate - Ataque 2 (Dash)")
 @export var _dash_speed: float = 440.0  # 2x o valor original (220)
 @export var _dash_vertical_boost: float = 0.0  # deixe 0 se não quiser arco vertical no dash
@@ -86,6 +94,8 @@ enum StartingDirection { LEFT, RIGHT }
 @export var _anticipation_audio: AudioStreamPlayer
 @export var _anticipation_pitch_min: float = 0.9
 @export var _anticipation_pitch_max: float = 1.1
+## Volume do rangido da antecipação (1.0 = original da cena, 0.5 = metade)
+@export_range(0.0, 1.0, 0.05) var _anticipation_volume: float = 0.5
 @export var _special_attack_audio: AudioStreamPlayer
 @export var _dead_audio: AudioStreamPlayer
 
@@ -106,6 +116,10 @@ var _is_dashing: bool = false
 var _dash_base_y: float = 0.0
 var _dash_elapsed: float = 0.0
 var _ghost_timer: float = 0.0
+
+# Avanço do Ataque 1
+var _lunge_remaining: float = 0.0
+var _lunge_speed: float = 0.0
 
 # --- Turn (giro antes do flip) ---
 var _is_turning: bool = false
@@ -151,6 +165,9 @@ func _ready() -> void:
 	_chase_stall_timer.timeout.connect(_on_chase_stall_timer_timeout)
 	add_child(_chase_stall_timer)
 
+	if _anticipation_audio:
+		_anticipation_audio.volume_db += linear_to_db(maxf(_anticipation_volume, 0.001))
+
 	_apply_facing()
 	_set_attack_area(false, ATTACK_AREA_DEFAULT_POS, ATTACK_AREA_DEFAULT_ROT)
 	_texture.play("Idle")
@@ -181,7 +198,14 @@ func _physics_process(delta: float) -> void:
 
 	if _is_attacking_sequence:
 		velocity.x = 0
+		if _lunge_remaining > 0.0:
+			var step: float = minf(_lunge_speed * delta, _lunge_remaining)
+			_lunge_remaining -= step
+			velocity.x = _direction * step / delta
+			_spawn_lunge_ghost(delta)
 		move_and_slide()
+		if _lunge_remaining > 0.0 and is_on_wall():
+			_lunge_remaining = 0.0
 		return
 
 	if _is_turning:
@@ -437,6 +461,28 @@ func _start_attack_2_dash() -> void:
 	_dash_timer.start(_dash_duration)
 
 
+# Avanço curto na direção da Tola no início de cada golpe do Ataque 1
+# (como o da Sacerdotisa). Usa a física: para em parede e não atravessa a Tola.
+func _start_attack_1_lunge() -> void:
+	_lunge_remaining = 0.0
+	var target: BaseCharacter = _get_facing_reference()
+	if not is_instance_valid(target):
+		return
+	var gap: float = (target.global_position.x - global_position.x) * _direction
+	if gap <= 0.0:
+		return  # Tola atrás dele: golpeia sem avançar
+	_lunge_remaining = clampf(gap - _attack_1_lunge_stop_distance, 0.0, _attack_1_lunge_distance)
+	_lunge_speed = _lunge_remaining / maxf(_attack_1_lunge_duration, 0.01)
+	_ghost_timer = 0.0
+
+
+func _spawn_lunge_ghost(delta: float) -> void:
+	_ghost_timer += delta
+	if _ghost_timer >= _ghost_interval:
+		_spawn_ghost_trail()
+		_ghost_timer = 0.0
+
+
 func _on_dash_timer_timeout() -> void:
 	_is_dashing = false
 	velocity = Vector2.ZERO
@@ -478,10 +524,19 @@ func _spawn_special_attack_scene() -> void:
 
 	var instance := FIRE_PILLAR_SCENE.instantiate()
 	instance.global_position = _special_attack_spawn_marker.global_position
-	get_tree().current_scene.call_deferred("add_child", instance)
+	# Adiciona ANTES do setup: o pilar guarda a posição original dos raycasts
+	# no _ready, e o setup espelha a partir dela (sem isso os raios ficavam zerados).
+	get_tree().current_scene.add_child(instance)
 
 	if instance.has_method("setup"):
+		# Anda na direção de onde a Tola ESTÁ (a partir do ponto em que o fogo
+		# nasce), e não automaticamente para a frente da estátua.
 		var fire_direction: Vector2 = Vector2(_direction, 0)
+		var target: BaseCharacter = _get_facing_reference()
+		if is_instance_valid(target):
+			var dx: float = target.global_position.x - _special_attack_spawn_marker.global_position.x
+			if absf(dx) > 1.0:
+				fire_direction = Vector2(signf(dx), 0)
 		instance.setup(fire_direction, _special_attack_projectile_speed, _texture.flip_h)
 
 
@@ -502,6 +557,7 @@ func _on_texture_animation_finished() -> void:
 				_texture.play("Idle")
 
 		"Attack_Anticipation":
+			_start_attack_1_lunge()
 			_texture.play("Attack")
 			if _attack_1_audio:
 				_attack_1_audio.play()
@@ -692,6 +748,7 @@ func _kill() -> void:
 	_is_attacking_sequence = false
 	_is_dashing = false
 	_is_turning = false
+	_lunge_remaining = 0.0
 
 	_attack_cooldown_timer.stop()
 	_special_attack_cooldown_timer.stop()

@@ -95,6 +95,10 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
 		_bounce()
 		return
 
+	# ✅ Quebráveis e paredes quebráveis recebem o golpe da adaga
+	if area.has_method("receber_golpe_subarma"):
+		area.receber_golpe_subarma(global.character.scale_damage(_attack_damage), global_position, self)
+
 	if area.is_in_group("destructible_objects"):
 		_destroy_on_impact()
 		return

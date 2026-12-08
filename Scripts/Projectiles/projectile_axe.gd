@@ -23,6 +23,10 @@ func _ready() -> void:
 
 # ✅ COLISÃO COM INIMIGOS via hurtbox (Area2D)
 func _on_area_entered(area: Area2D) -> void:
+	# ✅ Quebráveis recebem o golpe do machado (paredes já contam via player_attack)
+	if area.has_method("receber_golpe_subarma"):
+		area.receber_golpe_subarma(global.character.scale_damage(_attack_damage), global_position, self)
+	
 	# Objetos destrutíveis
 	if area.is_in_group("destructible_objects"):
 		global.spawn_effect(

@@ -17,6 +17,7 @@ initial_level_override = "uid://38oi768mnwwe"
 debug_dash = true
 debug_wall_jump = true
 debug_axe = true
+debug_spear = true
 debug_sandals = true
 debug_potion_uses = 1
 debug_mute_music = true

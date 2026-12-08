@@ -111,6 +111,10 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
 	if not is_active or has_hit_target:
 		return
 	
+	# ✅ Quebráveis e paredes quebráveis recebem o golpe da lança
+	if area.has_method("receber_golpe_subarma"):
+		area.receber_golpe_subarma(global.character.scale_damage(_attack_damage), global_position, self)
+	
 	# Objetos destrutíveis
 	if area.is_in_group("destructible_objects"):
 		is_active = false

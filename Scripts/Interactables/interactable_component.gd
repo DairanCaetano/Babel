@@ -157,6 +157,27 @@ func _interact(_area) -> void:
 		# e adicionar RigidBody2D aqui gera erro de "flushing queries"
 		call_deferred("_destroyed")
 
+## Golpe de SUB-ARMA (lança, machado, adaga): mesmo efeito do golpe da espada.
+## origem = posição de onde veio o golpe (para a direção dos cacos).
+func receber_golpe_subarma(dano: int, origem: Vector2, _fonte: Node = null) -> void:
+	if not _is_interactable or _is_destroyed:
+		return
+	_last_attack_direction = 1.0 if origem.x < global_position.x else -1.0
+	if _is_special:
+		var character = global.character
+		if not character or not character.has_node("CharacterSubweapon"):
+			return
+		if not character.get_node("CharacterSubweapon").is_fire_active():
+			return
+	_health -= dano
+	if _health <= 0:
+		_is_destroyed = true
+		if _keep_broken:
+			_sprite.play("Broken")
+		else:
+			_sprite.play("Destroyed")
+		call_deferred("_destroyed")
+
 # ✅ NOVA FUNÇÃO: Calcular direção do ataque
 func _calculate_attack_direction(_area: Area2D) -> void:
 	"""Calcula a direção de onde veio o ataque"""
