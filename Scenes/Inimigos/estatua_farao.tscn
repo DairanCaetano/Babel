@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://6063j6olpca3" path="res://Scenes/Inimigos/base_enemy.tscn" id="1_fbrat"]
 [ext_resource type="Script" uid="uid://du3rplfkp4ipy" path="res://Scripts/Enemies/estatua_farao.gd" id="2_f8i2a"]
-[ext_resource type="Shader" path="res://Shaders/blink.gdshader" id="2_ony30"]
+[ext_resource type="Shader" uid="uid://x85p37fnk4c5" path="res://Shaders/blink.gdshader" id="2_ony30"]
 [ext_resource type="Texture2D" uid="uid://bij50wp4ge6eg" path="res://sprites/Enemies/Estátua Faraó/Estátua_Máscara_Egito_v01.png" id="3_1xhk3"]
 [ext_resource type="PackedScene" uid="uid://n2pcr2ojecgp" path="res://Scenes/FX/pixel_fire_2D.tscn" id="3_l3sdx"]
 [ext_resource type="PackedScene" uid="uid://domirasqwif0f" path="res://Scenes/FX/estatues_explosion.tscn" id="5_bb743"]
@@ -10,73 +10,118 @@
 [ext_resource type="PackedScene" uid="uid://do4jxr5uxk2yp" path="res://Scenes/FX/fire_particles_01_2d.tscn" id="8_pxb57"]
 [ext_resource type="PackedScene" uid="uid://uvxjgv8itgwo" path="res://Scenes/Interactables/enemy_step_area.tscn" id="9_bucg1"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tydhi"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ylvw"]
 resource_local_to_scene = true
 shader = ExtResource("2_ony30")
-shader_parameter/blink_style = 1
 shader_parameter/blink_active = false
 shader_parameter/blink_color = Color(1, 1, 1, 1)
 shader_parameter/blink_intensity = 0.0
+shader_parameter/blink_style = 1
 shader_parameter/fire_active = false
 shader_parameter/fire_color = Color(1, 0.6, 0.2, 1)
 shader_parameter/fire_intensity = 0.4
+shader_parameter/rainbow_active = false
+shader_parameter/rainbow_speed = 2.0
+shader_parameter/rainbow_intensity = 0.65
+shader_parameter/outline_active = false
+shader_parameter/outline_color = Color(0.35, 1, 0.45, 1)
+shader_parameter/outline_width = 1.0
+shader_parameter/hit_opacity = 0.6
+shader_parameter/hit_active_fraction = 0.5
+shader_parameter/hit_fade_start = 0.5
+shader_parameter/hit_spread = 3.0
+shader_parameter/hit_color_index = 0.6
+shader_parameter/hit_palette_steps = 12
+shader_parameter/hit_saturation = 0.9
+shader_parameter/hit_keep_shading = 0.7
+shader_parameter/hit_brightness = 1.15
+shader_parameter/hit_cycle_fps = 30.0
+shader_parameter/hit_cycle_step = 0.08
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_masc0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxrcb"]
 atlas = ExtResource("3_1xhk3")
 region = Rect2(0, 0, 90, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_masc1"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_stm7f"]
 atlas = ExtResource("3_1xhk3")
 region = Rect2(90, 0, 90, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_masc2"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5ky4"]
 atlas = ExtResource("3_1xhk3")
 region = Rect2(180, 0, 90, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_masc3"]
-atlas = ExtResource("3_1xhk3")
-region = Rect2(270, 0, 90, 60)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_masc4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_766qt"]
 atlas = ExtResource("3_1xhk3")
 region = Rect2(360, 0, 90, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_masc5"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_1x32g"]
 atlas = ExtResource("3_1xhk3")
 region = Rect2(450, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cayo2"]
+atlas = ExtResource("3_1xhk3")
+region = Rect2(540, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujg2a"]
+atlas = ExtResource("3_1xhk3")
+region = Rect2(630, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yg3tn"]
+atlas = ExtResource("3_1xhk3")
+region = Rect2(270, 0, 90, 60)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_deyja"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_masc2")
+"texture": SubResource("AtlasTexture_qxrcb")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_masc3")
+"texture": SubResource("AtlasTexture_stm7f")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_masc4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_masc5")
+"texture": SubResource("AtlasTexture_r5ky4")
 }],
-"loop": false,
+"loop": 0,
+"name": &"Appear",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_766qt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_766qt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_766qt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1x32g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cayo2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujg2a")
+}],
+"loop": 0,
 "name": &"Dead",
 "speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_masc1")
+"texture": SubResource("AtlasTexture_yg3tn")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Idle",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_masc0")
+"texture": null
 }],
-"loop": true,
+"loop": 1,
 "name": &"Rest",
 "speed": 5.0
 }]
@@ -97,13 +142,16 @@ size = Vector2(20, 6)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3if64"]
 radius = 13.0
-height = 30.0
 
-[node name="EstátuaFaraó" node_paths=PackedStringArray("detection_area", "texture", "attack_area", "particula_pedra", "particulas_fogo", "particulas_fogo_realistica", "particulas_fogo_morte") instance=ExtResource("1_fbrat")]
+[node name="EstátuaFaraó" unique_id=1411460811 node_paths=PackedStringArray("detection_area", "texture", "attack_area", "particula_pedra", "particulas_fogo", "particulas_fogo_realistica", "particulas_fogo_morte") instance=ExtResource("1_fbrat")]
 position = Vector2(0, 10)
 collision_mask = 4
 up_direction = Vector2(0, 1)
 script = ExtResource("2_f8i2a")
+orbit_radius = 72.0
+orbit_height = 56.0
+orbit_angular_speed = 1.6
+orbit_steer = 6.0
 detection_area = NodePath("DetectionArea")
 texture = NodePath("Texture")
 attack_area = NodePath("AttackArea")
@@ -121,12 +169,12 @@ death_horizontal_force = 150.0
 enable_texture_fire = true
 static_idle_shake_interval = 3.0
 
-[node name="RealisticFire" parent="." index="0" instance=ExtResource("7_5aany")]
+[node name="RealisticFire" parent="." index="0" unique_id=1528556504 instance=ExtResource("7_5aany")]
 
-[node name="PixelFire" parent="." index="1" instance=ExtResource("3_l3sdx")]
+[node name="PixelFire" parent="." index="1" unique_id=1490539273 instance=ExtResource("3_l3sdx")]
 
 [node name="Texture" parent="." index="2"]
-material = SubResource("ShaderMaterial_tydhi")
+material = SubResource("ShaderMaterial_4ylvw")
 sprite_frames = SubResource("SpriteFrames_deyja")
 animation = &"Rest"
 autoplay = "Rest"
@@ -144,16 +192,16 @@ debug_color = Color(0.940196, 0.186115, 0.409425, 0.42)
 shape = SubResource("CircleShape2D_onh2t")
 debug_color = Color(0.623188, 0.53205, 0.0762246, 0.42)
 
-[node name="ExplosãoEstátuas" parent="." index="11" instance=ExtResource("5_bb743")]
+[node name="ExplosãoEstátuas" parent="." index="11" unique_id=503208443 instance=ExtResource("5_bb743")]
 visible = false
 
-[node name="FireParticles" parent="." index="12" instance=ExtResource("8_pxb57")]
+[node name="FireParticles" parent="." index="12" unique_id=218755855 instance=ExtResource("8_pxb57")]
 
-[node name="ExplosãoEstátuas2" parent="." index="13" instance=ExtResource("5_bb743")]
+[node name="ExplosãoEstátuas2" parent="." index="13" unique_id=101817269 instance=ExtResource("5_bb743")]
 
-[node name="EnemyStepArea2" parent="." index="19" instance=ExtResource("9_bucg1")]
+[node name="EnemyStepArea2" parent="." index="19" unique_id=1649736310 instance=ExtResource("9_bucg1")]
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="EnemyStepArea2" index="1"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="EnemyStepArea2" index="1" unique_id=1205488577]
 position = Vector2(0, -16)
 shape = SubResource("RectangleShape2D_3ntby")
 debug_color = Color(0.862558, 0.359405, 0, 0.42)

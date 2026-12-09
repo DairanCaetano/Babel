@@ -46,3 +46,68 @@ func _move_towards_player():
 
 	# Sempre olhando para a Tola
 	_update_direction(_player_in_range.global_position.x - global_position.x)
+
+
+# ========== SURGIR (no lugar do Rest) ==========
+# Em Rest ela está INVISÍVEL e não acerta nem leva golpe. Quando a Tola entra
+# na área de detecção, toca "Appear" (o inverso da morte) e só no fim dela
+# fica sólida e começa a circular.
+
+const ANIM_SURGIR: String = "Appear"
+
+var _surgindo: bool = false
+
+
+func _ready():
+	super._ready()
+	if current_state == "rest":
+		_set_presenca(false)
+
+
+func _on_detection_entered(body):
+	if current_state != "rest" or behavior_mode == BehaviorMode.STATIC:
+		super._on_detection_entered(body)
+		return
+	if not (body is BaseCharacter) or not _is_alive or _surgindo:
+		return
+
+	_player_in_range = body
+	_is_activated = true
+	_update_direction(_player_in_range.global_position.x - global_position.x)
+	_surgir()
+
+
+func _surgir() -> void:
+	_surgindo = true
+	current_state = "appear"
+	velocity = Vector2.ZERO
+	if texture.sprite_frames and texture.sprite_frames.has_animation(ANIM_SURGIR):
+		texture.play(ANIM_SURGIR)
+	else:
+		_fim_do_surgir()  # sem a animação na cena: aparece direto
+
+
+func _on_animation_finished():
+	if texture.animation == ANIM_SURGIR and _surgindo:
+		_fim_do_surgir()
+		return
+	super._on_animation_finished()
+
+
+func _fim_do_surgir() -> void:
+	_surgindo = false
+	_set_presenca(true)
+	current_state = "idle"  # deixa o _transition_to_chase rodar
+	if _player_in_range and is_instance_valid(_player_in_range):
+		_transition_to_chase()
+	else:
+		_transition_to_idle()
+
+
+## Liga/desliga o que faz ela "existir": golpear a Tola, levar golpe e ser pisada.
+func _set_presenca(ativa: bool) -> void:
+	for nome in ["AttackArea", "Hurtbox", "EnemyStepArea", "EnemyStepArea2"]:
+		var area := get_node_or_null(nome) as Area2D
+		if area:
+			area.set_deferred("monitoring", ativa)
+			area.set_deferred("monitorable", ativa)

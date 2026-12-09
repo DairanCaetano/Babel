@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://fwf5epmaha14"]
+
+[ext_resource type="Script" path="res://efeitos/varal/tecido_fios.gd" id="1_tf"]
+
+[node name="TecidoFios" type="Node2D"]
+script = ExtResource("1_tf")
+cor_tecido = Color(0.2901961, 0.64705884, 0.68235296, 0.7137255)

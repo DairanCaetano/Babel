@@ -24,6 +24,18 @@ var _base_pos_y: float = 0.0
 var _is_shrunk: bool = false
 var _time_since_push: float = 0.0
 
+# ===== PILHA DE CAIXAS =====
+# A caixa de baixo CARREGA as de cima quando anda (se nada segurar a de cima).
+# Barreira segurando a de cima: a de baixo sai por baixo e a de cima fica.
+# Barreira segurando a de baixo: a Tola pode empurrar a de cima sozinha.
+# Caixa que cai (ou fica) em cima da Tola escorrega para o lado e sai de cima dela.
+const GRUPO: String = "pushable_objects"
+## Velocidade com que a caixa escorrega de cima da cabeça da Tola
+@export var slide_off_speed: float = 140.0
+
+var _apoio: PushableObjects = null      # caixa em que esta está apoiada
+var _sobre_tola: Node2D = null          # a Tola, se esta caixa está apoiada nela
+
 
 func _ready() -> void:
 	_col = get_node_or_null("CollisionShape2D") as CollisionShape2D
@@ -33,6 +45,10 @@ func _ready() -> void:
 		_col.shape = _shape
 		_full_size = _shape.size
 		_base_pos_y = _col.position.y
+	add_to_group(GRUPO)
+	# Caixa embaixo não "arrasta" a de cima pela física (velocidade de plataforma):
+	# quem carrega é o _ser_carregada, que respeita barreiras e a Tola.
+	platform_floor_layers &= ~collision_layer
 
 
 func _physics_process(delta):
@@ -47,11 +63,91 @@ func _physics_process(delta):
 		_time_since_push = 0.0
 	
 	is_being_pushed = false
+	_escorregar_da_tola()
+	
+	# As caixas em cima não entram na conta deste movimento (senão a de baixo
+	# fica presa entre o chão e a de cima). Depois elas são carregadas junto.
+	var em_cima := _caixas_em_cima()
+	for c in em_cima:
+		add_collision_exception_with(c)
+	var x_antes := global_position.x
 	move_and_slide()
+	for c in em_cima:
+		if is_instance_valid(c):
+			remove_collision_exception_with(c)
+	_atualizar_apoio()
+	
+	var dx := global_position.x - x_antes
+	if absf(dx) > 0.001:
+		for c in em_cima:
+			if is_instance_valid(c):
+				c._ser_carregada(dx, self)
 	
 	# Parada, apoiada e sem empurrão há um tempinho: tenta voltar ao tamanho cheio
 	if _is_shrunk and is_on_floor() and velocity.x == 0.0 and _time_since_push >= regrow_delay:
 		_try_regrow()
+
+
+## Caixas apoiadas diretamente nesta
+func _caixas_em_cima() -> Array[PushableObjects]:
+	var lista: Array[PushableObjects] = []
+	for n in get_tree().get_nodes_in_group(GRUPO):
+		if n != self and n is PushableObjects and (n as PushableObjects)._apoio == self:
+			lista.append(n)
+	return lista
+
+
+## Quem está embaixo desta caixa (outra caixa ou a Tola)
+func _atualizar_apoio() -> void:
+	_apoio = null
+	_sobre_tola = null
+	if not is_on_floor():
+		return
+	for i in get_slide_collision_count():
+		var col := get_slide_collision(i)
+		if col.get_normal().y > -0.7:
+			continue
+		var quem := col.get_collider()
+		if quem is PushableObjects:
+			_apoio = quem
+		elif quem is Node and (quem as Node).is_in_group("player"):
+			_sobre_tola = quem
+
+
+## A caixa de baixo andou dx: esta vai junto, até onde der (parede, Tola ou
+## outra caixa seguram). O que esta andar, ela repassa para as de cima dela.
+func _ser_carregada(dx: float, base: PushableObjects) -> void:
+	var em_cima := _caixas_em_cima()
+	add_collision_exception_with(base)
+	for c in em_cima:
+		add_collision_exception_with(c)
+	var x_antes := global_position.x
+	move_and_collide(Vector2(dx, 0.0))
+	if is_instance_valid(base):
+		remove_collision_exception_with(base)
+	for c in em_cima:
+		if is_instance_valid(c):
+			remove_collision_exception_with(c)
+	var meu_dx := global_position.x - x_antes
+	if absf(meu_dx) > 0.001:
+		for c in em_cima:
+			if is_instance_valid(c):
+				c._ser_carregada(meu_dx, self)
+
+
+## Apoiada na cabeça da Tola: escorrega para o lado onde está a maior parte
+## da caixa (se houver espaço), para cair do lado dela e não em cima.
+func _escorregar_da_tola() -> void:
+	if _sobre_tola == null or not is_instance_valid(_sobre_tola):
+		return
+	var lado := signf(global_position.x - _sobre_tola.global_position.x)
+	if lado == 0.0:
+		lado = 1.0
+	if test_move(global_transform, Vector2(lado * 2.0, 0.0)):
+		lado = -lado
+		if test_move(global_transform, Vector2(lado * 2.0, 0.0)):
+			return   # sem espaço dos dois lados: espera a Tola sair
+	velocity.x = lado * slide_off_speed
 
 
 func slide_object(direction):

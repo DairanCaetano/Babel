@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://b0fahl0l3cie7" path="res://Scenes/Inimigos/sacerdote.tscn" id="29_56t8o"]
 [ext_resource type="PackedScene" uid="uid://ccpwci4n2dwu4" path="res://Scenes/Inimigos/sha.tscn" id="30_bklfe"]
 [ext_resource type="PackedScene" uid="uid://brrh833jp10xe" path="res://Scenes/Interactables/Breakables/Egito/breakable_egito_canopic_01.tscn" id="30_ctxfe"]
+[ext_resource type="PackedScene" uid="uid://baj3mip25dljw" path="res://Scenes/Inimigos/estatua_farao.tscn" id="39_ppvst"]
 [ext_resource type="Texture2D" uid="uid://c4ep51b43fcsl" path="res://sprites/Environment/EGITO/DECORAÇÃO/MAPA_1_EGITO_Decoração_Pilastras_v02.png" id="70_pilar_tex"]
 [ext_resource type="Script" uid="uid://cn7jfi1e6ukqc" path="res://Scripts/FX/room_parallax_layer.gd" id="71_pilar_scr"]
 [ext_resource type="PackedScene" uid="uid://gr4ysp1xl8bq" path="res://Scenes/FX/god_rays.tscn" id="72_godrays"]
@@ -1950,6 +1951,24 @@ position = Vector2(2951, 206)
 position = Vector2(1339, 1988)
 _starting_direction = 1
 
+[node name="EstátuaFaraó" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="10" unique_id=1411460811 instance=ExtResource("39_ppvst")]
+position = Vector2(1218, 1758)
+
+[node name="EstátuaFaraó2" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="11" unique_id=1269910979 instance=ExtResource("39_ppvst")]
+position = Vector2(1301, 1466)
+
+[node name="EstátuaFaraó3" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="12" unique_id=755004312 instance=ExtResource("39_ppvst")]
+position = Vector2(1305, 1156)
+
+[node name="EstátuaFaraó4" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="13" unique_id=1732959096 instance=ExtResource("39_ppvst")]
+position = Vector2(1512, 1161)
+
+[node name="EstátuaFaraó6" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="14" unique_id=633210224 instance=ExtResource("39_ppvst")]
+position = Vector2(1302, 772)
+
+[node name="EstátuaFaraó5" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="15" unique_id=1618028217 instance=ExtResource("39_ppvst")]
+position = Vector2(1758, 1940)
+
 [node name="JumpBoostArea" parent="JumpBoosts" parent_id_path=PackedInt32Array(558775238) index="0" unique_id=1054723516 instance=ExtResource("26_y5cc5")]
 position = Vector2(4162, 280)
 
@@ -2193,7 +2212,7 @@ position = Vector2(19, 19)
 position = Vector2(3942, -144)
 
 [node name="SpawnDefault" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(973835569) index="2" unique_id=265643695]
-position = Vector2(19, 17)
+position = Vector2(2018, 1985)
 
 [node name="RespawnPoint1" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(973835569) index="3" unique_id=1974325504]
 position = Vector2(3573, 579)
