@@ -350,6 +350,8 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 			print("Aplicando dano ao inimigo: ", body.name)
 			
 			# Aplicar dano
+			if body != global.character:
+				_tocar_hit_subarma(false)
 			body.update_health(
 				global.character.scale_damage(attack_damage),
 				global.character
@@ -368,3 +370,14 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 			print("Inimigo ainda em cooldown de dano")
 	else:
 		print("Body não possui método update_health - ignorando")
+
+
+## 🔊 Som padrão de acerto (o mesmo da espada): inimigo ou objeto
+func _tocar_hit_subarma(em_objeto: bool) -> void:
+	var tola = global.character
+	if not is_instance_valid(tola) or not tola.get("_audio"):
+		return
+	if em_objeto:
+		tola._audio.play_attack_hit_object()
+	else:
+		tola._audio.play_attack_hit()

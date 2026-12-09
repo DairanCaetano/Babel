@@ -25,6 +25,7 @@ var ghost_timer: float = 0.0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	ghost_timer = 0.0
+	_tocar_som_lancamento()
 	
 	# Validar direção
 	if direction == Vector2.ZERO:
@@ -113,10 +114,13 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
 	
 	# ✅ Quebráveis e paredes quebráveis recebem o golpe da lança
 	if area.has_method("receber_golpe_subarma"):
+		_tocar_hit_subarma(true)
 		area.receber_golpe_subarma(global.character.scale_damage(_attack_damage), global_position, self)
 	
 	# Objetos destrutíveis
 	if area.is_in_group("destructible_objects"):
+		if not area.has_method("receber_golpe_subarma"):
+			_tocar_hit_subarma(true)
 		is_active = false
 		has_hit_target = true
 		global.spawn_effect(
@@ -205,6 +209,7 @@ func _handle_enemy_collision(enemy: Node) -> void:
 			global.character._character_texture.flip_h
 		)
 	
+	_tocar_hit_subarma(false)
 	enemy.update_health(damage, global.character if is_instance_valid(global.character) else self)
 	_stick_to_target(enemy)
 
@@ -297,3 +302,32 @@ func set_arc_type(arc_type: String) -> void:
 		"normal":
 			initial_velocity_y = -300.0
 			gravity = 980.0
+
+
+## 🔊 Som padrão de acerto (o mesmo da espada): inimigo ou objeto
+func _tocar_hit_subarma(em_objeto: bool) -> void:
+	var tola = global.character
+	if not is_instance_valid(tola) or not tola.get("_audio"):
+		return
+	if em_objeto:
+		tola._audio.play_attack_hit_object()
+	else:
+		tola._audio.play_attack_hit()
+
+
+## 🔊 Som da lança sendo lançada (uma vez). Fica na cena, não na lança, para
+## não ser cortado se a lança sumir antes do som acabar.
+const SOM_LANCAMENTO: String = "res://Sound/SFX/WeaponsSound/Spear_FX_dragon-studio-whoosh-effect-382717.ogg"
+@export var som_lancamento_volume_db: float = 0.0
+
+func _tocar_som_lancamento() -> void:
+	var stream := load(SOM_LANCAMENTO) as AudioStream
+	if stream == null:
+		return
+	var p := AudioStreamPlayer.new()
+	p.stream = stream
+	p.volume_db = som_lancamento_volume_db
+	p.process_mode = Node.PROCESS_MODE_PAUSABLE
+	get_tree().current_scene.add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()

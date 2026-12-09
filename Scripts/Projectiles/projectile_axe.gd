@@ -12,6 +12,12 @@ var ghost_timer: float = 0.0
 @export_category("Objects")
 @export var _texture: AnimatedSprite2D
 
+@export_category("Som")
+## Som do machado girando, em LOOP enquanto ele existe (vazio = usa o padrão)
+@export var som_giro: AudioStream
+const SOM_GIRO_PADRAO: String = "res://Sound/SFX/WeaponsSound/Axe_FX _denielcz-bamboo-whoosh-429156.ogg"
+@export var som_giro_volume_db: float = 0.0
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	ghost_timer = 0.0
@@ -20,15 +26,33 @@ func _ready() -> void:
 		_texture.flip_h = true
 	else:
 		_texture.flip_h = false
+	_tocar_som_giro()
+
+
+## Loop do giro: o player é filho do machado, então para sozinho quando ele some
+func _tocar_som_giro() -> void:
+	var base: AudioStream = som_giro if som_giro else load(SOM_GIRO_PADRAO) as AudioStream
+	if base == null:
+		return
+	var stream: AudioStream = base.duplicate()
+	stream.set("loop", true)
+	var p := AudioStreamPlayer.new()
+	p.stream = stream
+	p.volume_db = som_giro_volume_db
+	add_child(p)
+	p.play()
 
 # ✅ COLISÃO COM INIMIGOS via hurtbox (Area2D)
 func _on_area_entered(area: Area2D) -> void:
 	# ✅ Quebráveis recebem o golpe do machado (paredes já contam via player_attack)
 	if area.has_method("receber_golpe_subarma"):
+		_tocar_hit_subarma(true)
 		area.receber_golpe_subarma(global.character.scale_damage(_attack_damage), global_position, self)
 	
 	# Objetos destrutíveis
 	if area.is_in_group("destructible_objects"):
+		if not area.has_method("receber_golpe_subarma"):
+			_tocar_hit_subarma(true)
 		global.spawn_effect(
 			"res://Scenes/FX/hit_effect.tscn", 
 			Vector2(36, 0), global_position, global.character._character_texture.flip_h
@@ -48,6 +72,7 @@ func _on_area_entered(area: Area2D) -> void:
 		"res://Scenes/FX/hit_effect.tscn", 
 		Vector2(36, 0), global_position, global.character._character_texture.flip_h
 	)
+	_tocar_hit_subarma(false)
 	enemy.update_health(
 		global.character.scale_damage(_attack_damage), 
 		global.character
@@ -86,3 +111,14 @@ func spawn_ghost_trail() -> void:
 	ghost.global_rotation = global_rotation
 	
 	ghost.setup(_texture)
+
+
+## 🔊 Som padrão de acerto (o mesmo da espada): inimigo ou objeto
+func _tocar_hit_subarma(em_objeto: bool) -> void:
+	var tola = global.character
+	if not is_instance_valid(tola) or not tola.get("_audio"):
+		return
+	if em_objeto:
+		tola._audio.play_attack_hit_object()
+	else:
+		tola._audio.play_attack_hit()

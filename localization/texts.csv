@@ -253,7 +253,7 @@ OPT_LANGUAGE,Idioma,Language,Idioma,言語,Langue,语言,언어,Lingua
 OPT_OFF,Desligado,Off,Desactivado,オフ,Désactivé,关闭,꺼짐,Disattivo
 OPT_ON,Ligado,On,Activado,オン,Activé,开启,켜짐,Attivo
 OPT_QUIT,Sair,Quit,Salir,終了,Quitter,退出,종료,Esci
-OPT_VIBRATION,Vibração,Vibration,Vibración,バイブレーション,Vibration,振동,진동,Vibrazione
+OPT_VIBRATION,Vibração,Vibration,Vibración,バイブレーション,Vibration,振动,진동,Vibrazione
 OPT_WINDOW,Janela,Window,Ventana,ウィンドウ,Fenêtre,窗口,창,Finestra
 SYS_NO_SAVE,Nenhum save,No save,Sin guardado,セーブなし,Pas de sauvegarde,没有存档,저장 파일 없음,Nessun salvataggio
 SYS_SAVE_FOUND,Save encontrado,Save found,Guardado encontrado,セーブが見つかりました,Sauvegarde trouvée,找到存档,저장 파일 발견,Salvataggio trovato
@@ -406,3 +406,7 @@ MAP_LOC_TEBES_1_4,Templo de Berite,Temple of Berith,Templo de Berit,ベリトの
 MAP_LOC_EGITO_1_1,"Templo de Rá, Câmaras","Temple of Ra, Chambers","Templo de Ra, Cámaras",ラーの神殿・玄室,"Temple de Râ, Chambres",拉神庙·内室,"라의 신전, 내실","Tempio di Ra, Camere"
 MAP_LOC_EGITO_1_2,"Templo de Rá, Superior","Temple of Ra, Upper Halls","Templo de Ra, Superior",ラーの神殿・上層,"Temple de Râ, Niveau supérieur",拉神庙·上层,"라의 신전, 상층","Tempio di Ra, Livello superiore"
 MAP_LOC_SANTUARIO_1_2,"Santuário, Platô","Sanctuary, Plateau","Santuario, Meseta",聖域・台地,"Sanctuaire, Plateau",圣所·高台,"성소, 고원","Santuario, Altopiano"
+MAP_TITLE,Mapa,Map,Mapa,地図,Carte,地图,지도,Mappa
+MAP_EXPLORED,Mapa explorado: %d%%,Map explored: %d%%,Mapa explorado: %d%%,探索率: %d%%,Carte explorée : %d%%,地图探索度: %d%%,지도 탐색률: %d%%,Mappa esplorata: %d%%
+OPT_FULLSCREEN,Tela cheia,Fullscreen,Pantalla completa,フルスクリーン,Plein écran,全屏,전체 화면,Schermo intero
+OPT_QUIT_MENU,Sair para menu,Quit to menu,Salir al menú,メニューに戻る,Retour au menu,返回菜单,메뉴로 나가기,Esci al menu

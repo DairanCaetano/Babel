@@ -97,9 +97,12 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
 
 	# ✅ Quebráveis e paredes quebráveis recebem o golpe da adaga
 	if area.has_method("receber_golpe_subarma"):
+		_tocar_hit_subarma(true)
 		area.receber_golpe_subarma(global.character.scale_damage(_attack_damage), global_position, self)
 
 	if area.is_in_group("destructible_objects"):
+		if not area.has_method("receber_golpe_subarma"):
+			_tocar_hit_subarma(true)
 		_destroy_on_impact()
 		return
 
@@ -136,6 +139,7 @@ func _hit_enemy(enemy: Node) -> void:
 		global.character._character_texture.flip_h
 	)
 
+	_tocar_hit_subarma(false)
 	enemy.update_health(damage, global.character if is_instance_valid(global.character) else self)
 	queue_free()
 
@@ -171,3 +175,14 @@ func _on_vanish_timer_timeout() -> void:
 	# ✅ Só desaparece de vez se ninguém quicou ela nesse meio tempo
 	if is_grounded:
 		queue_free()
+
+
+## 🔊 Som padrão de acerto (o mesmo da espada): inimigo ou objeto
+func _tocar_hit_subarma(em_objeto: bool) -> void:
+	var tola = global.character
+	if not is_instance_valid(tola) or not tola.get("_audio"):
+		return
+	if em_objeto:
+		tola._audio.play_attack_hit_object()
+	else:
+		tola._audio.play_attack_hit()

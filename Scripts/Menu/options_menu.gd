@@ -127,7 +127,7 @@ func _update_texts() -> void:
 	if language_value_label:
 		language_value_label.text = LANGUAGE_NAMES[current_language_index]
 	if window_value_label:
-		window_value_label.text = "Fullscreen" if current_window_index == 0 else "Window"
+		window_value_label.text = tr("OPT_FULLSCREEN") if current_window_index == 0 else tr("OPT_WINDOW")
 	if vibration_value_label:
 		vibration_value_label.text = tr("OPT_ON") if current_vibration_index == 0 else tr("OPT_OFF")
 
@@ -264,7 +264,7 @@ func _change_vibration(direction: int) -> void:
 func _change_window_mode(direction: int) -> void:
 	current_window_index = wrapi(current_window_index + direction, 0, 2)
 	if window_value_label:
-		window_value_label.text = "Fullscreen" if current_window_index == 0 else "Window"
+		window_value_label.text = tr("OPT_FULLSCREEN") if current_window_index == 0 else tr("OPT_WINDOW")
 
 
 func _confirm_selection() -> void:

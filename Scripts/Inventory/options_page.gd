@@ -47,6 +47,8 @@ func _ready() -> void:
 		if child is HBoxContainer:
 			_option_containers.append(child)
 
+	_buscar_labels()
+
 	# ✅ CARREGAR FILTRO
 	if serialization.game_data.has("crt_filter_enabled"):
 		var is_enabled = serialization.game_data["crt_filter_enabled"]
@@ -73,6 +75,28 @@ func _ready() -> void:
 		_update_visual_selection()
 
 
+## As labels não estavam ligadas no Inspector da cena: sem elas o nome do
+## idioma (e os outros textos) nunca mudavam. Busca nos nós da cena: em cada
+## linha, a 1ª Label é o título e a 2ª é o valor.
+func _buscar_labels() -> void:
+	var campos := {
+		"FilterContainer": ["filter_title_label", "filter_value_label"],
+		"LanguageContainer": ["language_title_label", "language_value_label"],
+		"WindowContainer": ["window_title_label", "window_value_label"],
+		"vibrationContainer": ["vibration_title_label", "vibration_value_label"],
+		"QuitContainer": ["quit_title_label", ""],
+	}
+	for c in campos:
+		var linha := get_node_or_null("OptionsContainer/" + String(c))
+		if linha == null:
+			continue
+		var labels: Array = linha.get_children().filter(func(n): return n is Label)
+		for i in 2:
+			var campo: String = campos[c][i]
+			if campo != "" and get(campo) == null and i < labels.size():
+				set(campo, labels[i])
+
+
 func _update_texts() -> void:
 	# Títulos
 	if filter_title_label:
@@ -84,7 +108,7 @@ func _update_texts() -> void:
 	if vibration_title_label:
 		vibration_title_label.text = tr("OPT_VIBRATION")
 	if quit_title_label:
-		quit_title_label.text = tr("OPT_QUIT")
+		quit_title_label.text = tr("OPT_QUIT_MENU")
 
 	# Valores
 	if filter_value_label:
@@ -92,13 +116,15 @@ func _update_texts() -> void:
 	if language_value_label:
 		language_value_label.text = LANGUAGE_NAMES[current_language_index]
 	if window_value_label:
-		window_value_label.text = "Fullscreen" if current_window_index == 0 else "Window"
+		window_value_label.text = tr("OPT_FULLSCREEN") if current_window_index == 0 else tr("OPT_WINDOW")
 	if vibration_value_label:
 		vibration_value_label.text = tr("OPT_ON") if current_vibration_index == 0 else tr("OPT_OFF")
 
 
 func _process(_delta: float) -> void:
-	if not visible or _is_transitioning:
+	# Só reage com o menu aberto: a página continua "visível" dentro do
+	# inventário fechado e ouvia as setas do mapa (som de navegação).
+	if not is_visible_in_tree() or _is_transitioning:
 		return
 
 	var moved: bool = false
@@ -195,7 +221,7 @@ func _change_vibration(direction: int) -> void:
 func _change_window_mode(direction: int) -> void:
 	current_window_index = wrapi(current_window_index + direction, 0, 2)
 	if window_value_label:
-		window_value_label.text = "Fullscreen" if current_window_index == 0 else "Window"
+		window_value_label.text = tr("OPT_FULLSCREEN") if current_window_index == 0 else tr("OPT_WINDOW")
 
 
 func _confirm_selection() -> void:

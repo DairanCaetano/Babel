@@ -130,7 +130,9 @@ func _get_skill_data_from_slot(slot: Button) -> Dictionary:
 	return {}
 
 func _process(_delta: float) -> void:
-	if not visible:
+	# Só reage com o menu aberto: a página continua "visível" dentro do
+	# inventário fechado e ouvia as setas do mapa (som de navegação).
+	if not is_visible_in_tree():
 		return
 	
 	var moved: bool = false

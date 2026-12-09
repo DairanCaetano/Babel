@@ -64,6 +64,7 @@ func abrir(manager: Node) -> void:
 	_lista_box.visible = false
 	_destino.visible = false
 	_titulo_box.visible = true
+	_titulo_padrao = _traduzir("MAP_TITLE", _titulo_padrao)
 	_titulo.text = _titulo_padrao
 	_porcentagem.visible = true
 	_montar()
@@ -203,7 +204,7 @@ func _montar() -> void:
 		if tem_algo:
 			_camadas.append({"fase": f, "tex": ImageTexture.create_from_image(img), "vis": vis})
 
-	_porcentagem.text = texto_explorado % int(r["porcentagem"])
+	_porcentagem.text = _traduzir("MAP_EXPLORED", texto_explorado) % int(r["porcentagem"])
 	_limites = Rect2(mundo.limites)
 
 	var fase: MapLevelData = _manager.fase_atual()
@@ -285,3 +286,9 @@ func _ponto_grande(centro: Vector2, cor: Color) -> void:
 	var c := centro.floor()
 	_janela.draw_rect(Rect2(c - Vector2(5, 5), Vector2(10, 10)), Color.BLACK)
 	_janela.draw_rect(Rect2(c - Vector2(4, 4), Vector2(8, 8)), cor)
+
+
+## Texto no idioma atual; se a chave não existir, usa o texto padrão
+func _traduzir(chave: String, padrao: String) -> String:
+	var t: String = str(tr(chave))
+	return padrao if t == chave else t

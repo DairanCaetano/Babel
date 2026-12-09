@@ -201,6 +201,7 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 
 	if area.is_in_group("destructible_objects"):
+		_tocar_hit_subarma(true)
 		global.spawn_effect(
 			"res://Scenes/FX/hit_effect.tscn",
 			Vector2(0, 0), global_position, direction.x < 0
@@ -228,4 +229,16 @@ func _on_area_entered(area: Area2D) -> void:
 		Vector2(24, 0), global_position, direction.x < 0
 	)
 
+	_tocar_hit_subarma(false)
 	enemy.update_health(damage, global.character if is_instance_valid(global.character) else self)
+
+
+## 🔊 Som padrão de acerto (o mesmo da espada): inimigo ou objeto
+func _tocar_hit_subarma(em_objeto: bool) -> void:
+	var tola = global.character
+	if not is_instance_valid(tola) or not tola.get("_audio"):
+		return
+	if em_objeto:
+		tola._audio.play_attack_hit_object()
+	else:
+		tola._audio.play_attack_hit()

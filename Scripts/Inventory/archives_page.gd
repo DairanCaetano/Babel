@@ -103,7 +103,9 @@ func _update_selection(new_index: int) -> void:
 	_current_index = new_index
 
 func _process(_delta: float) -> void:
-	if not visible:
+	# Só reage com o menu aberto: a página continua "visível" dentro do
+	# inventário fechado e ouvia as setas do mapa (som de navegação).
+	if not is_visible_in_tree():
 		return
 	
 	var moved: bool = false
