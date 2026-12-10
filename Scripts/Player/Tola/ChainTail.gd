@@ -141,7 +141,8 @@ func _process(delta: float) -> void:
 		return
 
 	# ✅ Some durante o descanso; ao voltar, recomeça pendurado (sem "esticão")
-	if sprite and hidden_animations.has(String(sprite.animation)):
+	# ✅ Some também quando a Tola morre (Dead_Hit, Dead_Ground...)
+	if sprite and (hidden_animations.has(String(sprite.animation)) or String(sprite.animation).begins_with("Dead")):
 		if visible:
 			visible = false
 		return

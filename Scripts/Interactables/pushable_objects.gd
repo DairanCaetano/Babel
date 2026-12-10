@@ -150,7 +150,18 @@ func _escorregar_da_tola() -> void:
 	velocity.x = lado * slide_off_speed
 
 
+var _frame_empurrao: int = -1
+
 func slide_object(direction):
+	# Uma vez por quadro (evita repetir na corrente de caixas)
+	var quadro := Engine.get_physics_frames()
+	if _frame_empurrao == quadro:
+		return
+	_frame_empurrao = quadro
+	# Caixa encostada na frente: empurra ela também, no mesmo quadro (corrente)
+	var frente := move_and_collide(Vector2(signf(direction.x) * 2.0, 0.0), true)
+	if frente and absf(frente.get_normal().x) > 0.7 and frente.get_collider() is PushableObjects:
+		(frente.get_collider() as PushableObjects).slide_object(direction)
 	is_being_pushed = true
 	_time_since_push = 0.0
 	_shrink()
