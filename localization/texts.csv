@@ -410,3 +410,4 @@ MAP_TITLE,Mapa,Map,Mapa,地図,Carte,地图,지도,Mappa
 MAP_EXPLORED,Mapa explorado: %d%%,Map explored: %d%%,Mapa explorado: %d%%,探索率: %d%%,Carte explorée : %d%%,地图探索度: %d%%,지도 탐색률: %d%%,Mappa esplorata: %d%%
 OPT_FULLSCREEN,Tela cheia,Fullscreen,Pantalla completa,フルスクリーン,Plein écran,全屏,전체 화면,Schermo intero
 OPT_QUIT_MENU,Sair para menu,Quit to menu,Salir al menú,メニューに戻る,Retour au menu,返回菜单,메뉴로 나가기,Esci al menu
+ANGEL_FOUND,Anjo encontrado,Angel found,Ángel encontrado,天使を見つけた,Ange trouvé,找到天使,천사를 찾았다,Angelo trovato

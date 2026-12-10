@@ -52,6 +52,9 @@ enum State { CLOSED, OPENING, WALKING, CLOSING, LOCKED, VANISHING }
 @export var boss_room_volume_offset_db: float = 0.0
 ## Toca o som ambiente em LOOP enquanto o player está perto da porta
 @export var boss_room_sound_loop: bool = true
+## Ao começar a fechar, o som ambiente e o som do portão somem aos poucos
+## nesse tempo (s), em vez de tocar até o fim
+@export var fade_ao_fechar: float = 1.0
 @export var open_gate_audio: AudioStreamPlayer
 @export var close_gate_audio: AudioStreamPlayer
 @export var boss_area_audio: AudioStreamPlayer2D
@@ -262,6 +265,12 @@ func _walk_player_in() -> void:
 	_state = State.CLOSING
 	if close_gate_audio:
 		close_gate_audio.play()
+		_sumir_audio(close_gate_audio, false)
+	# Dentro da sala o som ambiente não importa mais: todas as portas da sala
+	# começam a abaixar junto com o portão fechando
+	for door in get_tree().get_nodes_in_group("boss_door"):
+		if door is BossDoor and door.boss_id == boss_id and door.boss_area_audio:
+			door._sumir_audio(door.boss_area_audio, true)
 	enable_collision()
 	_play("Closing")
 
@@ -287,8 +296,30 @@ func _on_room_locked() -> void:
 		interaction_prompt.visible = false
 	enable_rumble = false
 	_stop_rumble()
-	if boss_area_audio:
+	# O som ambiente já está sumindo (fade do fechamento); só para de vez se
+	# não houver fade em andamento
+	if boss_area_audio and not boss_area_audio.has_meta("sumindo"):
 		boss_area_audio.stop()
+
+
+## Abaixa o volume até sumir em fade_ao_fechar segundos e para o som.
+## O volume original volta depois (o portão é reaproveitado ao abrir de novo).
+func _sumir_audio(audio: Node, _e_ambiente: bool = false) -> void:
+	if audio == null or not audio.playing:
+		return
+	if fade_ao_fechar <= 0.0:
+		audio.stop()
+		return
+	var volume_original: float = audio.volume_db
+	audio.set_meta("sumindo", true)
+	var tween := create_tween()
+	tween.tween_property(audio, "volume_db", -60.0, fade_ao_fechar).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tween.tween_callback(func():
+		if is_instance_valid(audio):
+			audio.stop()
+			audio.volume_db = volume_original
+			audio.remove_meta("sumindo")
+	)
 
 
 # Leva a Tola para dentro da sala sem soltar o controle: o modo de cena fica

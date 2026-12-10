@@ -3297,12 +3297,14 @@ position = Vector2(3607, -240)
 position = Vector2(1917, -808)
 boss_id = "ra"
 boss_room_sound = ExtResource("ra_room_sound_1")
+boss_room_volume_offset_db = -6.0
 
 [node name="BossDoor2" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="8" unique_id=1928374651 instance=ExtResource("24_etq2t")]
 position = Vector2(2536, -808)
 boss_id = "ra"
 flip_h = true
 boss_room_sound = ExtResource("ra_room_sound_1")
+boss_room_volume_offset_db = -6.0
 
 [node name="Altar2" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="9" unique_id=1573743298 instance=ExtResource("21_efyrd")]
 position = Vector2(1037, 1017)

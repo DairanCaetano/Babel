@@ -126,6 +126,12 @@ var _is_turning: bool = false
 var _pending_direction: float = 0.0
 var _pending_turn_callback: Callable = Callable()
 
+# Trava de altura: a estátua não tem gravidade nem pulo, então a altura dela
+# nunca deve mudar. Se algo empurrar ela pra dentro do chão/parede, volta.
+var _altura_fixa: float = 0.0
+var _pos_quadro_anterior: Vector2 = Vector2.ZERO
+var _debug_avisos: int = 0
+
 var _attack_cooldown_timer: Timer
 var _special_attack_cooldown_timer: Timer
 var _dash_timer: Timer
@@ -171,9 +177,12 @@ func _ready() -> void:
 	_apply_facing()
 	_set_attack_area(false, ATTACK_AREA_DEFAULT_POS, ATTACK_AREA_DEFAULT_ROT)
 	_texture.play("Idle")
+	_altura_fixa = global_position.y
+	_pos_quadro_anterior = global_position
 
 
 func _physics_process(delta: float) -> void:
+	_vigiar_posicao()
 	if _uses_gravity and not is_on_floor():
 		velocity.y += _gravity * delta
 
@@ -222,6 +231,25 @@ func _physics_process(delta: float) -> void:
 		_face_target_then(facing_reference, Callable())
 
 	move_and_slide()
+
+
+## 🗿 DEBUG (sumiço): avisa no Output se ela andar demais num quadro ou mudar
+## de altura, e devolve a altura certa. Os avisos param depois de 10.
+func _vigiar_posicao() -> void:
+	if not _is_alive:
+		return
+	var salto: Vector2 = global_position - _pos_quadro_anterior
+	var mudou_altura: bool = not _uses_gravity and _dash_vertical_boost == 0.0 \
+		and absf(global_position.y - _altura_fixa) > 0.5
+	if (salto.length() > 24.0 or mudou_altura) and _debug_avisos < 10:
+		_debug_avisos += 1
+		print("🗿 [Guardião DEBUG] ", name, " pos=", global_position, " antes=", _pos_quadro_anterior,
+			" altura_fixa=", _altura_fixa, " anim=", _texture.animation, " frame=", _texture.frame,
+			" dash=", _is_dashing, " ataque=", _is_attacking_sequence, " virando=", _is_turning,
+			" visivel=", is_visible_in_tree(), " alpha=", _texture.modulate.a)
+	if mudou_altura:
+		global_position.y = _altura_fixa
+	_pos_quadro_anterior = global_position
 
 
 # Prioriza os alvos das áreas (mais confiáveis, já validados como

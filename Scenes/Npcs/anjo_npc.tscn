@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://udhle8w3bagg"]
+
+[ext_resource type="Script" path="res://Scripts/Npcs/anjo_npc.gd" id="1_anjo"]
+[ext_resource type="Texture2D" path="res://sprites/Npcs/Angel_NPC/Anjos_Stasisv01.png" id="2_stasis"]
+[ext_resource type="Texture2D" path="res://sprites/Npcs/Angel_NPC/Anjos_Wake_v01.png" id="3_wake"]
+[ext_resource type="Texture2D" path="res://sprites/Npcs/Angel_NPC/Anjos_Idle_v01.png" id="4_idle"]
+[ext_resource type="Texture2D" path="res://sprites/Npcs/Angel_NPC/Anjos_Gone_v01.png" id="5_gone"]
+
+[sub_resource type="AtlasTexture" id="Atlas_Stasis_0"]
+atlas = ExtResource("2_stasis")
+region = Rect2(0, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Stasis_1"]
+atlas = ExtResource("2_stasis")
+region = Rect2(90, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Stasis_2"]
+atlas = ExtResource("2_stasis")
+region = Rect2(180, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Wake_0"]
+atlas = ExtResource("3_wake")
+region = Rect2(0, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Wake_1"]
+atlas = ExtResource("3_wake")
+region = Rect2(90, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Wake_2"]
+atlas = ExtResource("3_wake")
+region = Rect2(180, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Wake_3"]
+atlas = ExtResource("3_wake")
+region = Rect2(270, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Wake_4"]
+atlas = ExtResource("3_wake")
+region = Rect2(360, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Wake_5"]
+atlas = ExtResource("3_wake")
+region = Rect2(450, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Wake_6"]
+atlas = ExtResource("3_wake")
+region = Rect2(540, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Wake_7"]
+atlas = ExtResource("3_wake")
+region = Rect2(630, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Wake_8"]
+atlas = ExtResource("3_wake")
+region = Rect2(720, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Wake_9"]
+atlas = ExtResource("3_wake")
+region = Rect2(810, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Wake_10"]
+atlas = ExtResource("3_wake")
+region = Rect2(900, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Wake_11"]
+atlas = ExtResource("3_wake")
+region = Rect2(990, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Wake_12"]
+atlas = ExtResource("3_wake")
+region = Rect2(1080, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Idle_0"]
+atlas = ExtResource("4_idle")
+region = Rect2(0, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Idle_1"]
+atlas = ExtResource("4_idle")
+region = Rect2(90, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Idle_2"]
+atlas = ExtResource("4_idle")
+region = Rect2(180, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Gone_0"]
+atlas = ExtResource("5_gone")
+region = Rect2(0, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Gone_1"]
+atlas = ExtResource("5_gone")
+region = Rect2(90, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Gone_2"]
+atlas = ExtResource("5_gone")
+region = Rect2(180, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Gone_3"]
+atlas = ExtResource("5_gone")
+region = Rect2(270, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Gone_4"]
+atlas = ExtResource("5_gone")
+region = Rect2(360, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Gone_5"]
+atlas = ExtResource("5_gone")
+region = Rect2(450, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Gone_6"]
+atlas = ExtResource("5_gone")
+region = Rect2(540, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Gone_7"]
+atlas = ExtResource("5_gone")
+region = Rect2(630, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Gone_8"]
+atlas = ExtResource("5_gone")
+region = Rect2(720, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Gone_9"]
+atlas = ExtResource("5_gone")
+region = Rect2(810, 0, 90, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_Gone_10"]
+atlas = ExtResource("5_gone")
+region = Rect2(900, 0, 90, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_anjo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_Stasis_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Stasis_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Stasis_2")
+}],
+"loop": true,
+"name": &"Stasis",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_Wake_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Wake_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Wake_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Wake_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Wake_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Wake_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Wake_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Wake_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Wake_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Wake_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Wake_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Wake_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Wake_12")
+}],
+"loop": false,
+"name": &"Wake",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_Idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Idle_2")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_Gone_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Gone_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Gone_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Gone_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Gone_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Gone_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Gone_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Gone_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Gone_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Gone_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Gone_10")
+}],
+"loop": false,
+"name": &"Gone",
+"speed": 10.0
+}]
+
+[node name="AnjoNpc" type="Node2D"]
+script = ExtResource("1_anjo")
+
+[node name="Texture" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_anjo")
+animation = &"Stasis"

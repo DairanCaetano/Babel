@@ -1,36 +1,50 @@
-[gd_scene load_steps=95 format=3 uid="uid://bh4ae53g7uumg"]
+[gd_scene format=3 uid="uid://bh4ae53g7uumg"]
 
 [ext_resource type="Texture2D" uid="uid://d0geg7pelbols" path="res://sprites/Enemies/Estátua Guardião Rá/Estátua_Rá_Idle.png" id="1_4jmeb"]
-[ext_resource type="Script" path="res://Scripts/Enemies/estatua_guardiao_ra.gd" id="1_cikrg"]
+[ext_resource type="Script" uid="uid://d7bvaphjybov" path="res://Scripts/Enemies/estatua_guardiao_ra.gd" id="1_cikrg"]
 [ext_resource type="Texture2D" uid="uid://dajg0td8ewk2m" path="res://sprites/Enemies/Estátua Guardião Rá/Estátua_Rá_Attack.png" id="1_qfxvi"]
 [ext_resource type="Texture2D" uid="uid://3h012a4u2122" path="res://sprites/Enemies/Estátua Guardião Rá/Estátua_Rá_Attack_2.png" id="2_afm8e"]
 [ext_resource type="Texture2D" uid="uid://cvc7df3g06s4y" path="res://sprites/Enemies/Estátua Guardião Rá/Estátua_Rá_Attack_Anticipation.png" id="2_r80dt"]
 [ext_resource type="PackedScene" uid="uid://d4lwlukohcc4x" path="res://Scenes/FX/ghost_trail.tscn" id="2_tl7eq"]
-[ext_resource type="Shader" path="res://Shaders/blink.gdshader" id="3_oa8pk"]
+[ext_resource type="Shader" uid="uid://x85p37fnk4c5" path="res://Shaders/blink.gdshader" id="3_oa8pk"]
 [ext_resource type="Texture2D" uid="uid://bcwkqu2mw8g0t" path="res://sprites/Enemies/Estátua Guardião Rá/Estátua_Rá_Attack_2_Anticipetion.png" id="3_w3tut"]
 [ext_resource type="Texture2D" uid="uid://cs1whbl23rwmh" path="res://sprites/Enemies/Estátua Guardião Rá/Estátua_Rá_Attack_Return.png" id="5_7fs2a"]
 [ext_resource type="Texture2D" uid="uid://byb5h7ocb0fmq" path="res://sprites/Enemies/Estátua Guardião Rá/Estátua_Rá_Attack_Special.png" id="6_pu4uh"]
 [ext_resource type="Texture2D" uid="uid://31fx4ujbcfs1" path="res://sprites/Enemies/Estátua Guardião Rá/Estátua_Rá_Dead.png" id="7_om6xu"]
-[ext_resource type="Script" path="res://Scripts/Enemies/enemy_contact_damage.gd" id="10_wpit6"]
+[ext_resource type="Script" uid="uid://b88qamtji6syk" path="res://Scripts/Enemies/enemy_contact_damage.gd" id="10_wpit6"]
 [ext_resource type="Texture2D" uid="uid://db8lfpavaipp0" path="res://sprites/Enemies/Estátua Guardião Rá/Estátua_Rá_Turn.png" id="12_da35b"]
-[ext_resource type="Script" path="res://Scripts/Enemies/enemy_attack_area.gd" id="12_oaqsk"]
-[ext_resource type="AudioStream" path="res://Sound/SFX/EnemiesSound/Heavy_Sword_Atk_DSGNImpt_EXPLOSION-Flare Extinguish_HY_PC-001.ogg" id="20_atk1snd"]
-[ext_resource type="AudioStream" path="res://Sound/SFX/EnemiesSound/Heavy_Slash_Atk_DSGNImpt_EXPLOSION-Flare Ignite_HY_PC-001.ogg" id="21_atk2snd"]
-[ext_resource type="AudioStream" path="res://Sound/SFX/EnemiesSound/Rangido_Metal_1_audiopapkin-squeak-metal-ps-016-389413.ogg" id="22_antsnd"]
+[ext_resource type="Script" uid="uid://kr2odqdasxhj" path="res://Scripts/Enemies/enemy_attack_area.gd" id="12_oaqsk"]
+[ext_resource type="AudioStream" uid="uid://d1tq2ug28ekox" path="res://Sound/SFX/EnemiesSound/Heavy_Sword_Atk_DSGNImpt_EXPLOSION-Flare Extinguish_HY_PC-001.ogg" id="20_atk1snd"]
+[ext_resource type="AudioStream" uid="uid://5t0qau4s0tha" path="res://Sound/SFX/EnemiesSound/Heavy_Slash_Atk_DSGNImpt_EXPLOSION-Flare Ignite_HY_PC-001.ogg" id="21_atk2snd"]
+[ext_resource type="AudioStream" uid="uid://dbiypsc1pbx6c" path="res://Sound/SFX/EnemiesSound/Rangido_Metal_1_audiopapkin-squeak-metal-ps-016-389413.ogg" id="22_antsnd"]
 [ext_resource type="PackedScene" uid="uid://uvxjgv8itgwo" path="res://Scenes/Interactables/enemy_step_area.tscn" id="step_area"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_as0fp"]
 shader = ExtResource("3_oa8pk")
-shader_parameter/blink_style = 1
 shader_parameter/blink_active = false
 shader_parameter/blink_color = Color(1, 1, 1, 1)
 shader_parameter/blink_intensity = 1.0
+shader_parameter/blink_style = 1
 shader_parameter/fire_active = false
 shader_parameter/fire_color = Color(1, 0.6, 0.2, 1)
 shader_parameter/fire_intensity = 0.4
 shader_parameter/rainbow_active = false
 shader_parameter/rainbow_speed = 2.0
 shader_parameter/rainbow_intensity = 0.65
+shader_parameter/outline_active = false
+shader_parameter/outline_color = Color(0.35, 1, 0.45, 1)
+shader_parameter/outline_width = 1.0
+shader_parameter/hit_opacity = 0.6
+shader_parameter/hit_active_fraction = 0.5
+shader_parameter/hit_fade_start = 0.5
+shader_parameter/hit_spread = 3.0
+shader_parameter/hit_color_index = 0.6
+shader_parameter/hit_palette_steps = 12
+shader_parameter/hit_saturation = 0.9
+shader_parameter/hit_keep_shading = 0.7
+shader_parameter/hit_brightness = 1.15
+shader_parameter/hit_cycle_fps = 30.0
+shader_parameter/hit_cycle_step = 0.08
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gt7cc"]
 atlas = ExtResource("1_qfxvi")
@@ -244,45 +258,69 @@ region = Rect2(120, 0, 120, 110)
 atlas = ExtResource("6_pu4uh")
 region = Rect2(0, 0, 120, 110)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l6v7b"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wxfw"]
 atlas = ExtResource("7_om6xu")
 region = Rect2(0, 0, 120, 110)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ftgxx"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_sj5b0"]
 atlas = ExtResource("7_om6xu")
 region = Rect2(120, 0, 120, 110)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jp0v6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_0csw6"]
 atlas = ExtResource("7_om6xu")
 region = Rect2(240, 0, 120, 110)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wuqxw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_2d1rb"]
 atlas = ExtResource("7_om6xu")
 region = Rect2(360, 0, 120, 110)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hwhl6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_3bsdj"]
 atlas = ExtResource("7_om6xu")
 region = Rect2(480, 0, 120, 110)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ekuew"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4knjl"]
 atlas = ExtResource("7_om6xu")
 region = Rect2(600, 0, 120, 110)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_t4col"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_gn0st"]
 atlas = ExtResource("7_om6xu")
 region = Rect2(720, 0, 120, 110)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_uwe7e"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbggj"]
 atlas = ExtResource("7_om6xu")
 region = Rect2(840, 0, 120, 110)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_unibw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbrdq"]
 atlas = ExtResource("7_om6xu")
 region = Rect2(960, 0, 120, 110)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_j21x0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqmah"]
 atlas = ExtResource("7_om6xu")
 region = Rect2(1080, 0, 120, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shgty"]
+atlas = ExtResource("7_om6xu")
+region = Rect2(1200, 0, 120, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u60y3"]
+atlas = ExtResource("7_om6xu")
+region = Rect2(1320, 0, 120, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ltl50"]
+atlas = ExtResource("7_om6xu")
+region = Rect2(1440, 0, 120, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcloq"]
+atlas = ExtResource("7_om6xu")
+region = Rect2(1560, 0, 120, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5n7st"]
+atlas = ExtResource("7_om6xu")
+region = Rect2(1680, 0, 120, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnf3j"]
+atlas = ExtResource("7_om6xu")
+region = Rect2(1800, 0, 120, 110)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fg3wl"]
 atlas = ExtResource("1_4jmeb")
@@ -330,7 +368,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1mcuc")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Attack",
 "speed": 10.0
 }, {
@@ -353,7 +391,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cs86l")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Attack_2",
 "speed": 10.0
 }, {
@@ -394,7 +432,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_smrjd")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Attack_2_anticipation",
 "speed": 10.0
 }, {
@@ -438,7 +476,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_14n31")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Attack_Anticipation",
 "speed": 10.0
 }, {
@@ -458,7 +496,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_62ppi")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Attack_Return",
 "speed": 10.0
 }, {
@@ -481,7 +519,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_enjs4")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Attack_Special",
 "speed": 10.0
 }, {
@@ -504,42 +542,60 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_38wia")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Attack_Special_Return",
 "speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_l6v7b")
+"texture": SubResource("AtlasTexture_2wxfw")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ftgxx")
+"texture": SubResource("AtlasTexture_sj5b0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jp0v6")
+"texture": SubResource("AtlasTexture_0csw6")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_wuqxw")
+"texture": SubResource("AtlasTexture_2d1rb")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hwhl6")
+"texture": SubResource("AtlasTexture_3bsdj")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ekuew")
+"texture": SubResource("AtlasTexture_4knjl")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_t4col")
+"texture": SubResource("AtlasTexture_gn0st")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_uwe7e")
+"texture": SubResource("AtlasTexture_mbggj")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_unibw")
+"texture": SubResource("AtlasTexture_nbrdq")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_j21x0")
+"texture": SubResource("AtlasTexture_dqmah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shgty")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u60y3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ltl50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mcloq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5n7st")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnf3j")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Dead",
 "speed": 8.0
 }, {
@@ -556,7 +612,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_abddp")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Idle",
 "speed": 2.0
 }, {
@@ -570,7 +626,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qr6h5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Turn",
 "speed": 5.0
 }]
@@ -593,13 +649,7 @@ size = Vector2(143, 58)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dhxde"]
 size = Vector2(22, 66)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_step_enemysteparea"]
-size = Vector2(22, 6)
-
-[node name="EstátuaGuardiãoRá" type="CharacterBody2D" node_paths=PackedStringArray("_texture", "_body_collision", "_detection_area", "_attack_area", "_attack_area_collision", "_special_detection_area", "_chase_area", "_hurtbox_area", "_special_attack_spawn_marker", "_attack_fx_marker", "_attack_1_audio", "_attack_audio", "_anticipation_audio")]
-_anticipation_audio = NodePath("Audio/AnticipationAudio")
-_attack_1_audio = NodePath("Audio/Attack1Audio")
-_attack_audio = NodePath("Audio/Attack2Audio")
+[node name="EstátuaGuardiãoRá" type="CharacterBody2D" unique_id=599713819 node_paths=PackedStringArray("_texture", "_body_collision", "_detection_area", "_attack_area", "_attack_area_collision", "_special_detection_area", "_chase_area", "_hurtbox_area", "_special_attack_spawn_marker", "_attack_fx_marker", "_attack_1_audio", "_attack_audio", "_anticipation_audio")]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_cikrg")
@@ -615,77 +665,74 @@ _special_attack_spawn_marker = NodePath("SpecialAttackMaker")
 _attack_fx_marker = NodePath("AttackMarker")
 _ghost_trail_scene = ExtResource("2_tl7eq")
 _enemy_health = 45
+_attack_1_audio = NodePath("Audio/Attack1Audio")
+_attack_audio = NodePath("Audio/Attack2Audio")
+_anticipation_audio = NodePath("Audio/AnticipationAudio")
 
-[node name="Texture" type="AnimatedSprite2D" parent="."]
+[node name="Texture" type="AnimatedSprite2D" parent="." unique_id=1421377546]
 material = SubResource("ShaderMaterial_as0fp")
 sprite_frames = SubResource("SpriteFrames_rb4aj")
-animation = &"Attack"
+animation = &"Attack_2_anticipation"
 autoplay = "Idle"
-frame = 3
-frame_progress = 0.775455
 
-[node name="Collision" type="CollisionShape2D" parent="."]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=197159434]
 shape = SubResource("RectangleShape2D_vdss3")
 
-[node name="DetectionArea" type="Area2D" parent="."]
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1901319795]
 
-[node name="Collision" type="CollisionShape2D" parent="DetectionArea"]
+[node name="Collision" type="CollisionShape2D" parent="DetectionArea" unique_id=416215517]
 shape = SubResource("RectangleShape2D_fvv4m")
 debug_color = Color(0.299271, 0.830354, 0, 0.419608)
 
-[node name="AttackArea" type="Area2D" parent="."]
+[node name="AttackArea" type="Area2D" parent="." unique_id=269701658]
 collision_layer = 0
 script = ExtResource("12_oaqsk")
 _attack_damage = 15
 
-[node name="Collision" type="CollisionShape2D" parent="AttackArea"]
+[node name="Collision" type="CollisionShape2D" parent="AttackArea" unique_id=662006886]
 shape = SubResource("RectangleShape2D_lh57w")
 disabled = true
 debug_color = Color(0.998734, 0, 0.134077, 0.42)
 
-[node name="SpecialDetectionArea" type="Area2D" parent="."]
+[node name="SpecialDetectionArea" type="Area2D" parent="." unique_id=172278185]
 
-[node name="Collision" type="CollisionShape2D" parent="SpecialDetectionArea"]
+[node name="Collision" type="CollisionShape2D" parent="SpecialDetectionArea" unique_id=689156719]
 shape = SubResource("RectangleShape2D_63v2b")
 debug_color = Color(0.700717, 0.481218, 0.285812, 0.42)
 
-[node name="ChaseArea" type="Area2D" parent="."]
+[node name="ChaseArea" type="Area2D" parent="." unique_id=614101301]
 
-[node name="Collision" type="CollisionShape2D" parent="ChaseArea"]
+[node name="Collision" type="CollisionShape2D" parent="ChaseArea" unique_id=968920532]
 shape = SubResource("RectangleShape2D_4qhkd")
 debug_color = Color(0.913725, 0.862745, 0, 0.419608)
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=170454396]
 collision_layer = 72
 collision_mask = 5
 script = ExtResource("10_wpit6")
 
-[node name="Collision" type="CollisionShape2D" parent="Hurtbox"]
+[node name="Collision" type="CollisionShape2D" parent="Hurtbox" unique_id=1320743696]
 shape = SubResource("RectangleShape2D_dhxde")
 debug_color = Color(0.930747, 0.263301, 0, 0.42)
 
-[node name="Audio" type="Node2D" parent="."]
+[node name="Audio" type="Node2D" parent="." unique_id=1588313349]
 
-[node name="Attack1Audio" type="AudioStreamPlayer" parent="Audio"]
+[node name="Attack1Audio" type="AudioStreamPlayer" parent="Audio" unique_id=1835174008]
 stream = ExtResource("20_atk1snd")
 
-[node name="Attack2Audio" type="AudioStreamPlayer" parent="Audio"]
+[node name="Attack2Audio" type="AudioStreamPlayer" parent="Audio" unique_id=1233281762]
 stream = ExtResource("21_atk2snd")
 
-[node name="AnticipationAudio" type="AudioStreamPlayer" parent="Audio"]
+[node name="AnticipationAudio" type="AudioStreamPlayer" parent="Audio" unique_id=654694418]
 stream = ExtResource("22_antsnd")
 
-[node name="SpecialAttackMaker" type="Marker2D" parent="."]
+[node name="SpecialAttackMaker" type="Marker2D" parent="." unique_id=1237540271]
 position = Vector2(-73, 53)
 
-[node name="AttackMarker" type="Marker2D" parent="."]
+[node name="AttackMarker" type="Marker2D" parent="." unique_id=1438622410]
 position = Vector2(-31, 40)
 
-[node name="EnemyStepArea" parent="." instance=ExtResource("step_area")]
-
-[node name="CollisionShape2D" parent="EnemyStepArea" index="0"]
-position = Vector2(0, -40)
-shape = SubResource("RectangleShape2D_step_enemysteparea")
+[node name="EnemyStepArea" parent="." unique_id=1564994257 instance=ExtResource("step_area")]
 
 [connection signal="animation_finished" from="Texture" to="." method="_on_texture_animation_finished"]
 [connection signal="frame_changed" from="Texture" to="." method="_on_texture_frame_changed"]
