@@ -42,7 +42,6 @@
 [ext_resource type="PackedScene" uid="uid://dsdkxvllc10m2" path="res://Scenes/Interactables/Breakables/Egito/breakable_egito_panel.tscn" id="37_1l4ik"]
 [ext_resource type="PackedScene" uid="uid://fqfrlrnvblps" path="res://Scenes/Interactables/Breakables/Egito/breakable_egito_crate.tscn" id="38_1aype"]
 [ext_resource type="PackedScene" uid="uid://baj3mip25dljw" path="res://Scenes/Inimigos/estatua_farao.tscn" id="39_ppvst"]
-[ext_resource type="PackedScene" uid="uid://kjcqnah65r6j" path="res://Scenes/Interactables/cristal_anjo.tscn" id="51_1aype"]
 [ext_resource type="Texture2D" uid="uid://c4ep51b43fcsl" path="res://sprites/Environment/EGITO/DECORAÇÃO/MAPA_1_EGITO_Decoração_Pilastras_v02.png" id="70_pilar_tex"]
 [ext_resource type="Script" uid="uid://cn7jfi1e6ukqc" path="res://Scripts/FX/room_parallax_layer.gd" id="71_pilar_scr"]
 [ext_resource type="PackedScene" uid="uid://gr4ysp1xl8bq" path="res://Scenes/FX/god_rays.tscn" id="72_godrays"]
@@ -2260,9 +2259,6 @@ position = Vector2(4278, -155)
 
 [node name="RespawnPoint1" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(973835569) index="3" unique_id=1974325504]
 position = Vector2(3573, 579)
-
-[node name="CristalAnjo" parent="SpawnPoints" parent_id_path=PackedInt32Array(973835569) index="4" unique_id=486839400 instance=ExtResource("51_1aype")]
-position = Vector2(4185, -153)
 
 [node name="SaveArea" parent="SaveArea" parent_id_path=PackedInt32Array(1470585066) index="0" unique_id=2053265657 node_paths=PackedStringArray("continue_spawn_marker") instance=ExtResource("15_evau1")]
 z_index = 1

@@ -13,6 +13,8 @@ signal quebrou
 
 const _STAT_BOOST_POPUP: PackedScene = preload("res://Scenes/Inventory/stats_display.tscn")
 const _HIT_FX: String = "res://Scenes/FX/hit_effect.tscn"
+## Som do aro (o mesmo da tela de aviso dos fragmentos), tocado NA QUEBRA
+const _SOM_ARO: String = "res://Sound/SFX/CollectablesSound/Collectable_Stats_Up_Fantasy UI  - Crystal (8).ogg"
 ## Brilho branco SECO: liga/desliga, sem suavização (mantém o alfa do véu)
 const _CODIGO_BRANCO: String = "shader_type canvas_item;\nuniform bool branco = false;\nvoid fragment() {\n\tif (branco) {\n\t\tCOLOR.rgb = vec3(1.0);\n\t}\n}\n"
 ## Um golpe da espada pode "entrar" mais de uma vez na área (a colisão liga e
@@ -153,6 +155,10 @@ func _quebrar() -> void:
 	# Último quadro: encolhe 2 px e fica todo branco, depois some
 	_brilho_gen += 1
 	_brilho.set_shader_parameter("branco", true)
+	# Aro colorido + som saem JUNTO com a quebra (no quadro branco)
+	RainbowPulse.spawn(global_position, get_tree().current_scene, null)
+	_tocar_som_aro()
+	_travar_tola(true)
 	var encolhe := Vector2((40.0 - encolher_px) / 40.0, (54.0 - encolher_px) / 54.0)
 	for camada in [_tras, _frente, _rachadura]:
 		if camada:
@@ -165,10 +171,6 @@ func _quebrar() -> void:
 		_rachadura.visible = false
 	global.spawn_effect(_HIT_FX, Vector2.ZERO, global_position, false)
 	_soltar_cacos()
-	# Aro colorido (o mesmo do Fragmento de Vida/Vigor), saindo do cristal.
-	# Sem passar a Tola: assim ela não é congelada pelo efeito.
-	RainbowPulse.spawn(global_position, get_tree().current_scene, null)
-	_travar_tola(true)
 
 	_tremer(tremor_quebra)
 	ControllerVibration.vibrate_heavy()
@@ -246,4 +248,15 @@ func _on_anjo_acordou() -> void:
 		return
 	var popup = _STAT_BOOST_POPUP.instantiate()
 	hud.add_child(popup)
-	popup.show_text(tr("ANGEL_FOUND"), false)   # sem congelar a Tola
+	popup.show_text(tr("ANGEL_FOUND"), false, false)   # sem congelar a Tola e sem repetir o som
+
+
+func _tocar_som_aro() -> void:
+	var stream := load(_SOM_ARO) as AudioStream
+	if stream == null:
+		return
+	var p := AudioStreamPlayer.new()
+	p.stream = stream
+	get_tree().current_scene.add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()

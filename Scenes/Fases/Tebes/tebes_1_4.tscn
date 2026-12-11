@@ -36,9 +36,9 @@
 [ext_resource type="PackedScene" uid="uid://byq7euoohum3y" path="res://Scenes/Interactables/ladder_area.tscn" id="23_wvyut"]
 [ext_resource type="PackedScene" uid="uid://bptejmdy7t3g6" path="res://Scenes/Interactables/jarro_4.tscn" id="24_er2e8"]
 [ext_resource type="PackedScene" uid="uid://8ia4pyfn0hb1" path="res://Scenes/Interactables/jarro_3.tscn" id="25_h1rly"]
-[ext_resource type="PackedScene" uid="uid://b483uto5dka1m" path="res://Scenes/Collectables/collectable_enemy_step.tscn" id="25_wg7u7"]
 [ext_resource type="PackedScene" uid="uid://htfv7bcny81h" path="res://Scenes/Inimigos/estatua_guerreiro.tscn" id="26_lgn0f"]
 [ext_resource type="PackedScene" uid="uid://flo5rf12itii" path="res://Scenes/Interactables/hanging_box.tscn" id="29_f6don"]
+[ext_resource type="PackedScene" uid="uid://kjcqnah65r6j" path="res://Scenes/Interactables/cristal_anjo.tscn" id="30_sr6te"]
 [ext_resource type="PackedScene" uid="uid://dwa3dijqx57ec" path="res://Scenes/Interactables/door.tscn" id="31_xsb7b"]
 [ext_resource type="PackedScene" uid="uid://dmfync611h8lw" path="res://Scenes/Collectables/collectable_life.tscn" id="34_x8hjh"]
 [ext_resource type="PackedScene" uid="uid://2hj41xgahmoe" path="res://Scenes/Interactables/jump_boost_area.tscn" id="37_hrcw2"]
@@ -3082,10 +3082,7 @@ z_index = 2
 tile_map_data = PackedByteArray("AABTAMb/AAADAAAAAABTAMf/AAADAAEAAABTAMj/AAADAAIAAABUAMb/AAADAAAAAABUAMf/AAADAAEAAABUAMj/AAADAAIAAABVAMb/AAAEAAAAAABVAMf/AAAEAAEAAABVAMj/AAAEAAIAAABWAMb/AAAFAAAAAABWAMf/AAAFAAEAAABWAMj/AAAFAAIAAABXAMb/AAADAAAAAABXAMf/AAADAAEAAABXAMj/AAADAAIAAABYAMb/AAAEAAAAAABYAMf/AAAEAAEAAABYAMj/AAAEAAIAAABZAMb/AAAFAAAAAABZAMf/AAAFAAEAAABZAMj/AAAFAAIAAABaAMb/AAADAAAAAABaAMf/AAADAAEAAABaAMj/AAADAAIAAABbAMb/AAAEAAAAAABbAMf/AAAEAAEAAABbAMj/AAAEAAIAAABcAMb/AAAFAAAAAABcAMf/AAAFAAEAAABcAMj/AAAFAAIAAABNAMb/AAADAAAAAABNAMf/AAADAAEAAABNAMj/AAADAAIAAABOAMb/AAAEAAAAAABOAMf/AAAEAAEAAABOAMj/AAAEAAIAAABPAMb/AAAFAAAAAABPAMf/AAAFAAEAAABPAMj/AAAFAAIAAABQAMb/AAADAAAAAABQAMf/AAADAAEAAABQAMj/AAADAAIAAABRAMb/AAAEAAAAAABRAMf/AAAEAAEAAABRAMj/AAAEAAIAAABSAMb/AAAFAAAAAABSAMf/AAAFAAEAAABSAMj/AAAFAAIAAABdAMb/AAADAAAAAABdAMf/AAADAAEAAABdAMj/AAADAAIAAABeAMb/AAAEAAAAAABeAMf/AAAEAAEAAABeAMj/AAAEAAIAAABfAMb/AAAFAAAAAABfAMf/AAAFAAEAAABfAMj/AAAFAAIAAABgAMb/AAADAAAAAABgAMf/AAADAAEAAABgAMj/AAADAAIAAABhAMb/AAAEAAAAAABhAMf/AAAEAAEAAABhAMj/AAAEAAIAAABiAMb/AAAFAAAAAABiAMf/AAAFAAEAAABiAMj/AAAFAAIAAABjAMb/AAADAAAAAABjAMf/AAADAAEAAABjAMj/AAADAAIAAABkAMb/AAAEAAAAAABkAMf/AAAEAAEAAABkAMj/AAAEAAIAAABlAMb/AAAFAAAAAABlAMf/AAAFAAEAAABlAMj/AAAFAAIAAABmAMb/AAADAAAAAABmAMf/AAADAAEAAABmAMj/AAADAAIAAABnAMb/AAAEAAAAAABnAMf/AAAEAAEAAABnAMj/AAAEAAIAAABoAMb/AAAFAAAAAABoAMf/AAAFAAEAAABoAMj/AAAFAAIAAABpAMb/AAADAAAAAABpAMf/AAADAAEAAABpAMj/AAADAAIAAABqAMb/AAAEAAAAAABqAMf/AAAEAAEAAABqAMj/AAAEAAIAAABrAMb/AAAFAAAAAABrAMf/AAAFAAEAAABrAMj/AAAFAAIAAABsAMb/AAAGAAAAAABsAMf/AAAGAAEAAABsAMj/AAAGAAIAAABtAMb/AAAHAAAAAABtAMf/AAAHAAEAAABtAMj/AAAHAAIAAABKAMb/AAAAAAAAAABLAMb/AAABAAAAAABLAMf/AAABAAEAAABLAMj/AAABAAIAAABMAMb/AAACAAAAAABMAMf/AAACAAEAAABMAMj/AAACAAIAAAA=")
 tile_set = SubResource("TileSet_bossdeco")
 
-[node name="CollectableEnemyStep" parent="Collectables" parent_id_path=PackedInt32Array(1402700009) index="0" unique_id=1524529622 instance=ExtResource("25_wg7u7")]
-position = Vector2(1677, 582)
-
-[node name="CollectableLife" parent="Collectables" parent_id_path=PackedInt32Array(1402700009) index="1" unique_id=1096601327 instance=ExtResource("34_x8hjh")]
+[node name="CollectableLife" parent="Collectables" parent_id_path=PackedInt32Array(1402700009) index="0" unique_id=1096601327 instance=ExtResource("34_x8hjh")]
 position = Vector2(2158, -954)
 
 [node name="BossDoor" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="0" unique_id=643288189 instance=ExtResource("15_m8gb8")]
@@ -3101,50 +3098,50 @@ flip_h = true
 boss_room_sound = ExtResource("berith_room_sound_1")
 boss_room_volume_offset_db = -6.0
 
-[node name="Altar" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="2" unique_id=914721782 instance=ExtResource("19_ugk67")]
-position = Vector2(1678, 600)
-
-[node name="Jarro_1" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="3" unique_id=2091920837 instance=ExtResource("22_12j84")]
+[node name="Jarro_1" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="2" unique_id=2091920837 instance=ExtResource("22_12j84")]
 position = Vector2(230, 220)
 
-[node name="Jarro_2" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="4" unique_id=64804446 instance=ExtResource("23_rnpol")]
+[node name="Jarro_2" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="3" unique_id=64804446 instance=ExtResource("23_rnpol")]
 position = Vector2(862, 75)
 
-[node name="Jarro_4" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="5" unique_id=946926573 instance=ExtResource("24_er2e8")]
+[node name="Jarro_4" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="4" unique_id=946926573 instance=ExtResource("24_er2e8")]
 position = Vector2(656, -133)
 
-[node name="Jarro_3" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="6" unique_id=1203752331 instance=ExtResource("25_h1rly")]
+[node name="Jarro_3" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="5" unique_id=1203752331 instance=ExtResource("25_h1rly")]
 position = Vector2(432, -309)
 
-[node name="Jarro_5" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="7" unique_id=829856733 instance=ExtResource("22_12j84")]
+[node name="Jarro_5" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="6" unique_id=829856733 instance=ExtResource("22_12j84")]
 position = Vector2(1152, -133)
 
-[node name="Jarro_6" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="8" unique_id=1487589368 instance=ExtResource("23_rnpol")]
+[node name="Jarro_6" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="7" unique_id=1487589368 instance=ExtResource("23_rnpol")]
 position = Vector2(342, -949)
 
-[node name="Jarro_7" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="9" unique_id=1547677961 instance=ExtResource("23_rnpol")]
+[node name="Jarro_7" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="8" unique_id=1547677961 instance=ExtResource("23_rnpol")]
 position = Vector2(253, -421)
 
-[node name="Jarro_8" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="10" unique_id=1812838752 instance=ExtResource("23_rnpol")]
+[node name="Jarro_8" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="9" unique_id=1812838752 instance=ExtResource("23_rnpol")]
 position = Vector2(255, -661)
 
-[node name="HangingBox" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="11" unique_id=1388416932 instance=ExtResource("29_f6don")]
+[node name="HangingBox" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="10" unique_id=1388416932 instance=ExtResource("29_f6don")]
 position = Vector2(1138, 607)
 
-[node name="HangingBox2" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="12" unique_id=1203309597 instance=ExtResource("29_f6don")]
+[node name="HangingBox2" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="11" unique_id=1203309597 instance=ExtResource("29_f6don")]
 position = Vector2(1232, 604)
 
-[node name="HangingBox3" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="13" unique_id=1625511885 instance=ExtResource("29_f6don")]
+[node name="HangingBox3" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="12" unique_id=1625511885 instance=ExtResource("29_f6don")]
 position = Vector2(1324, 602)
 
-[node name="HangingBox4" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="14" unique_id=1167522847 instance=ExtResource("29_f6don")]
+[node name="HangingBox4" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="13" unique_id=1167522847 instance=ExtResource("29_f6don")]
 position = Vector2(1424, 545)
 
-[node name="Door" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="15" unique_id=1571688737 instance=ExtResource("31_xsb7b")]
+[node name="Door" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="14" unique_id=1571688737 instance=ExtResource("31_xsb7b")]
 position = Vector2(2388, -952)
 
-[node name="Altar2" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="16" unique_id=988035271 instance=ExtResource("19_ugk67")]
+[node name="Altar2" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="15" unique_id=988035271 instance=ExtResource("19_ugk67")]
 position = Vector2(2158, -936)
+
+[node name="CristalAnjo" parent="Interactables" parent_id_path=PackedInt32Array(19938014) index="16" unique_id=947151674 instance=ExtResource("30_sr6te")]
+position = Vector2(1647, 577)
 
 [node name="BerithTree" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="0" unique_id=1310060999 instance=ExtResource("12_qrn5w")]
 position = Vector2(1529, -1030)
