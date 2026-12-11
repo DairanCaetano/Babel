@@ -6,6 +6,7 @@ var ambience_player: AudioStreamPlayer
 var current_music_name: String = ""
 var current_volume: float = 1.0
 var _fade_out_tween: Tween   # fade-out em andamento (stop_music_realtime)
+var _fade_fim_tween: Tween   # fade no fim da música antes do loop ("fade_out_end")
 
 # ========== PAUSA: a música continua, mais baixa ==========
 # Com o jogo pausado (inventário, arquivos, escolha de slot...) a música
@@ -36,10 +37,12 @@ const MUSIC_CONFIG := {
 		"loop": true,
 		"fade_in": 1.0,
 	},
-	"egito_1": { 
-		"loop": true, 
-		"fade_in": 2.0 
-		},
+	"egito_1": {
+		"loop": true,
+		"fade_in": 2.0,
+		"fade_out_end": 2.5,   # abaixa nos últimos 2.5 s antes de recomeçar
+		"fade_in_loop": 1.5,   # e volta subindo ao recomeçar
+	},
 	"santuario_corredor": {
 		"loop": true,
 		"fade_in": 2.0,
@@ -105,6 +108,7 @@ func play_music_simple(track_name: String, start_position: float = 0.0) -> void:
 	
 	# Um fade-out antigo ainda rodando abaixaria a música nova: cancela
 	_kill_fade_out_tween()
+	_kill_fade_fim_tween()
 	
 	# Configurar player
 	current_music_name = track_name
@@ -139,6 +143,7 @@ func _setup_pause_duck() -> void:
 		_duck_effects.append(_fx)
 
 func _process(_delta: float) -> void:
+	_checar_fade_fim()
 	var _paused: bool = get_tree().paused
 	if _paused == _was_paused:
 		return
@@ -161,7 +166,36 @@ func _on_music_finished() -> void:
 	
 	if config["loop"]:
 		print("🔁 Loop: ", current_music_name)
+		_kill_fade_fim_tween()
 		music_player.play(0.0)
+		# Se a música abaixou no fim, volta subindo
+		if config.has("fade_out_end"):
+			music_player.volume_db = -80.0
+			var tween = create_tween()
+			tween.tween_property(music_player, "volume_db", linear_to_db(current_volume), config.get("fade_in_loop", config.get("fade_in", 1.0)))
+
+
+## Fade leve no fim da música (antes de recomeçar o loop), se a música tiver
+## "fade_out_end" no MUSIC_CONFIG
+func _checar_fade_fim() -> void:
+	if _fade_fim_tween or not music_player.playing or music_player.stream == null:
+		return
+	if _fade_out_tween and _fade_out_tween.is_valid():
+		return
+	var config: Dictionary = MUSIC_CONFIG.get(current_music_name, {})
+	if not config.has("fade_out_end"):
+		return
+	var restante: float = music_player.stream.get_length() - music_player.get_playback_position()
+	if restante <= 0.0 or restante > float(config["fade_out_end"]):
+		return
+	_fade_fim_tween = create_tween()
+	_fade_fim_tween.tween_property(music_player, "volume_db", -40.0, restante)
+
+
+func _kill_fade_fim_tween() -> void:
+	if _fade_fim_tween and _fade_fim_tween.is_valid():
+		_fade_fim_tween.kill()
+	_fade_fim_tween = null
 
 func stop_music(fade_duration: float = 1.0) -> void:
 	"""Para a música com fade out"""

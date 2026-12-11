@@ -13,13 +13,17 @@ signal display_finished
 
 var _is_finished: bool = false
 var _player: BaseCharacter = null
+var _congelou: bool = false
 
 func _ready() -> void:
 	visible = false
 	add_to_group("stat_boost_display")
 
-func show_text(text: String) -> void:
+## congelar = false: a Tola fica sem controle (modo cinemático), mas continua
+## animando e com física — o jogo segue rodando (usado no Cristal do Anjo)
+func show_text(text: String, congelar: bool = true) -> void:
 	_is_finished = false
+	_congelou = congelar
 	_label.text = text
 	_label.modulate.a = 0
 	
@@ -27,10 +31,10 @@ func show_text(text: String) -> void:
 	
 	if _player:
 		_player._is_in_cinematic = true
-		_player.velocity = Vector2.ZERO
-		
-		if _player._character_texture:
-			_player._character_texture.pause()
+		if congelar:
+			_player.velocity = Vector2.ZERO
+			if _player._character_texture:
+				_player._character_texture.pause()
 	
 	visible = true
 	
@@ -81,7 +85,7 @@ func _close_display() -> void:
 	if _player:
 		_player._is_in_cinematic = false
 		
-		if _player._character_texture:
+		if _congelou and _player._character_texture:
 			_player._character_texture.play()
 	
 	visible = false

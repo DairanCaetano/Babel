@@ -13,15 +13,32 @@ signal quebrou
 
 const _STAT_BOOST_POPUP: PackedScene = preload("res://Scenes/Inventory/stats_display.tscn")
 const _HIT_FX: String = "res://Scenes/FX/hit_effect.tscn"
+## Brilho branco SECO: liga/desliga, sem suavização (mantém o alfa do véu)
+const _CODIGO_BRANCO: String = "shader_type canvas_item;\nuniform bool branco = false;\nvoid fragment() {\n\tif (branco) {\n\t\tCOLOR.rgb = vec3(1.0);\n\t}\n}\n"
+## Um golpe da espada pode "entrar" mais de uma vez na área (a colisão liga e
+## desliga entre quadros): golpes mais próximos que isso contam como um só
+const _INTERVALO_GOLPE: float = 0.25
 
 @export var cristal_id: String = ""
-## Quantos golpes até quebrar
-@export var golpes_para_quebrar: int = 1
+## Quantos golpes até quebrar. Cada golpe antes da quebra mostra uma
+## rachadura (n1, n2, n3); com 4 golpes: 3 rachaduras e quebra no 4º
+@export var golpes_para_quebrar: int = 4
 ## Se for um arcanjo, o nome (ex.: "michael") marca a flag "arcanjo_<nome>"
 ## no save — a mesma que os diálogos da Samyaza usam. Vazio = não marca.
 @export var arcanjo_nome: String = ""
-## Cor dos cacos do cristal
+## (Antigo) cor dos cacos — não é mais usado; as cores ficam no CristalEstilhacos
 @export var cor_cacos: Color = Color8(170, 120, 230)
+
+@export_group("Golpe")
+## Tremida da tela a cada golpe (força, duração)
+@export var tremor_golpe: Vector2 = Vector2(3.0, 0.25)
+## Tremida da tela na quebra (força, duração)
+@export var tremor_quebra: Vector2 = Vector2(5.0, 0.45)
+## Quanto tempo fica branco a cada golpe (s) — liga e desliga seco
+@export var brilho_duracao: float = 0.08
+## Último quadro antes de sumir: encolhe esses pixels e fica branco
+@export var encolher_px: float = 2.0
+@export var tempo_ultimo_quadro: float = 0.06
 
 ## O objeto pede o som de impacto do Tola um pouco mais baixo (lido pela espada)
 var player_hit_sound_offset_db: float = 0.0
@@ -30,9 +47,13 @@ var player_hit_sound_offset_db: float = 0.0
 @onready var _frente: AnimatedSprite2D = $CristalFrente
 @onready var _anjo: AnjoNpc = $Anjo
 @onready var _hitbox: Area2D = $Hitbox
+@onready var _rachadura: AnimatedSprite2D = get_node_or_null("Rachadura")
 
 var _golpes: int = 0
 var _quebrado: bool = false
+var _ultimo_golpe_ms: int = -100000
+var _brilho: ShaderMaterial
+var _brilho_gen: int = 0
 
 
 func _ready() -> void:
@@ -44,6 +65,16 @@ func _ready() -> void:
 		push_warning("⚠️ CristalAnjo sem cristal_id: " + name)
 	_tras.play("Loop")
 	_frente.play("Loop")
+	if _rachadura:
+		_rachadura.visible = false
+	# Um material de brilho branco para as camadas do cristal
+	var shader := Shader.new()
+	shader.code = _CODIGO_BRANCO
+	_brilho = ShaderMaterial.new()
+	_brilho.shader = shader
+	for camada in [_tras, _frente, _rachadura]:
+		if camada:
+			camada.material = _brilho
 	_hitbox.area_entered.connect(_on_hitbox_area_entered)
 	_anjo.acordou.connect(_on_anjo_acordou)
 
@@ -62,9 +93,54 @@ func receber_golpe_subarma(_dano: int, _origem: Vector2, _fonte: Node = null) ->
 func _levar_golpe() -> void:
 	if _quebrado:
 		return
+	var agora := Time.get_ticks_msec()
+	if agora - _ultimo_golpe_ms < int(_INTERVALO_GOLPE * 1000.0):
+		return
+	_ultimo_golpe_ms = agora
 	_golpes += 1
+	_tremer(tremor_golpe)
+	ControllerVibration.vibrate_heavy()
 	if _golpes >= golpes_para_quebrar:
 		call_deferred("_quebrar")   # estamos dentro de um sinal de física
+		return
+	_mostrar_rachadura()
+	_piscar_branco()
+
+
+func _tremer(forca: Vector2) -> void:
+	var camera = get_tree().get_first_node_in_group("camera")
+	if camera and camera.has_method("shake_camera"):
+		camera.shake_camera(forca.x, forca.y)
+
+
+## Fica todo branco por brilho_duracao e volta, seco
+func _piscar_branco() -> void:
+	_brilho_gen += 1
+	var gen := _brilho_gen
+	_brilho.set_shader_parameter("branco", true)
+	await get_tree().create_timer(brilho_duracao, false).timeout
+	if gen == _brilho_gen and not _quebrado:
+		_brilho.set_shader_parameter("branco", false)
+
+
+## Rachadura do golpe atual (n1, n2, n3...). Se houver mais golpes que
+## rachaduras, fica na última.
+func _mostrar_rachadura() -> void:
+	if _rachadura == null or _rachadura.sprite_frames == null:
+		return
+	var nivel: int = _golpes
+	while nivel > 0 and not _rachadura.sprite_frames.has_animation("n%d" % nivel):
+		nivel -= 1
+	if nivel == 0:
+		return
+	_rachadura.animation = "n%d" % nivel
+	_rachadura.visible = true
+
+
+# A rachadura gira junto com o cristal: mesmo quadro da camada da frente
+func _process(_delta: float) -> void:
+	if _rachadura and _rachadura.visible:
+		_rachadura.frame = _frente.frame
 
 
 func _quebrar() -> void:
@@ -73,15 +149,29 @@ func _quebrar() -> void:
 	_quebrado = true
 	_hitbox.set_deferred("monitoring", false)
 	_hitbox.set_deferred("monitorable", false)
+
+	# Último quadro: encolhe 2 px e fica todo branco, depois some
+	_brilho_gen += 1
+	_brilho.set_shader_parameter("branco", true)
+	var encolhe := Vector2((40.0 - encolher_px) / 40.0, (54.0 - encolher_px) / 54.0)
+	for camada in [_tras, _frente, _rachadura]:
+		if camada:
+			camada.scale = encolhe
+	await get_tree().create_timer(tempo_ultimo_quadro, false).timeout
+
 	_tras.visible = false
 	_frente.visible = false
+	if _rachadura:
+		_rachadura.visible = false
 	global.spawn_effect(_HIT_FX, Vector2.ZERO, global_position, false)
 	_soltar_cacos()
+	# Aro colorido (o mesmo do Fragmento de Vida/Vigor), saindo do cristal.
+	# Sem passar a Tola: assim ela não é congelada pelo efeito.
+	RainbowPulse.spawn(global_position, get_tree().current_scene, null)
+	_travar_tola(true)
 
-	var camera = get_tree().get_first_node_in_group("camera")
-	if camera and camera.has_method("shake_camera"):
-		camera.shake_camera(2, 0.3)
-	ControllerVibration.vibrate_light()
+	_tremer(tremor_quebra)
+	ControllerVibration.vibrate_heavy()
 
 	_salvar()
 	quebrou.emit()
@@ -101,6 +191,14 @@ func _salvar() -> void:
 
 # Cacos de cristal (partículas de 1 px, caem e somem)
 func _soltar_cacos() -> void:
+	var e := CristalEstilhacos.new()
+	var destino: Node = get_parent() if get_parent() else self
+	destino.add_child(e)
+	e.global_position = global_position.round()
+
+
+## (Antigo) cacos de 1 px com partículas — trocado pelos CristalEstilhacos
+func _soltar_cacos_antigo() -> void:
 	var p := CPUParticles2D.new()
 	p.one_shot = true
 	p.amount = 18
@@ -125,14 +223,27 @@ func _soltar_cacos() -> void:
 	get_tree().create_timer(1.2, false).timeout.connect(p.queue_free)
 
 
+## Modo cinemático: sem controle, mas a Tola continua animando e o jogo roda.
+## Liga na quebra; a tela de "Anjo encontrado" desliga quando fecha.
+func _travar_tola(travar: bool) -> void:
+	var tola = global.character
+	if not is_instance_valid(tola):
+		return
+	tola._is_in_cinematic = travar
+	if travar:
+		tola.velocity.x = 0.0
+
+
 func _on_anjo_acordou() -> void:
 	if global.debug_silent_pickup:
+		_travar_tola(false)
 		return
 	var game_main = get_tree().get_first_node_in_group("game_main")
 	var hud = game_main.get_node_or_null("HUD") if game_main else null
 	if hud == null:
 		push_warning("⚠️ CristalAnjo: HUD não encontrado, sem a tela de 'Anjo encontrado'")
+		_travar_tola(false)
 		return
 	var popup = _STAT_BOOST_POPUP.instantiate()
 	hud.add_child(popup)
-	popup.show_text(tr("ANGEL_FOUND"))
+	popup.show_text(tr("ANGEL_FOUND"), false)   # sem congelar a Tola

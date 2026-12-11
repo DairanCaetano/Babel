@@ -46,7 +46,7 @@ func _tocar_som_giro() -> void:
 func _on_area_entered(area: Area2D) -> void:
 	# ✅ Quebráveis recebem o golpe do machado (paredes já contam via player_attack)
 	if area.has_method("receber_golpe_subarma"):
-		_tocar_hit_subarma(true)
+		_tocar_hit_subarma(area.get("usar_som_hit_base") != true)
 		area.receber_golpe_subarma(global.character.scale_damage(_attack_damage), global_position, self)
 	
 	# Objetos destrutíveis

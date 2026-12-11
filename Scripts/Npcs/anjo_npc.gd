@@ -51,6 +51,14 @@ func sumir() -> void:
 	_tocar("Gone")
 
 
+# Sempre olhando para a Tola: os sprites olham para a esquerda,
+# então liga o flip_h quando ela está à direita
+func _process(_delta: float) -> void:
+	var tola := global.character as Node2D
+	if is_instance_valid(tola):
+		_texture.flip_h = tola.global_position.x > global_position.x
+
+
 func _tocar(anim: String) -> void:
 	_estado = anim
 	_texture.play(anim)
