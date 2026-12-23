@@ -86,6 +86,9 @@ const SHARD_TEXTURES = {
 }
 
 func _ready() -> void:
+	# ✅ Sempre enxerga a AttackArea da Tola (camada 3). Algumas cenas antigas
+	# (mesa, flecha antiga, sacos) tinham a máscara sem essa camada e não quebravam
+	set_collision_mask_value(3, true)
 	_item_data = _get_interactable_items()
 	
 	if not _is_static:

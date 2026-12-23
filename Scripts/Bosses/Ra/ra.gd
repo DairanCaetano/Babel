@@ -1054,10 +1054,28 @@ func _on_spear_wave_done() -> void:
 
 
 func _bird_gone() -> void:
+	_spawn_bird_explosion_warning()
 	if _has_frames("Bird_Gone"):
 		_play("Bird_Gone")
 	else:
 		_bird_fall()
+
+
+# Aviso: a explosão nasce no chão parada no 1º frame (linha fina) e só
+# continua quando o pássaro pousa.
+var _bird_pending_explosion: Node2D = null
+
+func _spawn_bird_explosion_warning() -> void:
+	_bird_pending_explosion = null
+	if not _bird_explosion_scene:
+		return
+	var explosion: Node2D = _bird_explosion_scene.instantiate()
+	if "start_held" in explosion:
+		explosion.start_held = true
+	get_parent().add_child(explosion)
+	explosion.add_to_group(SPAWNED_GROUP)
+	explosion.global_position = Vector2(global_position.x, _ground_y) + _bird_explosion_offset
+	_bird_pending_explosion = explosion
 
 
 func _bird_fall() -> void:
@@ -1065,7 +1083,22 @@ func _bird_fall() -> void:
 	_play_sfx(_sfx_bird_dive_whoosh)
 	var target := Vector2(global_position.x, _ground_y)
 	var duration: float = absf(target.y - global_position.y) / maxf(_bird_fall_speed, 1.0)
+	# A queda termina junto com o último frame da Bird_Gone (a "chegada" toca inteira)
+	var remaining := _bird_gone_time_left()
+	if remaining > 0.0:
+		duration = remaining
 	_tween_to(target, maxf(duration, 0.05), _bird_land)
+
+
+# Tempo que falta da Bird_Gone a partir do frame em que a queda começa
+func _bird_gone_time_left() -> float:
+	if not _has_frames("Bird_Gone"):
+		return 0.0
+	var frames: int = _texture.sprite_frames.get_frame_count("Bird_Gone")
+	var fps: float = _texture.sprite_frames.get_animation_speed("Bird_Gone")
+	if fps <= 0.0:
+		return 0.0
+	return float(maxi(frames - _bird_gone_fall_frame, 1)) / fps
 
 
 func _bird_land() -> void:
@@ -1075,11 +1108,16 @@ func _bird_land() -> void:
 	if _bird_land_vibration_strength > 0.0 and _bird_land_vibration_duration > 0.0:
 		ControllerVibration.vibrate_custom(_bird_land_vibration_strength, _bird_land_vibration_strength, _bird_land_vibration_duration)
 
-	if _bird_explosion_scene:
-		var explosion: Node2D = _bird_explosion_scene.instantiate()
+	var explosion: Node2D = _bird_pending_explosion
+	_bird_pending_explosion = null
+	if not (explosion and is_instance_valid(explosion)) and _bird_explosion_scene:
+		explosion = _bird_explosion_scene.instantiate()
 		get_parent().add_child(explosion)
 		explosion.add_to_group(SPAWNED_GROUP)
 		explosion.global_position = global_position + _bird_explosion_offset
+	if explosion and is_instance_valid(explosion):
+		if explosion.has_method("release"):
+			explosion.release()
 		if explosion.has_signal("finished"):
 			explosion.finished.connect(_bird_explosion_done.bind(_action_id))
 			return
@@ -1154,7 +1192,6 @@ func _spawn_teleport_pillars() -> void:
 		var pillar: Node2D = _attack_1_pillar_scene.instantiate()
 		if pillar is ProjectileFirePillar:
 			pillar.attack_damage = _pillar_damage
-			pillar.skip_anticipation = true
 			pillar.mute_audio = not first
 			pillar._lifetime_after_rise = _teleport_pillar_time
 		get_parent().add_child(pillar)

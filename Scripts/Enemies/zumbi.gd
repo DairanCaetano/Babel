@@ -2,6 +2,11 @@ extends BaseEnemy
 class_name Zumbi
 
 
+## Zumbi base morre sem hit stop
+func _usa_hit_stop_ao_morrer() -> bool:
+	return false
+
+
 func _get_drop_tems() -> Dictionary:
 	return {
 		"small_shards":{

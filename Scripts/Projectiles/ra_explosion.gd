@@ -20,6 +20,8 @@ signal finished
 @export_category("Variables")
 @export var attack_damage: int = 15
 @export var _loop_time: float = 2.0
+## Nasce parada no 1º frame (linha fina) como aviso; release() continua a animação
+@export var start_held: bool = false
 
 var _has_hit: bool = false
 var _ending: bool = false
@@ -41,6 +43,18 @@ func _ready() -> void:
 		texture.animation_finished.connect(_on_animation_finished)
 
 	_play("Start")
+	if start_held and texture:
+		texture.pause()
+		texture.frame = 0
+
+
+# Libera a explosão que estava parada como aviso (segue Start → Loop → End)
+func release() -> void:
+	if not start_held:
+		return
+	start_held = false
+	if texture:
+		texture.play("Start")
 
 
 func _on_animation_finished() -> void:

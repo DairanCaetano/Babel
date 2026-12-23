@@ -11,6 +11,25 @@ class_name CristalAnjo
 
 signal quebrou
 
+# ===== CONTAGEM DOS ANJOS (final verdadeiro) =====
+## Quantos anjos existem no jogo (por enquanto 1 por área = 8).
+## 0 = desliga o diálogo do ÚLTIMO anjo e o todos_os_anjos().
+const TOTAL_ANJOS: int = 8
+## Lista (no save) com o cristal_id de cada anjo libertado
+const SAVE_ANJOS: String = "anjos_encontrados"
+const _DIALOG_SCENE: PackedScene = preload("res://Scenes/Inventory/dialog_system.tscn")
+
+
+## Quantos anjos o jogador já libertou (use em qualquer lugar: CristalAnjo.anjos_encontrados())
+static func anjos_encontrados() -> int:
+	var lista = serialization.game_data.get(SAVE_ANJOS, [])
+	return lista.size() if lista is Array else 0
+
+
+## Todos os anjos libertados? (para o final verdadeiro)
+static func todos_os_anjos() -> bool:
+	return TOTAL_ANJOS > 0 and anjos_encontrados() >= TOTAL_ANJOS
+
 const _STAT_BOOST_POPUP: PackedScene = preload("res://Scenes/Inventory/stats_display.tscn")
 const _HIT_FX: String = "res://Scenes/FX/hit_effect.tscn"
 ## Som do aro (o mesmo da tela de aviso dos fragmentos), tocado NA QUEBRA
@@ -188,6 +207,14 @@ func _salvar() -> void:
 			serialization.game_data["collected_items"].append(cristal_id)
 	if arcanjo_nome != "":
 		serialization.game_data["arcanjo_" + arcanjo_nome] = true
+	# Conta o anjo (uma vez por cristal)
+	var lista = serialization.game_data.get(SAVE_ANJOS, [])
+	if not lista is Array:
+		lista = []
+	var id_anjo: String = cristal_id if cristal_id != "" else str(get_path())
+	if not id_anjo in lista:
+		lista.append(id_anjo)
+	serialization.game_data[SAVE_ANJOS] = lista
 	serialization.save_data()
 
 
@@ -248,7 +275,35 @@ func _on_anjo_acordou() -> void:
 		return
 	var popup = _STAT_BOOST_POPUP.instantiate()
 	hud.add_child(popup)
+	popup.display_finished.connect(_depois_do_aviso)
 	popup.show_text(tr("ANGEL_FOUND"), false, false)   # sem congelar a Tola e sem repetir o som
+
+
+## Depois da tela "Anjo encontrado": diálogo do PRIMEIRO anjo e do ÚLTIMO
+func _depois_do_aviso() -> void:
+	var total_agora: int = anjos_encontrados()
+	var linhas: Array = []
+	if TOTAL_ANJOS > 0 and total_agora >= TOTAL_ANJOS:
+		linhas = [
+			{"character": "tola", "text": tr("DIALOG_ANJO_ULTIMO_0_TOLA")},
+			{"character": "azazel", "text": tr("DIALOG_ANJO_ULTIMO_1_AZAZEL")},
+		]
+	elif total_agora == 1:
+		linhas = [
+			{"character": "tola", "text": tr("DIALOG_ANJO_PRIMEIRO_0_TOLA")},
+			{"character": "azazel", "text": tr("DIALOG_ANJO_PRIMEIRO_1_AZAZEL")},
+		]
+	if linhas.is_empty():
+		return
+	var hud = get_tree().get_first_node_in_group("hud")
+	if hud == null:
+		return
+	_travar_tola(true)
+	var dialogo = _DIALOG_SCENE.instantiate()
+	dialogo.dialog_data = {"dialog_type": "anjo", "lines": linhas}
+	hud.add_child(dialogo)
+	await dialogo.is_finished
+	_travar_tola(false)
 
 
 func _tocar_som_aro() -> void:

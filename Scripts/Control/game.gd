@@ -82,7 +82,7 @@ class_name GameMain
 @export_group("")
 
 @export_category("Spawn Impulse Settings")
-@export var default_impulse_force: float = 300.0
+@export var default_impulse_force: float = 330.0  # +10%: Tebes 1_3 (SpawnImpulse) alcança a plataforma
 @export var horizontal_impulse_force: float = 350.0
 @export var vertical_impulse_component: float = 0.0
 

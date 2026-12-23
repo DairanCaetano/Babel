@@ -2130,16 +2130,13 @@ position = Vector2(1206, 638)
 [node name="Zombie4" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="7" unique_id=2099066639 instance=ExtResource("28_8ptwg")]
 position = Vector2(1163, 926)
 
-[node name="Zumbi Arqueiro2" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="8" unique_id=464520563 instance=ExtResource("17_fimmr")]
-position = Vector2(1979, 1082)
-
-[node name="Zumbi Arqueiro3" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="9" unique_id=1897756088 instance=ExtResource("17_fimmr")]
+[node name="Zumbi Arqueiro3" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="8" unique_id=1897756088 instance=ExtResource("17_fimmr")]
 position = Vector2(1805, 1434)
 
-[node name="Zombie5" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="10" unique_id=1918593154 instance=ExtResource("28_8ptwg")]
+[node name="Zombie5" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="9" unique_id=1918593154 instance=ExtResource("28_8ptwg")]
 position = Vector2(4583, 430)
 
-[node name="ZumbiGuerreiro2" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="11" unique_id=961882098 instance=ExtResource("29_cggd4")]
+[node name="ZumbiGuerreiro2" parent="Enemies" parent_id_path=PackedInt32Array(1996115500) index="10" unique_id=961882098 instance=ExtResource("29_cggd4")]
 position = Vector2(3076, 682)
 _enemy_type = 1
 

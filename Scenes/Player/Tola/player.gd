@@ -506,6 +506,10 @@ func _ledge_logic() -> void:
 	if !hit_colliding or miss_colliding:
 		return
 	
+	# ✅ Plataforma de mão única (one way) não é quina: não agarra
+	if _ray_bateu_em_one_way(_ledge_grab_hit):
+		return
+	
 	print("🎯 LEDGE GRAB ATIVADO!")
 	
 	ledge_direction = sign(current_direction)
@@ -514,6 +518,37 @@ func _ledge_logic() -> void:
 	_character_texture._is_on_action = true
 	on_ledge = true
 	_skills.cancel_dash_jump_momentum()   # ✅ NOVO: mata o momentum do dash-jump ao agarrar
+
+## true se o raio bateu numa colisão "one way" (tile de plataforma com One Way
+## ligado, ou CollisionShape/Polygon com one_way_collision)
+func _ray_bateu_em_one_way(ray: RayCast2D) -> bool:
+	var col: Object = ray.get_collider()
+	if col == null:
+		return false
+	if col is TileMapLayer:
+		var tm := col as TileMapLayer
+		if tm.tile_set == null:
+			return false
+		# Um pouquinho pra dentro do tile atingido
+		var dir: Vector2 = (ray.to_global(ray.target_position) - ray.global_position).normalized()
+		var ponto: Vector2 = ray.get_collision_point() + dir * 1.0
+		var td: TileData = tm.get_cell_tile_data(tm.local_to_map(tm.to_local(ponto)))
+		if td == null:
+			return false
+		for camada in range(tm.tile_set.get_physics_layers_count()):
+			for i in range(td.get_collision_polygons_count(camada)):
+				if td.is_collision_polygon_one_way(camada, i):
+					return true
+		return false
+	if col is CollisionObject2D:
+		var co := col as CollisionObject2D
+		var dono: Object = co.shape_owner_get_owner(co.shape_find_owner(ray.get_collider_shape()))
+		if dono is CollisionShape2D:
+			return (dono as CollisionShape2D).one_way_collision
+		if dono is CollisionPolygon2D:
+			return (dono as CollisionPolygon2D).one_way_collision
+	return false
+
 
 func _handle_ledge_input() -> void:
 	# ✅ APENAS PULAR - Subir na plataforma

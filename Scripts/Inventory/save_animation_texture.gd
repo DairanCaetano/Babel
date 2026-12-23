@@ -19,6 +19,7 @@ func _on_animation_finished():
 	if animation == "save_in":
 		# Ativar a label PRIMEIRO
 		if _label:
+			_label.text = tr("HUD_GAME_SAVED")   # no idioma atual do jogo
 			_label.visible = true
 		
 		# DEPOIS aguardar 0.3 segundos

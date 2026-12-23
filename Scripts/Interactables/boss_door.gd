@@ -55,6 +55,11 @@ enum State { CLOSED, OPENING, WALKING, CLOSING, LOCKED, VANISHING }
 ## Ao começar a fechar, o som ambiente e o som do portão somem aos poucos
 ## nesse tempo (s), em vez de tocar até o fim
 @export var fade_ao_fechar: float = 1.0
+## Ao começar a fechar, a música da fase some (silêncio antes do chefe).
+## A música do chefe entra quando a luta começa.
+@export var silenciar_musica: bool = true
+## Tempo do fade da música da fase (s)
+@export var fade_musica: float = 2.5
 @export var open_gate_audio: AudioStreamPlayer
 @export var close_gate_audio: AudioStreamPlayer
 @export var boss_area_audio: AudioStreamPlayer2D
@@ -263,6 +268,8 @@ func _walk_player_in() -> void:
 	_fade_out_rumble()
 
 	_state = State.CLOSING
+	if silenciar_musica and AudioManager:
+		AudioManager.stop_music_realtime(fade_musica)
 	if close_gate_audio:
 		close_gate_audio.play()
 		_sumir_audio(close_gate_audio, false)

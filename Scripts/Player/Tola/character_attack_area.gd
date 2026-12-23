@@ -67,7 +67,12 @@ func _on_area_entered(_area: Area2D) -> void:
 	if not enemy.has_method("update_health"):
 		_hit_entities.append(_area)
 		if _entity and _entity._audio:
-			_entity._audio.play_attack_hit_object()
+			# Hurtbox/alvo pode pedir o som de acerto padrão (Hit Base), ex.:
+			# parede do fogo de Berith, cabeça do Basilisco
+			if _area.get_meta("usar_som_hit_base", false) or enemy.get("usar_som_hit_base") == true:
+				_entity._audio.play_attack_hit()
+			else:
+				_entity._audio.play_attack_hit_object()
 		return
 	if enemy in _hit_entities:  # ✅ LINHA NOVA
 		return

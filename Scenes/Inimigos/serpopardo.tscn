@@ -1,13 +1,42 @@
-[gd_scene load_steps=33 format=3 uid="uid://4nb825ugwl7i"]
+[gd_scene format=3 uid="uid://4nb825ugwl7i"]
 
-[ext_resource type="Texture2D" uid="uid://cjudd1v3af48w" path="res://sprites/Enemies/Serpopardo/Serpopardo.png" id="1_o3p1i"]
-[ext_resource type="Script" path="res://Scripts/Enemies/serpopardo.gd" id="1_w63bc"]
+[ext_resource type="Script" uid="uid://cl2j3fq6p7vgn" path="res://Scripts/Enemies/serpopardo.gd" id="1_w63bc"]
 [ext_resource type="Texture2D" uid="uid://cmhn84pr6mtcn" path="res://sprites/Enemies/Serpopardo/Serpopardo_Neck.png" id="2_kcky2"]
+[ext_resource type="Texture2D" uid="uid://i64tjuv3oiaa" path="res://sprites/Enemies/Serpopardo/Serpopardo_Attack_2.png" id="3_3r0hu"]
 [ext_resource type="Texture2D" uid="uid://c025umaoti862" path="res://sprites/Enemies/Serpopardo/Serpopardo_Face.png" id="3_rt8rc"]
-[ext_resource type="Shader" path="res://Shaders/blink.gdshader" id="90_blink"]
-[ext_resource type="PackedScene" uid="uid://uvxjgv8itgwo" path="res://Scenes/Interactables/enemy_step_area.tscn" id="step_area"]
+[ext_resource type="Shader" uid="uid://x85p37fnk4c5" path="res://Shaders/blink.gdshader" id="90_blink"]
+[ext_resource type="Script" uid="uid://b0oy3ispc4tre" path="res://Scripts/Enemies/serpopardo_editor_poses.gd" id="editor_poses"]
 [ext_resource type="AudioStream" uid="uid://d4gyg474k74n" path="res://Sound/SFX/EnemiesSound/Felin_Ant_v01jerryblessed-deep-aggressive-tiger-growl-and-rumble-540365.ogg" id="snd_felin_ant"]
 [ext_resource type="AudioStream" uid="uid://bab3xgyx7dw3x" path="res://Sound/SFX/EnemiesSound/Felin_Atk_v01_jerryblessed-deep-aggressive-tiger-growl-and-rumble-540365.ogg" id="snd_felin_atk"]
+[ext_resource type="PackedScene" uid="uid://uvxjgv8itgwo" path="res://Scenes/Interactables/enemy_step_area.tscn" id="step_area"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blinkrb"]
+resource_local_to_scene = true
+shader = ExtResource("90_blink")
+shader_parameter/blink_active = false
+shader_parameter/blink_color = Color(1, 1, 1, 1)
+shader_parameter/blink_intensity = 1.0
+shader_parameter/blink_style = 1
+shader_parameter/fire_active = false
+shader_parameter/fire_color = Color(1, 0.6, 0.2, 1)
+shader_parameter/fire_intensity = 0.4
+shader_parameter/rainbow_active = false
+shader_parameter/rainbow_speed = 2.0
+shader_parameter/rainbow_intensity = 0.65
+shader_parameter/outline_active = false
+shader_parameter/outline_color = Color(0.35, 1, 0.45, 1)
+shader_parameter/outline_width = 1.0
+shader_parameter/hit_opacity = 0.6
+shader_parameter/hit_active_fraction = 0.5
+shader_parameter/hit_fade_start = 0.5
+shader_parameter/hit_spread = 3.0
+shader_parameter/hit_color_index = 0.6
+shader_parameter/hit_palette_steps = 12
+shader_parameter/hit_saturation = 0.9
+shader_parameter/hit_keep_shading = 0.7
+shader_parameter/hit_brightness = 1.15
+shader_parameter/hit_cycle_fps = 30.0
+shader_parameter/hit_cycle_step = 0.08
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_15xmm"]
 radius = 23.0
@@ -342,18 +371,18 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_88e4b"]
 _data = {
-"Attack": SubResource("Animation_ajcun"),
-"Attack_2": SubResource("Animation_hx7eo"),
-"Attack_2_Anticipation": SubResource("Animation_p06ts"),
-"Attack_2_End": SubResource("Animation_v171g"),
-"Attack_Anticipation": SubResource("Animation_gdgsh"),
-"Attack_End": SubResource("Animation_ke1s8"),
-"Dead": SubResource("Animation_j2wbc"),
-"Idle": SubResource("Animation_a2e4k"),
-"RESET": SubResource("Animation_g3b6q"),
-"Turn": SubResource("Animation_ap56k"),
-"Walk": SubResource("Animation_nn7im"),
-"Walk_Back": SubResource("Animation_vw4hd")
+&"Attack": SubResource("Animation_ajcun"),
+&"Attack_2": SubResource("Animation_hx7eo"),
+&"Attack_2_Anticipation": SubResource("Animation_p06ts"),
+&"Attack_2_End": SubResource("Animation_v171g"),
+&"Attack_Anticipation": SubResource("Animation_gdgsh"),
+&"Attack_End": SubResource("Animation_ke1s8"),
+&"Dead": SubResource("Animation_j2wbc"),
+&"Idle": SubResource("Animation_a2e4k"),
+&"RESET": SubResource("Animation_g3b6q"),
+&"Turn": SubResource("Animation_ap56k"),
+&"Walk": SubResource("Animation_nn7im"),
+&"Walk_Back": SubResource("Animation_vw4hd")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ijghu"]
@@ -384,18 +413,7 @@ size = Vector2(78, 52)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mabto"]
 size = Vector2(26, 53)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_blinkrb"]
-resource_local_to_scene = true
-shader = ExtResource("90_blink")
-shader_parameter/blink_style = 1
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_step_enemysteparea"]
-size = Vector2(28, 6)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_step_enemystepareabody"]
-size = Vector2(46, 6)
-
-[node name="Serpopardo" type="CharacterBody2D" node_paths=PackedStringArray("_anim", "_blood_particles", "_collision", "_detection_area", "_hurtbox_body", "_attack_area", "_head_hurtbox", "_head_damage_area", "_atk2_fx_marker", "_attack_start_audio", "_attack1_audio", "_attack2_audio")]
+[node name="Serpopardo" type="CharacterBody2D" unique_id=1391024567 node_paths=PackedStringArray("_anim", "_blood_particles", "_collision", "_detection_area", "_hurtbox_body", "_attack_area", "_head_hurtbox", "_head_damage_area", "_atk2_fx_marker", "_attack_start_audio", "_attack1_audio", "_attack2_audio")]
 z_index = 1
 collision_layer = 0
 collision_mask = 3
@@ -409,140 +427,136 @@ _attack_area = NodePath("AttackArea")
 _head_hurtbox = NodePath("Head/Hurtbox")
 _head_damage_area = NodePath("Head/DamageArea")
 _atk2_fx_marker = NodePath("Atk2_Fx")
+_knockback_speed = 0.0
 _attack_start_audio = NodePath("Audio/AntecipationAtkAudio")
 _attack1_audio = NodePath("Audio/Attack1Audio")
 _attack2_audio = NodePath("Audio/Attck2Audio")
-_knockback_speed = 0.0
 
-[node name="Body" type="Sprite2D" parent="."]
+[node name="Body" type="Sprite2D" parent="." unique_id=780506539]
 material = SubResource("ShaderMaterial_blinkrb")
-texture = ExtResource("1_o3p1i")
-hframes = 16
+texture = ExtResource("3_3r0hu")
+hframes = 5
 
-[node name="Collision" type="CollisionShape2D" parent="."]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1664840578]
 position = Vector2(-2, 23)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_15xmm")
 
-[node name="Neck_1" type="Sprite2D" parent="."]
+[node name="Neck_1" type="Sprite2D" parent="." unique_id=529421734]
 material = SubResource("ShaderMaterial_blinkrb")
-position = Vector2(-33, 11)
+position = Vector2(-36, 21)
 texture = ExtResource("2_kcky2")
 
-[node name="Neck_2" type="Sprite2D" parent="."]
+[node name="Neck_2" type="Sprite2D" parent="." unique_id=589424559]
 material = SubResource("ShaderMaterial_blinkrb")
-position = Vector2(-44, -2)
+position = Vector2(-58, 14)
 texture = ExtResource("2_kcky2")
 
-[node name="Neck_3" type="Sprite2D" parent="."]
+[node name="Neck_3" type="Sprite2D" parent="." unique_id=1323255904]
 material = SubResource("ShaderMaterial_blinkrb")
-position = Vector2(-49, -16)
+position = Vector2(-69, -5)
 texture = ExtResource("2_kcky2")
 
-[node name="Neck_4" type="Sprite2D" parent="."]
+[node name="Neck_4" type="Sprite2D" parent="." unique_id=942234390]
 material = SubResource("ShaderMaterial_blinkrb")
-position = Vector2(-44, -29)
+position = Vector2(-61, -26)
 texture = ExtResource("2_kcky2")
 
-[node name="Neck_5" type="Sprite2D" parent="."]
+[node name="Neck_5" type="Sprite2D" parent="." unique_id=817478821]
 material = SubResource("ShaderMaterial_blinkrb")
-position = Vector2(-54, -42)
+position = Vector2(-39, -34)
 texture = ExtResource("2_kcky2")
 
-[node name="Head" type="Sprite2D" parent="."]
+[node name="Head" type="Sprite2D" parent="." unique_id=1818462681]
 material = SubResource("ShaderMaterial_blinkrb")
-position = Vector2(-48, 24)
+position = Vector2(-47, 35)
 texture = ExtResource("3_rt8rc")
 hframes = 4
 frame = 1
 
-[node name="DamageArea" type="Area2D" parent="Head"]
+[node name="DamageArea" type="Area2D" parent="Head" unique_id=11707061]
 collision_layer = 0
 
-[node name="Collision" type="CollisionShape2D" parent="Head/DamageArea"]
+[node name="Collision" type="CollisionShape2D" parent="Head/DamageArea" unique_id=1947610277]
 position = Vector2(0, 3)
 shape = SubResource("CircleShape2D_7qaat")
 
-[node name="Hurtbox" type="Area2D" parent="Head"]
+[node name="Hurtbox" type="Area2D" parent="Head" unique_id=594465887]
 collision_layer = 8
 
-[node name="Collision" type="CollisionShape2D" parent="Head/Hurtbox"]
+[node name="Collision" type="CollisionShape2D" parent="Head/Hurtbox" unique_id=1861726896]
 position = Vector2(0, 3)
 shape = SubResource("CircleShape2D_jis8x")
 debug_color = Color(0.763002, 0.449792, 0.0335371, 0.42)
 
-[node name="Anim" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_88e4b")
-}
+[node name="EnemyStepArea" parent="Head" unique_id=1398991939 instance=ExtResource("step_area")]
 
-[node name="DetectionArea" type="Area2D" parent="."]
+[node name="Anim" type="AnimationPlayer" parent="." unique_id=1932970855]
+libraries/ = SubResource("AnimationLibrary_88e4b")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=71478644]
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1443213261]
 position = Vector2(-49.5, -13)
 shape = SubResource("RectangleShape2D_ijghu")
 debug_color = Color(0, 0.635826, 0.412478, 0.42)
 
-[node name="BloodParticles" type="GPUParticles2D" parent="."]
+[node name="BloodParticles" type="GPUParticles2D" parent="." unique_id=125016034]
 visible = false
 position = Vector2(-23, -5)
 amount = 300
-process_material = SubResource("ParticleProcessMaterial_t4vcn")
 lifetime = 0.2
 explosiveness = 0.6
 randomness = 0.8
+process_material = SubResource("ParticleProcessMaterial_t4vcn")
 
-[node name="HurtboxBody" type="Area2D" parent="."]
+[node name="HurtboxBody" type="Area2D" parent="." unique_id=1946704033]
 collision_layer = 8
 
-[node name="Collision" type="CollisionShape2D" parent="HurtboxBody"]
+[node name="Collision" type="CollisionShape2D" parent="HurtboxBody" unique_id=2092559382]
 position = Vector2(1, 20)
 shape = SubResource("RectangleShape2D_hurtbody")
 debug_color = Color(0.985412, 0, 0.334018, 0.42)
 
-[node name="Collision2" type="CollisionShape2D" parent="HurtboxBody"]
+[node name="Collision2" type="CollisionShape2D" parent="HurtboxBody" unique_id=1555741221]
 position = Vector2(1, 20)
 shape = SubResource("RectangleShape2D_hurtbody")
 debug_color = Color(0.985412, 0, 0.334018, 0.42)
 
-[node name="AttackArea" type="Area2D" parent="."]
+[node name="AttackArea" type="Area2D" parent="." unique_id=1248306363]
 position = Vector2(-62, 3)
 
-[node name="Collision" type="CollisionShape2D" parent="AttackArea"]
+[node name="Collision" type="CollisionShape2D" parent="AttackArea" unique_id=1499666330]
 position = Vector2(-4, 16.5)
 shape = SubResource("RectangleShape2D_mabto")
 debug_color = Color(0.834028, 0.389573, 0, 0.42)
 
-[node name="Audio" type="Node2D" parent="."]
+[node name="Audio" type="Node2D" parent="." unique_id=1935568058]
 
-[node name="Attack1Audio" type="AudioStreamPlayer" parent="Audio"]
+[node name="Attack1Audio" type="AudioStreamPlayer" parent="Audio" unique_id=402713200]
 stream = ExtResource("snd_felin_atk")
 
-[node name="Attck2Audio" type="AudioStreamPlayer" parent="Audio"]
+[node name="Attck2Audio" type="AudioStreamPlayer" parent="Audio" unique_id=1675061686]
 stream = ExtResource("snd_felin_atk")
 
-[node name="AntecipationAtkAudio" type="AudioStreamPlayer" parent="Audio"]
+[node name="AntecipationAtkAudio" type="AudioStreamPlayer" parent="Audio" unique_id=594355028]
 stream = ExtResource("snd_felin_ant")
 
-[node name="DeadAudio" type="AudioStreamPlayer" parent="Audio"]
+[node name="DeadAudio" type="AudioStreamPlayer" parent="Audio" unique_id=497998599]
 
-[node name="HitAudio" type="AudioStreamPlayer" parent="Audio"]
+[node name="HitAudio" type="AudioStreamPlayer" parent="Audio" unique_id=1048457263]
 
-[node name="Atk2_Fx" type="Marker2D" parent="."]
+[node name="Atk2_Fx" type="Marker2D" parent="." unique_id=1398757976]
 position = Vector2(-71, 46)
 
-[node name="EnemyStepArea" parent="Head" instance=ExtResource("step_area")]
+[node name="EnemyStepAreaBody" parent="." unique_id=1229843544 instance=ExtResource("step_area")]
 
-[node name="CollisionShape2D" parent="Head/EnemyStepArea" index="0"]
-position = Vector2(0, -18)
-shape = SubResource("RectangleShape2D_step_enemysteparea")
-
-[node name="EnemyStepAreaBody" parent="." instance=ExtResource("step_area")]
-
-[node name="CollisionShape2D" parent="EnemyStepAreaBody" index="0"]
-position = Vector2(-2, -21)
-shape = SubResource("RectangleShape2D_step_enemystepareabody")
+[node name="EditorDePoses" type="Node" parent="." unique_id=1158591149]
+script = ExtResource("editor_poses")
+pose = "_atk2_antic_start"
+sprite_corpo = 1
+quadro_corpo = 1
 
 [connection signal="body_entered" from="Head/DamageArea" to="." method="_on_damage_area_body_entered"]
 [connection signal="body_exited" from="Head/DamageArea" to="." method="_on_damage_area_body_exited"]

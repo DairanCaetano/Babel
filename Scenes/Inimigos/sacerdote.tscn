@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://wulc3he1gbji" path="res://sprites/Enemies/Sacerdote/Sacerdote_Teleport_attack.png" id="5_o8mdv"]
 [ext_resource type="Script" uid="uid://b88qamtji6syk" path="res://Scripts/Enemies/enemy_contact_damage.gd" id="8_uhe8l"]
 [ext_resource type="PackedScene" uid="uid://uvxjgv8itgwo" path="res://Scenes/Interactables/enemy_step_area.tscn" id="step_area"]
+[ext_resource type="Texture2D" uid="uid://dhyh6mdm2l8se" path="res://sprites/Enemies/Sacerdote/Sacerdote_attack_Anticipation.png" id="atk_antecip"]
+[ext_resource type="Texture2D" uid="uid://c3pkq8gvdi05f" path="res://sprites/Enemies/Sacerdote/Sacerdote_attack_Idle.png" id="atk_idle"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xgjk7"]
 shader = ExtResource("2_ifqwt")
@@ -157,8 +159,91 @@ region = Rect2(360, 0, 90, 80)
 atlas = ExtResource("5_o8mdv")
 region = Rect2(450, 0, 90, 80)
 
+[sub_resource type="AtlasTexture" id="Atlas_antecip_0"]
+atlas = ExtResource("atk_antecip")
+region = Rect2(0, 0, 90, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_antecip_1"]
+atlas = ExtResource("atk_antecip")
+region = Rect2(90, 0, 90, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_antecip_2"]
+atlas = ExtResource("atk_antecip")
+region = Rect2(180, 0, 90, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_antecip_3"]
+atlas = ExtResource("atk_antecip")
+region = Rect2(270, 0, 90, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_0"]
+atlas = ExtResource("atk_idle")
+region = Rect2(0, 0, 90, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_1"]
+atlas = ExtResource("atk_idle")
+region = Rect2(90, 0, 90, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_2"]
+atlas = ExtResource("atk_idle")
+region = Rect2(180, 0, 90, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_3"]
+atlas = ExtResource("atk_idle")
+region = Rect2(270, 0, 90, 80)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_1t3e7"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_antecip_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_antecip_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_antecip_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_antecip_3")
+}],
+"loop": false,
+"name": &"Attack_Anticipation",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_3")
+}],
+"loop": false,
+"name": &"Attack_Idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_antecip_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_antecip_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_antecip_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_antecip_0")
+}],
+"loop": false,
+"name": &"Attack_End",
+"speed": 10.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ikvp8")

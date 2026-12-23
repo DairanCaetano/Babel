@@ -77,6 +77,11 @@ var _lose_player_timer: Timer
 var _wait_timer: Timer
 var _state_timer: Timer   # controla a duração de Teleport / Teleport_in / Teleport_out
 
+# Ataque em 3 partes (cada uma toca 1x):
+#   Attack_Anticipation → (bola sai direto, sem "Charge") → Attack_Idle → Attack_End → Teleport_Out
+# Attack_End = Attack_Anticipation tocada ao contrário (montada na cena).
+var _fase_ataque: String = ""
+
 
 func _ready() -> void:
 	current_health = max_health
@@ -236,6 +241,7 @@ func _on_lose_player_timeout() -> void:
 	# _is_returning_home já desvia o fluxo quando ela acabar.
 	if current_state == State.TELEPORT_IN or current_state == State.ATTACK:
 		_wait_timer.stop()
+		_fase_ataque = ""
 		current_state = State.TELEPORT_OUT
 		_set_collision_enabled(false)
 		_texture.play("Teleport_Out")
@@ -280,17 +286,40 @@ func _on_state_timer_timeout() -> void:
 				# Colisão só liga AGORA — quando a animação de aparição
 				# (Teleport_In) realmente terminou, não quando começou.
 				_set_collision_enabled(true)
-				# O timer de saída começa ANTES de tudo — mesmo que algo dê
-				# errado em _perform_attack() (projétil não configurado, etc.),
-				# a transição pra Teleport_out está garantida.
-				_wait_timer.start()
-				_texture.play("Attack")
 				if _cast_audio:
 					_cast_audio.play()
-				_perform_attack()
+				_fase_ataque = "antecipacao"
+				_tocar_fase("Attack_Anticipation")
+
+		State.ATTACK:
+			_avancar_ataque()
 
 		State.TELEPORT_OUT:
 			_vanish_and_reappear()
+
+
+# Cada parte do ataque dura o tempo da sua animação (frames/fps, 1x)
+func _avancar_ataque() -> void:
+	match _fase_ataque:
+		"antecipacao":
+			_perform_attack()   # a bola nasce e já sai na direção da Tola
+			_fase_ataque = "idle"
+			_tocar_fase("Attack_Idle")
+		"idle":
+			_fase_ataque = "fim"
+			_tocar_fase("Attack_End")
+		_:
+			_fase_ataque = ""
+			_on_wait_timer_timeout()   # Teleport_Out
+
+
+func _tocar_fase(anim: String) -> void:
+	# Se a animação ainda não existir na cena, usa a "Attack" antiga
+	var nome: String = anim
+	if not _texture.sprite_frames or not _texture.sprite_frames.has_animation(anim):
+		nome = "Attack"
+	_texture.play(nome)
+	_start_state_timer_for_animation(nome)
 
 
 func _on_wait_timer_timeout() -> void:
@@ -345,6 +374,9 @@ func _perform_attack() -> void:
 	if not is_instance_valid(projectile):
 		print("⚠️ [Sacerdote] _perform_attack: falha ao instanciar o projétil.")
 		return
+	# Sai direto, sem a animação "Charge" (a antecipação já foi no Sacerdote)
+	if "sem_carga" in projectile:
+		projectile.sem_carga = true
 
 	get_tree().current_scene.add_child(projectile)
 	projectile.global_position = _projectile_spawn_point.global_position

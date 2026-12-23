@@ -113,6 +113,10 @@ var _parry_recoiled: bool = false
 
 func _ready() -> void:
 	super._ready()
+	# ✅ Golpe na cabeça toca o som de acerto novo (Hit Base) na Tola
+	var _hurt_cabeca := get_node_or_null("HeadNNeck/Head/Hurtbox")
+	if _hurt_cabeca:
+		_hurt_cabeca.set_meta("usar_som_hit_base", true)
 	
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	_enemy_health = snake_health

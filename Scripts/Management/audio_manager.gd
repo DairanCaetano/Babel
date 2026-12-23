@@ -36,12 +36,20 @@ const MUSIC_CONFIG := {
 	"boss": {
 		"loop": true,
 		"fade_in": 1.0,
+		"volume_db": -3.5,     # 2/3 do volume (estava alta)
 	},
 	"egito_1": {
 		"loop": true,
 		"fade_in": 2.0,
-		"fade_out_end": 2.5,   # abaixa nos últimos 2.5 s antes de recomeçar
-		"fade_in_loop": 1.5,   # e volta subindo ao recomeçar
+		"volume_db": -3.5,     # 2/3 do volume (estava alta)
+		"fim": 150.6,          # o arquivo tem ~2.2 s de silêncio no fim: recomeça antes dele
+		"fade_out_end": 1.5,   # abaixa nos últimos 1.5 s antes de recomeçar
+		"fade_in_loop": 1.0,   # e volta subindo ao recomeçar
+	},
+	"ra_boss": {
+		"loop": true,
+		"fade_in": 1.0,
+		"inicio": 41.0,        # começa (e recomeça no loop) aos 41 s, sem fade no fim
 	},
 	"santuario_corredor": {
 		"loop": true,
@@ -110,6 +118,10 @@ func play_music_simple(track_name: String, start_position: float = 0.0) -> void:
 	_kill_fade_out_tween()
 	_kill_fade_fim_tween()
 	
+	# Música com ponto de início próprio ("inicio" no MUSIC_CONFIG)
+	if start_position == 0.0:
+		start_position = float(MUSIC_CONFIG.get(track_name, {}).get("inicio", 0.0))
+	
 	# Configurar player
 	current_music_name = track_name
 	music_player.stream = new_music
@@ -126,7 +138,7 @@ func play_music_simple(track_name: String, start_position: float = 0.0) -> void:
 	# Fade in
 	var config = MUSIC_CONFIG.get(track_name, {"fade_in": 1.0})
 	var tween = create_tween()
-	tween.tween_property(music_player, "volume_db", linear_to_db(current_volume), config["fade_in"])
+	tween.tween_property(music_player, "volume_db", _volume_alvo(track_name), config["fade_in"])
 	
 	print("  🔊 Fade in iniciado (", config["fade_in"], "s)")
 
@@ -167,25 +179,40 @@ func _on_music_finished() -> void:
 	if config["loop"]:
 		print("🔁 Loop: ", current_music_name)
 		_kill_fade_fim_tween()
-		music_player.play(0.0)
+		music_player.play(float(config.get("inicio", 0.0)))
 		# Se a música abaixou no fim, volta subindo
 		if config.has("fade_out_end"):
-			music_player.volume_db = -80.0
+			music_player.volume_db = -30.0
 			var tween = create_tween()
-			tween.tween_property(music_player, "volume_db", linear_to_db(current_volume), config.get("fade_in_loop", config.get("fade_in", 1.0)))
+			tween.tween_property(music_player, "volume_db", _volume_alvo(current_music_name), config.get("fade_in_loop", config.get("fade_in", 1.0)))
+
+
+## Volume final de uma música: volume geral + ajuste próprio ("volume_db"
+## no MUSIC_CONFIG; -3.5 dB ≈ 2/3 do volume)
+func _volume_alvo(track_name: String) -> float:
+	if current_volume <= 0.0:
+		return -80.0
+	return linear_to_db(current_volume) + float(MUSIC_CONFIG.get(track_name, {}).get("volume_db", 0.0))
 
 
 ## Fade leve no fim da música (antes de recomeçar o loop), se a música tiver
 ## "fade_out_end" no MUSIC_CONFIG
 func _checar_fade_fim() -> void:
-	if _fade_fim_tween or not music_player.playing or music_player.stream == null:
+	if not music_player.playing or music_player.stream == null:
 		return
 	if _fade_out_tween and _fade_out_tween.is_valid():
 		return
 	var config: Dictionary = MUSIC_CONFIG.get(current_music_name, {})
+	# "fim": ponto onde a música recomeça antes do fim do arquivo (corta silêncio)
+	var fim: float = float(config.get("fim", music_player.stream.get_length()))
+	if config.has("fim") and music_player.get_playback_position() >= fim:
+		_on_music_finished()
+		return
+	if _fade_fim_tween:
+		return
 	if not config.has("fade_out_end"):
 		return
-	var restante: float = music_player.stream.get_length() - music_player.get_playback_position()
+	var restante: float = fim - music_player.get_playback_position()
 	if restante <= 0.0 or restante > float(config["fade_out_end"]):
 		return
 	_fade_fim_tween = create_tween()
@@ -305,10 +332,7 @@ func _get_current_level() -> Node:
 
 func set_music_volume(volume: float) -> void:
 	current_volume = clamp(volume, 0.0, 1.0)
-	if current_volume > 0:
-		music_player.volume_db = linear_to_db(current_volume)
-	else:
-		music_player.volume_db = -80.0
+	music_player.volume_db = _volume_alvo(current_music_name)
 
 func is_playing() -> bool:
 	return music_player.playing

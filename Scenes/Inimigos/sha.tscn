@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://Scripts/Enemies/enemy_attack_area.gd" id="6_upqr3"]
 [ext_resource type="PackedScene" uid="uid://uvxjgv8itgwo" path="res://Scenes/Interactables/enemy_step_area.tscn" id="step_area"]
 [ext_resource type="AudioStream" path="res://Sound/SFX/EnemiesSound/Wolf_Cry_dragon-studio-wolf-howl-2-631469.ogg" id="snd_howl"]
+[ext_resource type="Texture2D" uid="uid://chavrv6p8yq5p" path="res://sprites/Enemies/Sha/Sha_Dead_2.png" id="sha_dead_2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2pjrh"]
 shader = ExtResource("1_gvict")
@@ -117,44 +118,36 @@ region = Rect2(80, 0, 80, 60)
 atlas = ExtResource("4_7xmoj")
 region = Rect2(160, 0, 80, 60)
 
+[sub_resource type="AtlasTexture" id="Atlas_dead2_0"]
+atlas = ExtResource("sha_dead_2")
+region = Rect2(0, 0, 80, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_dead2_1"]
+atlas = ExtResource("sha_dead_2")
+region = Rect2(80, 0, 80, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_dead2_2"]
+atlas = ExtResource("sha_dead_2")
+region = Rect2(160, 0, 80, 60)
+
+[sub_resource type="AtlasTexture" id="Atlas_dead2_3"]
+atlas = ExtResource("sha_dead_2")
+region = Rect2(240, 0, 80, 60)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_8e124"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dw1t5")
+"texture": SubResource("Atlas_dead2_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_kus2q")
+"texture": SubResource("Atlas_dead2_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6lwb5")
+"texture": SubResource("Atlas_dead2_2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ujsfq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vv2wc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cnjpo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vgs1t")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kfqay")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qvt1h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qrfnc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c3pod")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sjae6")
+"texture": SubResource("Atlas_dead2_3")
 }],
 "loop": false,
 "name": &"Dead",

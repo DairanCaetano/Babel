@@ -46,7 +46,7 @@ const ITEM_FLAG: String = "has_joia_do_sol"
 @export var _victory_sequence: bool = true     # desligue quando não for mais a demo
 
 @export_category("Boss Music")
-@export var boss_music_track: String = "boss"
+@export var boss_music_track: String = "ra_boss"
 @export var music_fade_duration: float = 2.0
 
 var _ra: Ra = null

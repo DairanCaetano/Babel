@@ -16,6 +16,10 @@ func _ready() -> void:
 	visible = false
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("archive_display")
+	# ✅ Título quebra linha: sem isso, um título longo (ex.: em inglês)
+	# alarga a caixa de texto e o texto todo sai para fora da moldura
+	if _archive_title:
+		_archive_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func show_archive(archive_data: Dictionary) -> void:
 	_archive_data = archive_data

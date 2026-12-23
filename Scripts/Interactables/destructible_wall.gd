@@ -11,6 +11,8 @@ class_name DestructibleWall
 @export var break_audio: AudioStreamPlayer2D
 ## Fumaça do golpe (CPUParticles2D: leve no modo Compatibility; emite 1x por golpe)
 @export var break_particles: CPUParticles2D
+## Quantas nuvens de fumaça saem a cada golpe
+@export var fumaca_quantidade: int = 3
 
 @export_category("Debris")
 @export var spawn_debris: bool = true
@@ -67,9 +69,12 @@ func _ready():
 	if cracks_sprite:
 		cracks_sprite.play("idle")
 	
+	# O CPUParticles2D fica só como referência (textura, posição e área):
+	# a fumaça é feita com sprites simples em _soltar_fumaca(), bem mais leve
 	if break_particles:
 		break_particles.visible = false
 		break_particles.emitting = false
+		break_particles.process_mode = Node.PROCESS_MODE_DISABLED
 	
 	# Conectar sinal
 	area_entered.connect(_on_area_entered)
@@ -112,12 +117,9 @@ func _registrar_golpe() -> void:
 		if impact_audio:
 			impact_audio.play()
 	
-	# ✅ Partículas de impacto
+	# ✅ Fumaça de impacto (sprites leves no lugar do sistema de partículas)
 	if attack_count < ATTACKS_TO_BREAK:
-		if break_particles:
-			break_particles.visible = true
-			break_particles.emitting = true
-			break_particles.restart()
+		_soltar_fumaca()
 	
 	# ✅ Shake da câmera
 	var camera = get_tree().get_first_node_in_group("camera")
@@ -136,6 +138,32 @@ func _registrar_golpe() -> void:
 	# ✅ Destruir parede
 	if attack_count >= ATTACKS_TO_BREAK:
 		_destroy_wall()
+
+## Fumaça do golpe: poucas "nuvens" de sprite que sobem e somem.
+## Usa a textura/posição/área do BreakParticles da cena.
+func _soltar_fumaca() -> void:
+	if break_particles == null or break_particles.texture == null:
+		return
+	var tex: Texture2D = break_particles.texture
+	var quadros: int = 3
+	var mat := break_particles.material as CanvasItemMaterial
+	if mat and mat.particles_animation:
+		quadros = maxi(mat.particles_anim_h_frames, 1)
+	var area: Vector2 = break_particles.emission_rect_extents
+	for i in range(fumaca_quantidade):
+		var nuvem := Sprite2D.new()
+		nuvem.texture = tex
+		nuvem.hframes = quadros
+		nuvem.position = break_particles.position + Vector2(randf_range(-area.x, area.x), randf_range(-area.y, area.y)) * 0.7
+		nuvem.flip_h = randf() < 0.5
+		add_child(nuvem)
+		var dur: float = randf_range(0.7, 1.0)
+		var tw := nuvem.create_tween().set_parallel(true)
+		tw.tween_property(nuvem, "frame", quadros - 1, dur)
+		tw.tween_property(nuvem, "position:y", nuvem.position.y - randf_range(14.0, 24.0), dur).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		tw.tween_property(nuvem, "modulate:a", 0.0, dur * 0.4).set_delay(dur * 0.6)
+		tw.chain().tween_callback(nuvem.queue_free)
+
 
 func _update_crack_animation():
 	if not cracks_sprite:

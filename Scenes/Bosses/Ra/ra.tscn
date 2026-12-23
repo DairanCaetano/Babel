@@ -965,7 +965,7 @@ _attack_3_fx_scene = ExtResource("7_r")
 _attack_4_impact_scene = ExtResource("a4_explosion_1")
 _attack_5_charge_fx_scene = ExtResource("charge_fx_1")
 _attack_5_fx_scene = ExtResource("a5_fx_1")
-_attack_4_impact_offset = Vector2(0, -30)
+_attack_4_impact_offset = Vector2(0, -33)
 _enemy_health = 250
 _roar_fx_scene = ExtResource("roar_fx_1")
 _attack_6_mini_fx_scene = ExtResource("mini_fx_1")
@@ -1015,7 +1015,7 @@ debug_color = Color(1, 0.6, 0, 0.42)
 [node name="Attack5Area" type="Area2D" parent="." unique_id=840571973]
 collision_layer = 0
 script = ExtResource("2_r")
-_attack_damage = 25
+_attack_damage = 20
 
 [node name="Collision" type="CollisionShape2D" parent="Attack5Area" unique_id=1895439757]
 position = Vector2(-22, -23)

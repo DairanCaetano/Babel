@@ -31,6 +31,8 @@ class_name BerithWall
 
 var _hp: int
 var _dead: bool = false
+## A Tola toca o som de acerto novo (Hit Base) ao bater aqui
+var usar_som_hit_base: bool = true
 
 
 func _ready() -> void:

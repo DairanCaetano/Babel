@@ -274,6 +274,11 @@ func play_attack_sound() -> void:
 		_attack_audio.play()
 	
 	
+## Inimigos que NÃO devem dar hit stop ao morrer sobrescrevem e retornam false
+func _usa_hit_stop_ao_morrer() -> bool:
+	return true
+
+
 func update_health(_damage: int, _entity) -> void:
 	if _is_alive == false:
 		return  # era queue_free() — apenas isso muda
@@ -291,7 +296,8 @@ func update_health(_damage: int, _entity) -> void:
 	_particle_2d.emitting = true
 	
 	if _enemy_health <= 0:
-		HitStopManager.hit_stop_short()
+		if _usa_hit_stop_ao_morrer():
+			HitStopManager.hit_stop_short()
 		_particle_2d.restart()
 		_particle_2d.emitting = true
 		_attack_area_collision.set_deferred("disabled", true)

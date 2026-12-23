@@ -52,6 +52,21 @@ var _is_past_curve: bool = false   # true depois que a curva termina (segue reto
 var _straight_dir: Vector2 = Vector2.ZERO   # direção do trecho reto após a curva
 
 
+## Sai direto, sem a animação "Charge" (definir ANTES de adicionar na cena)
+var sem_carga: bool = false
+
+@export_category("Sons (tocam soltos, não são cortados quando a bola some)")
+## Ao surgir. Vazio = usa o padrão (Fira_ball_1 ... Fire Hit)
+@export var som_surgir: AudioStream
+## Ao acertar a Tola. Vazio = usa o padrão (Berite_Atk_4_Exp ... Cruncher)
+@export var som_acerta_tola: AudioStream
+## Ao ser destruída pelo golpe da Tola. Vazio = usa o padrão (Berith_Atk2_-Flare Nova)
+@export var som_destruida: AudioStream
+const _SOM_SURGIR_PADRAO: String = "res://Sound/SFX/EnemiesSound/Fira_ball_1_DSGNImpt_EXPLOSION-Fire Hit_HY_PC-003.ogg"
+const _SOM_ACERTA_PADRAO: String = "res://Sound/SFX/EnemiesSound/Berite_Atk_4_Exp_DSGNImpt_EXPLOSION-Cruncher_HY_PC-002.ogg"
+const _SOM_DESTRUIDA_PADRAO: String = "res://Sound/SFX/EnemiesSound/Berith_Atk2_-Flare Nova_HY_PC-006.ogg"
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 
@@ -64,9 +79,15 @@ func _ready() -> void:
 
 	if _sprite:
 		_sprite.animation_finished.connect(_on_animation_finished)
-		_sprite.play("Charge")
+		if not sem_carga:
+			_sprite.play("Charge")
 
-	if _charge_audio:
+	_tocar_solto(som_surgir, _SOM_SURGIR_PADRAO)
+
+	if sem_carga:
+		# O alvo é passado logo depois de entrar na cena (set_target)
+		call_deferred("_start_moving")
+	elif _charge_audio:
 		_charge_audio.play()
 
 	var lifetime_timer := Timer.new()
@@ -195,7 +216,7 @@ func _on_body_entered(_body: Node2D) -> void:
 
 	if _body is BaseCharacter:
 		_body.update_health(attack_damage, self)
-		_play_detached(_player_hit_audio)
+		_tocar_solto(som_acerta_tola, _SOM_ACERTA_PADRAO)
 
 	_destroy_projectile()
 
@@ -211,7 +232,8 @@ func _interact(_area) -> void:
 	var _damage: int = _area.get_damaged()
 	_health -= _damage
 	if _health <= 0:
-		_destroy_projectile(true, true)  # destruído pelo player: toca animação "Destroyed"
+		_tocar_solto(som_destruida, _SOM_DESTRUIDA_PADRAO)
+		_destroy_projectile(false, true)  # destruído pelo player: toca animação "Destroyed"
 
 
 func _on_lifetime_timeout() -> void:
@@ -272,6 +294,18 @@ func _play_detached(source: AudioStreamPlayer) -> void:
 	p.volume_db = source.volume_db
 	p.pitch_scale = source.pitch_scale
 	p.bus = source.bus
+	get_tree().current_scene.add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+
+
+## Toca um som solto na fase (continua mesmo se a bola sumir)
+func _tocar_solto(stream: AudioStream, padrao: String) -> void:
+	var som: AudioStream = stream if stream else load(padrao) as AudioStream
+	if som == null:
+		return
+	var p := AudioStreamPlayer.new()
+	p.stream = som
 	get_tree().current_scene.add_child(p)
 	p.finished.connect(p.queue_free)
 	p.play()
