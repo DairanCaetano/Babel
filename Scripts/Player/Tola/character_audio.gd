@@ -90,6 +90,11 @@ func _ready() -> void:
 	character = get_parent() as BaseCharacter
 	if not character:
 		push_error("CharacterAudio deve ser filho de BaseCharacter!")
+	# ✅ Espada batendo em objetos usa o mesmo som novo do acerto em inimigos
+	# (Hit Base v02) no lugar do HitObject.ogg antigo. Continua num player
+	# próprio para manter o ajuste de volume por objeto.
+	if attack_hit_object_audio and attack_hit_audio and attack_hit_audio.stream:
+		attack_hit_object_audio.stream = attack_hit_audio.stream
 
 # ===================================
 # ACERTO CRÍTICO
