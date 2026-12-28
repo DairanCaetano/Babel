@@ -88,8 +88,6 @@ animations = [{
 [node name="BreakableEgito_Panel" instance=ExtResource("1_comp")]
 collision_mask = 7
 _keep_broken = true
-_interactable_pieces = ["res://sprites/Interactables/INTERACTABLE_MADEIRA_PEDAÇOS__v01.png", "res://sprites/Interactables/INTERACTABLE_MADEIRA_PEDAÇOS__v02.png", "res://sprites/Interactables/INTERACTABLE_MADEIRA_PEDAÇOS__v03.png", "res://sprites/Interactables/INTERACTABLE_MADEIRA_PEDAÇOS__v04.png"]
-_shard_group = 0
 
 [node name="Collision" parent="." index="0"]
 position = Vector2(0, 2.5)

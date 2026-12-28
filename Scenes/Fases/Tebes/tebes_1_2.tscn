@@ -2349,7 +2349,7 @@ shape = SubResource("RectangleShape2D_25gpd")
 [node name="LevelTransition" parent="Transitions" parent_id_path=PackedInt32Array(1990016997) index="0" unique_id=2051992842 instance=ExtResource("2_gx0be")]
 position = Vector2(10, 268)
 target_level = "res://Scenes/Fases/Tebes/tebes_1_1.tscn"
-target_spawn = "SpawnRight"
+target_spawn = "SpawnLeft"
 
 [node name="LevelTransition2" parent="Transitions" parent_id_path=PackedInt32Array(1990016997) index="1" unique_id=68825517 instance=ExtResource("2_gx0be")]
 position = Vector2(2599, -131)

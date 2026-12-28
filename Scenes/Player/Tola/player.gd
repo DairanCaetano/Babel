@@ -1037,11 +1037,9 @@ func update_health(_value: int, _entity, _knockback: Vector2 = Vector2.ZERO) -> 
 		_item_effects.mark_combat()
 	
 	# ✅ VERIFICAR INVENCIBILIDADE PRIMEIRO
+	# (sem efeito: antes mostrava o efeito de PARRY aqui, e parecia que a Tola
+	# tinha defendido um golpe que só bateu durante a invencibilidade pós-dano)
 	if _is_invincible:
-		global.spawn_effect(
-			"res://Scenes/FX/parry_effect.tscn", 
-			Vector2(0, 0), global_position, _character_texture.flip_h
-		)
 		return
 	
 	# ✅ PARRY BEM-SUCEDIDO (momento exato do bloqueio)

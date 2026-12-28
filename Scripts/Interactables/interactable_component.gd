@@ -34,6 +34,14 @@ var _is_destroyed: bool = false
 @export var _shard_torque_min: float = -100.0
 @export var _shard_torque_max: float = 200.0
 
+@export_category("Cacos e itens (posição)")
+## Para que lado os cacos e itens são jogados. AUTOMATICO = para longe da Tola.
+## Use ESQUERDA/DIREITA em objetos encostados numa parede (ex.: Jarro_8 do Egito 1_2).
+@export_enum("Automatico", "Esquerda", "Direita") var cacos_lado: int = 0
+## Deslocamento de onde os cacos e itens nascem, em relação ao objeto (px).
+## Ex.: (-24, -8) = nascem 24 px à esquerda e 8 px acima.
+@export var cacos_deslocamento: Vector2 = Vector2.ZERO
+
 @export_category("Persistence")
 @export var _unique_id: String = ""
 @export var _should_persist: bool = false
@@ -213,7 +221,7 @@ func _destroyed() -> void:
 	
 	var shards_to_spawn = _get_shard_textures()
 	var level = _get_current_level()
-	var spawn_position: Vector2 = global_position
+	var spawn_position: Vector2 = _ponto_livre_para_cacos()
 	
 	for _piece in shards_to_spawn:
 		var shard = _NON_COLLECTABLE_ITEM.instantiate()
@@ -234,6 +242,38 @@ func _destroyed() -> void:
 		return
 	
 	queue_free()  # sem await do áudio — ele continua tocando independente
+
+## Cacos e itens nunca nascem DENTRO de parede/chão (camada 2) nem são
+## jogados contra ela: se tiver parede colada no lado do empurrão, eles vão
+## para o outro lado. (Ex.: jarro encostado na parede quebrável do Egito 1_2:
+## os cacos presos nos tiles deixavam a física a 300 ms por quadro.)
+const _CAMADA_SOLIDOS: int = 2
+const _FOLGA_PAREDE: float = 20.0
+
+func _ponto_livre_para_cacos() -> Vector2:
+	# Configuração manual no Inspector tem prioridade sobre a detecção
+	if cacos_lado == 1:
+		_last_attack_direction = -1.0
+	elif cacos_lado == 2:
+		_last_attack_direction = 1.0
+	var pos: Vector2 = global_position + cacos_deslocamento
+	if cacos_lado != 0:
+		return pos
+	var espaco := get_world_2d().direct_space_state
+	# 1) Parede logo no lado para onde os cacos seriam empurrados? Inverte.
+	var raio := PhysicsRayQueryParameters2D.create(pos, pos + Vector2(_FOLGA_PAREDE * _last_attack_direction, 0.0), _CAMADA_SOLIDOS)
+	if not espaco.intersect_ray(raio).is_empty():
+		_last_attack_direction = -_last_attack_direction
+	# 2) O próprio ponto está dentro de algo sólido? Anda para fora (até 48 px).
+	var ponto := PhysicsPointQueryParameters2D.new()
+	ponto.collision_mask = _CAMADA_SOLIDOS
+	for _i in range(12):
+		ponto.position = pos
+		if espaco.intersect_point(ponto, 1).is_empty():
+			break
+		pos.x += 4.0 * _last_attack_direction
+	return pos
+
 
 func _set_broken_state() -> void:
 	"""Versão quebrada que fica na cena: só decoração, sem colisão nem golpes."""

@@ -74,6 +74,14 @@ func _start_fade_out() -> void:
 	
 	queue_free()
 
+# ✅ SEGURANÇA: se a física deixar a posição inválida (NaN), some na hora.
+# Um corpo com posição NaN faz a física inteira travar (milhares de pares
+# de colisão por quadro).
+func _physics_process(_delta: float) -> void:
+	if not global_position.is_finite() or not linear_velocity.is_finite():
+		print("⚠️ Caco/item com posição inválida removido: ", name)
+		queue_free()
+
 # ✅ OTIMIZAÇÃO: Congelar fragmentos quando param de se mover
 func _process(_delta: float) -> void:
 	# Só processa fragmentos que não estão em fade E já podem congelar
