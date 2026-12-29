@@ -2354,7 +2354,7 @@ target_level = "res://Scenes/Fases/Tebes/tebes_1_4.tscn"
 
 [node name="LevelTransition2" parent="Transitions" parent_id_path=PackedInt32Array(1990016997) index="1" unique_id=646589197 instance=ExtResource("4_ioxun")]
 position = Vector2(3915, -152)
-target_level = "res://Scenes/Fases/Egito/egito_1_2.tscn"
+target_level = "res://Scenes/Fases/Egito/Egito_1_2.tscn"
 target_spawn = "SpawnLeft"
 
 [node name="SpawnLeft" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(973835569) index="0" unique_id=199322039]

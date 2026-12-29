@@ -272,7 +272,8 @@ func _load_initial_level() -> void:
 		serialization.should_apply_save = false
 		return
 	
-	if initial_level_override != "":
+	# ✅ Só no editor: no jogo exportado sempre começa pela fase 1 (ou pelo save)
+	if initial_level_override != "" and OS.has_feature("editor"):
 		print("🔧 Dev: ", initial_level_override)
 		load_level(initial_level_override, initial_spawn_override)
 		return
@@ -292,6 +293,10 @@ func load_level(level_path: String, spawn_point: String = "", skip_fade: bool = 
 	# Godot 4.4+: @export_file pode salvar "uid://"; normaliza para "res://" (save e IDs de level)
 	if level_path.begins_with("uid://"):
 		level_path = ResourceUID.uid_to_path(level_path)
+	# ✅ Saves antigos guardaram "egito_1_x" (e minúsculo). No jogo exportado
+	# o caminho diferencia maiúsculas: corrige para o nome real do arquivo.
+	if not ResourceLoader.exists(level_path) and "/Egito/egito_" in level_path:
+		level_path = level_path.replace("/Egito/egito_", "/Egito/Egito_")
 	
 	is_loading_level = true
 	
@@ -508,6 +513,10 @@ func _apply_impulse_to_character(impulse: Vector2) -> void:
 		return
 	
 	character.velocity = impulse
+	# ✅ Soltar o botão de pulo NÃO corta o impulso (antes, quem vinha
+	# pulando de Tebes 1_2 e soltava o botão perdia 3/4 da subida)
+	if "_ignore_jump_cut" in character and impulse.y < 0.0:
+		character._ignore_jump_cut = true
 	
 	if character.has_method("set_animation"):
 		character.set_animation("jump")

@@ -89,7 +89,7 @@ const SPAWNED_GROUP: String = "baal_berith_spawned"
 @export var attack_4_end_delay: float = 0.5
 @export var attack_4_projectile_speed: float = 180.0
 ## Deslocamento extra (px, na tela) do ponto de saída dos projéteis em relação ao Mouth
-@export var attack_4_spawn_offset: Vector2 = Vector2(-5, 0)
+@export var attack_4_spawn_offset: Vector2 = Vector2.ZERO
 ## Recuo da cabeça a cada tiro (px para trás, oposto ao tiro)
 @export var attack_4_recoil_distance: float = 4.0
 ## Duração total do recuo (vai e volta)

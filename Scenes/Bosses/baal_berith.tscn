@@ -788,7 +788,7 @@ autoplay = "Idle"
 offset = Vector2(-23, 10)
 
 [node name="Mouth" type="Marker2D" parent="Attack4Head" unique_id=1744120003]
-position = Vector2(-51, 52)
+position = Vector2(-56, 54)
 
 [node name="Attack4ChargeFxPoint" type="Marker2D" parent="." unique_id=1744120004]
 position = Vector2(-15, 17)

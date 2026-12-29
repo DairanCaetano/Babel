@@ -4094,7 +4094,7 @@ shape = SubResource("RectangleShape2D_8iujn")
 
 [node name="LevelTransition" parent="Transitions" parent_id_path=PackedInt32Array(1990016997) index="0" unique_id=170316991 instance=ExtResource("16_ujq30")]
 position = Vector2(3921, 1295)
-target_level = "res://Scenes/Fases/Egito/egito_1_1.tscn"
+target_level = "res://Scenes/Fases/Egito/Egito_1_1.tscn"
 target_spawn = "SpawnLeft"
 
 [node name="LevelTransition2" parent="Transitions" parent_id_path=PackedInt32Array(1990016997) index="1" unique_id=576422156 instance=ExtResource("16_ujq30")]

@@ -3462,7 +3462,7 @@ target_spawn = "SpawnLeftTop"
 
 [node name="LevelTransition2" parent="Transitions" parent_id_path=PackedInt32Array(1990016997) index="1" unique_id=2032903227 instance=ExtResource("6_unpmq")]
 position = Vector2(2434, -969)
-target_level = "res://Scenes/Fases/Egito/egito_1_1.tscn"
+target_level = "res://Scenes/Fases/Egito/Egito_1_1.tscn"
 target_spawn = "SpawnLeft"
 use_pixel_transition = true
 

@@ -19,6 +19,9 @@ func apply_impulse(character: BaseCharacter) -> void:
 	# Aplicar velocidade
 	var direction = impulse_direction.normalized()
 	character.velocity = direction * impulse_force
+	# ✅ Soltar o botão de pulo não corta o impulso
+	if "_ignore_jump_cut" in character and character.velocity.y < 0.0:
+		character._ignore_jump_cut = true
 	
 	# Forçar animação de pulo
 	if character.has_node("Texture"):
