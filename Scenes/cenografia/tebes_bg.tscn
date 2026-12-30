@@ -11,14 +11,13 @@
 script = ExtResource("1_3m5cv")
 
 [node name="Additionalcidade" type="ParallaxLayer" parent="." unique_id=398424919]
-position = Vector2(-64, -18)
+position = Vector2(1, -18)
 motion_scale = Vector2(0.2, 0.2)
 motion_mirroring = Vector2(640, 360)
 
 [node name="Texture" type="TextureRect" parent="Additionalcidade" unique_id=1841106669]
-offset_left = 65.0
 offset_top = 35.0
-offset_right = 705.0
+offset_right = 640.0
 offset_bottom = 395.0
 texture = ExtResource("2_bpgdj")
 metadata/_edit_use_anchors_ = true
@@ -48,14 +47,13 @@ texture = ExtResource("2_8iuan")
 metadata/_edit_use_anchors_ = true
 
 [node name="cidade" type="ParallaxLayer" parent="." unique_id=1947680269]
-position = Vector2(-64, -77)
+position = Vector2(1, -77)
 motion_scale = Vector2(0.2, 0.2)
 motion_mirroring = Vector2(480, 0)
 
 [node name="Texture" type="TextureRect" parent="cidade" unique_id=825217952]
-offset_left = 65.0
 offset_top = 95.0
-offset_right = 545.0
+offset_right = 480.0
 offset_bottom = 365.0
 texture = ExtResource("2_48xs5")
 metadata/_edit_use_anchors_ = true

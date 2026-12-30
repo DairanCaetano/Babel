@@ -54,8 +54,10 @@ func _start_sequence() -> void:
 
 	await _spawn_azazel()
 	await get_tree().create_timer(0.3, true).timeout
-	await _play_dialog()
+	# Diálogo em duas partes: o mapa é entregue no meio (no "Fiquem com isto")
+	await _play_dialog(0, 13)
 	await _give_map()
+	await _play_dialog(14, 18)
 	await _finish_sequence()
 
 func _spawn_azazel() -> void:
@@ -73,30 +75,22 @@ func _spawn_azazel() -> void:
 	if _azazel.has_method("play_arrive"):
 		await _azazel.play_arrive(false)
 
-func _play_dialog() -> void:
+## Falas do encontro (DIALOG_SAMYAZA_EGITO_<n>_<PERSONAGEM> no texts.csv)
+const _FALAS_EGITO: Array = [
+	"samyaza", "azazel", "samyaza", "azazel", "samyaza", "azazel", "tola",
+	"samyaza", "tola", "samyaza", "azazel", "samyaza", "azazel", "samyaza",
+	"samyaza", "azazel", "samyaza", "azazel", "samyaza",
+]
+
+func _play_dialog(de: int, ate: int) -> void:
+	var lines: Array = []
+	for i in range(de, ate + 1):
+		var quem: String = _FALAS_EGITO[i]
+		lines.append({"character": quem, "text": tr("DIALOG_SAMYAZA_EGITO_%d_%s" % [i, quem.to_upper()])})
 	var dialog_data := {
-		"dialog_name": "samyaza_egito",
+		"dialog_name": "samyaza_egito_%d" % de,
 		"dialog_type": "intro",
-		"lines": [
-			{"character": "samyaza", "text": tr("DIALOG_SAMYAZA_EGITO_0_SAMYAZA")},
-			{"character": "azazel",  "text": tr("DIALOG_SAMYAZA_EGITO_1_AZAZEL")},
-			{"character": "samyaza", "text": tr("DIALOG_SAMYAZA_EGITO_2_SAMYAZA")},
-			{"character": "azazel",  "text": tr("DIALOG_SAMYAZA_EGITO_3_AZAZEL")},
-			{"character": "samyaza", "text": tr("DIALOG_SAMYAZA_EGITO_4_SAMYAZA")},
-			{"character": "azazel",  "text": tr("DIALOG_SAMYAZA_EGITO_5_AZAZEL")},
-			{"character": "tola",    "text": tr("DIALOG_SAMYAZA_EGITO_6_TOLA")},
-			{"character": "samyaza", "text": tr("DIALOG_SAMYAZA_EGITO_7_SAMYAZA")},
-			{"character": "tola",    "text": tr("DIALOG_SAMYAZA_EGITO_8_TOLA")},
-			{"character": "samyaza", "text": tr("DIALOG_SAMYAZA_EGITO_9_SAMYAZA")},
-			{"character": "azazel",  "text": tr("DIALOG_SAMYAZA_EGITO_10_AZAZEL")},
-			{"character": "samyaza", "text": tr("DIALOG_SAMYAZA_EGITO_11_SAMYAZA")},
-			{"character": "azazel",  "text": tr("DIALOG_SAMYAZA_EGITO_12_AZAZEL")},
-			{"character": "samyaza", "text": tr("DIALOG_SAMYAZA_EGITO_13_SAMYAZA")},
-			{"character": "azazel",  "text": tr("DIALOG_SAMYAZA_EGITO_14_AZAZEL")},
-			{"character": "samyaza", "text": tr("DIALOG_SAMYAZA_EGITO_15_SAMYAZA")},
-			{"character": "azazel",  "text": tr("DIALOG_SAMYAZA_EGITO_16_AZAZEL")},
-			{"character": "samyaza", "text": tr("DIALOG_SAMYAZA_EGITO_17_SAMYAZA")},
-		]
+		"lines": lines,
 	}
 
 	var hud = get_tree().get_first_node_in_group("hud")

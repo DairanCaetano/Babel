@@ -82,7 +82,7 @@ class_name GameMain
 @export_group("")
 
 @export_category("Spawn Impulse Settings")
-@export var default_impulse_force: float = 330.0  # +10%: Tebes 1_3 (SpawnImpulse) alcança a plataforma
+@export var default_impulse_force: float = 420.0  # Tebes 1_3 (SpawnImpulse): sobe ~90 px e passa da plataforma
 @export var horizontal_impulse_force: float = 350.0
 @export var vertical_impulse_component: float = 0.0
 
@@ -513,6 +513,7 @@ func _apply_impulse_to_character(impulse: Vector2) -> void:
 		return
 	
 	character.velocity = impulse
+	print("🚀 Impulso de entrada aplicado: ", impulse)
 	# ✅ Soltar o botão de pulo NÃO corta o impulso (antes, quem vinha
 	# pulando de Tebes 1_2 e soltava o botão perdia 3/4 da subida)
 	if "_ignore_jump_cut" in character and impulse.y < 0.0:
